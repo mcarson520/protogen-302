@@ -43,7 +43,7 @@ const chartOptions = computed(() => ({
           family: 'var(--font-family-sans)',
           size: 11,
         },
-        color: 'var(--matcha-900)',
+        color: '#2f4a2a',
       },
     },
     y: {
@@ -56,7 +56,7 @@ const chartOptions = computed(() => ({
           family: 'var(--font-family-sans)',
           size: 11,
         },
-        color: 'var(--matcha-900)',
+        color: '#2f4a2a',
       },
     },
   },
@@ -68,7 +68,7 @@ const chartOptions = computed(() => ({
           family: 'var(--font-family-sans)',
           size: 12,
         },
-        color: 'var(--color-neutral-900)',
+        color: '#2f4a2a',
         padding: 15,
         usePointStyle: true,
       },
@@ -81,11 +81,11 @@ const chartOptions = computed(() => ({
         size: 18,
         weight: 700,
       },
-      color: 'var(--color-neutral-900)',
+      color: '#2f4a2a',
       padding: 20,
     },
     tooltip: {
-      backgroundColor: 'var(--matcha-900)',
+      backgroundColor: '#2f4a2a',
       titleFont: {
         family: 'var(--font-family-sans)',
         size: 12,
@@ -106,9 +106,9 @@ const chartData = computed(() => ({
   datasets: props.datasets.map((dataset, index) => ({
     ...dataset,
     backgroundColor: dataset.backgroundColor || [
-      'var(--matcha-600)',
-      'var(--flamingo)',
-      'var(--teal)',
+      '#5e8c3a',
+      '#f2789f',
+      '#17a9a4',
     ][index % 3],
     borderRadius: 0,
     borderSkipped: false,

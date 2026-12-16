@@ -40,7 +40,7 @@ const chartOptions = computed(() => ({
           family: 'var(--font-family-sans)',
           size: 12,
         },
-        color: 'var(--color-neutral-900)',
+        color: '#2f4a2a',
         padding: 15,
         usePointStyle: true,
       },
@@ -53,11 +53,11 @@ const chartOptions = computed(() => ({
         size: 18,
         weight: 700,
       },
-      color: 'var(--color-neutral-900)',
+      color: '#2f4a2a',
       padding: 20,
     },
     tooltip: {
-      backgroundColor: 'var(--matcha-900)',
+      backgroundColor: '#2f4a2a',
       titleFont: {
         family: 'var(--font-family-sans)',
         size: 12,
@@ -84,9 +84,9 @@ const chartOptions = computed(() => ({
         text: props.xLabel,
         font: {
           weight: 700,
-          color: 'var(--matcha-900)',
+          color: '#2f4a2a',
         },
-        color: 'var(--matcha-900)',
+        color: '#2f4a2a',
       },
       grid: {
         color: 'var(--color-neutral-100)',
@@ -96,7 +96,7 @@ const chartOptions = computed(() => ({
           family: 'var(--font-family-sans)',
           size: 11,
         },
-        color: 'var(--matcha-900)',
+        color: '#2f4a2a',
       },
     },
     y: {
@@ -105,9 +105,9 @@ const chartOptions = computed(() => ({
         text: props.yLabel,
         font: {
           weight: 700,
-          color: 'var(--matcha-900)',
+          color: '#2f4a2a',
         },
-        color: 'var(--matcha-900)',
+        color: '#2f4a2a',
       },
       grid: {
         color: 'var(--color-neutral-100)',
@@ -117,7 +117,7 @@ const chartOptions = computed(() => ({
           family: 'var(--font-family-sans)',
           size: 11,
         },
-        color: 'var(--matcha-900)',
+        color: '#2f4a2a',
       },
     },
   },
@@ -127,7 +127,7 @@ const chartData = computed(() => ({
   datasets: props.datasets.map((dataset) => ({
     ...dataset,
     backgroundColor: dataset.backgroundColor || 'rgba(94, 140, 58, 0.6)',
-    borderColor: dataset.borderColor || 'var(--matcha-600)',
+    borderColor: dataset.borderColor || '#5e8c3a',
     borderWidth: 1,
     pointRadius: 6,
     pointHoverRadius: 8,
