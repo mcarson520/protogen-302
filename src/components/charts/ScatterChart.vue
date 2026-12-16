@@ -57,7 +57,7 @@ const chartOptions = computed(() => ({
       padding: 20,
     },
     tooltip: {
-      backgroundColor: 'rgba(47, 74, 42, 0.9)',
+      backgroundColor: 'var(--matcha-900)',
       titleFont: {
         family: 'var(--font-family-sans)',
         size: 12,
@@ -84,7 +84,9 @@ const chartOptions = computed(() => ({
         text: props.xLabel,
         font: {
           weight: 'bold',
+          color: 'var(--matcha-900)',
         },
+        color: 'var(--matcha-900)',
       },
       grid: {
         color: 'var(--color-neutral-100)',
@@ -94,7 +96,7 @@ const chartOptions = computed(() => ({
           family: 'var(--font-family-sans)',
           size: 11,
         },
-        color: 'var(--color-neutral-600)',
+        color: 'var(--matcha-900)',
       },
     },
     y: {
@@ -103,7 +105,9 @@ const chartOptions = computed(() => ({
         text: props.yLabel,
         font: {
           weight: 'bold',
+          color: 'var(--matcha-900)',
         },
+        color: 'var(--matcha-900)',
       },
       grid: {
         color: 'var(--color-neutral-100)',
@@ -113,7 +117,7 @@ const chartOptions = computed(() => ({
           family: 'var(--font-family-sans)',
           size: 11,
         },
-        color: 'var(--color-neutral-600)',
+        color: 'var(--matcha-900)',
       },
     },
   },

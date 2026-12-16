@@ -59,7 +59,7 @@ const chartOptions = computed(() => ({
       padding: 20,
     },
     tooltip: {
-      backgroundColor: 'rgba(47, 74, 42, 0.9)',
+      backgroundColor: 'var(--matcha-900)',
       titleFont: {
         family: "var(--font-family-sans)",
         size: 12,
@@ -83,7 +83,7 @@ const chartOptions = computed(() => ({
           family: "var(--font-family-sans)",
           size: 11,
         },
-        color: 'var(--color-neutral-600)',
+        color: 'var(--matcha-900)',
       },
     },
     x: {
@@ -95,7 +95,7 @@ const chartOptions = computed(() => ({
           family: "var(--font-family-sans)",
           size: 11,
         },
-        color: 'var(--color-neutral-600)',
+        color: 'var(--matcha-900)',
       },
     },
   },
