@@ -7,7 +7,7 @@
       :max="max"
       :step="step"
       :value="modelValue"
-      @input="$emit('update:modelValue', Number($event.target.value))"
+      @input="$emit('update:modelValue', Number(($event.target as HTMLInputElement).value))"
     />
     <div class="slider-track">
       <div class="slider-fill" :style="{ width: `${((modelValue - min) / (max - min)) * 100}%` }" />

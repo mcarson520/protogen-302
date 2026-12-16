@@ -2,8 +2,8 @@
   <div class="stat-tile">
     <div class="stat-label">{{ label }}</div>
     <div class="stat-value">{{ value }}</div>
-    <div v-if="change" class="stat-change" :class="changeType">
-      <span class="change-icon">{{ changeType === 'up' ? '↑' : '↓' }}</span>
+    <div v-if="change" class="stat-change" :class="getChangeType(change)">
+      <span class="change-icon">{{ getChangeType(change) === 'up' ? '↑' : '↓' }}</span>
       {{ Math.abs(change) }}%
     </div>
   </div>
@@ -12,19 +12,19 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    label: string;
-    value: string | number;
-    change?: number;
+    label: string
+    value: string | number
+    change?: number
   }>(),
   {
     change: undefined,
   }
-);
+)
 
-const changeType = (change: number | undefined) => {
-  if (!change) return 'neutral';
-  return change > 0 ? 'up' : 'down';
-};
+const getChangeType = (change: number | undefined) => {
+  if (!change) return 'neutral'
+  return change > 0 ? 'up' : 'down'
+}
 </script>
 
 <style scoped>

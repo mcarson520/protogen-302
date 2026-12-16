@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { computed } from 'vue'
 import { Line } from 'vue-chartjs'
 import {
   Chart as ChartJS,
@@ -55,7 +55,7 @@ const chartOptions = computed(() => ({
       font: {
         family: "var(--font-family-serif)",
         size: 18,
-        weight: 'bold',
+        weight: 700,
       },
       color: 'var(--color-neutral-900)',
       padding: 20,
@@ -65,7 +65,7 @@ const chartOptions = computed(() => ({
       titleFont: {
         family: "var(--font-family-sans)",
         size: 12,
-        weight: 'bold',
+        weight: 'bold' as const,
       },
       bodyFont: {
         family: "var(--font-family-sans)",

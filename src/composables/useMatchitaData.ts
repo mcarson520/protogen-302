@@ -9,7 +9,6 @@ import cohorts from '../data/cohorts.json'
 import loyaltyByArea from '../data/loyalty-by-area.json'
 import candidates from '../data/candidates.json'
 import pairings from '../data/pairings.json'
-import events from '../data/events.json'
 
 export const useMatchitaData = () => {
   // Helper to get location name by ID

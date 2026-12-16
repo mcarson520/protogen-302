@@ -31,7 +31,7 @@ const props = withDefaults(defineProps<Props>(), {
 const chartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
-  indexAxis: 'x',
+  indexAxis: 'x' as const,
   scales: {
     x: {
       stacked: true,
@@ -79,7 +79,7 @@ const chartOptions = computed(() => ({
       font: {
         family: 'var(--font-family-serif)',
         size: 18,
-        weight: 'bold',
+        weight: 700,
       },
       color: 'var(--color-neutral-900)',
       padding: 20,
@@ -89,7 +89,7 @@ const chartOptions = computed(() => ({
       titleFont: {
         family: 'var(--font-family-sans)',
         size: 12,
-        weight: 'bold',
+        weight: 'bold' as const,
       },
       bodyFont: {
         family: 'var(--font-family-sans)',

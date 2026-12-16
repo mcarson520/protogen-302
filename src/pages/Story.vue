@@ -1,15 +1,22 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref } from 'vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
 import { useMatchitaData } from '../composables/useMatchitaData'
 
-const { beat1Data, beat2Data, beat3Data, beat56Data, beat7Data, beat9Data, beat10Data, beat11Data } = useMatchitaData()
+interface BeatConfig {
+  headline: string
+  description: string
+  chartType: string
+  dataKey: string
+  isOpening?: boolean
+  isDecision?: boolean
+  hasInteraction?: boolean
+  interaction?: string
+}
 
-const selectedLocation = ref('all')
-const selectedView = ref<'units' | 'revenue'>('units')
-const selectedCohort = ref<'all' | 'viral'>('all')
+const { beat1Data, beat2Data, beat3Data, beat56Data, beat7Data, beat9Data, beat10Data, beat11Data } = useMatchitaData()
 
 // Load data
 const data1 = ref(beat1Data())
@@ -21,7 +28,12 @@ const data9 = ref(beat9Data())
 const data10 = ref(beat10Data())
 const data11 = ref(beat11Data())
 
-const sections = [
+const sections: Array<{
+  id: string
+  title: string
+  tagline: string
+  beats: BeatConfig[]
+}> = [
   {
     id: 'question',
     title: 'The Question',
