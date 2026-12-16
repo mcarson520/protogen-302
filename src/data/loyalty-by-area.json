@@ -1,0 +1,84 @@
+{
+  "loyaltyByArea": [
+    {
+      "neighborhood": "Coconut Grove",
+      "loyaltyMembers": 450,
+      "memberShare": 0.190,
+      "deliveryOrders": 120,
+      "socialMentions": 180,
+      "repeatRate": 0.68
+    },
+    {
+      "neighborhood": "South Miami",
+      "loyaltyMembers": 340,
+      "memberShare": 0.144,
+      "deliveryOrders": 95,
+      "socialMentions": 140,
+      "repeatRate": 0.65
+    },
+    {
+      "neighborhood": "Coral Gables",
+      "loyaltyMembers": 380,
+      "memberShare": 0.161,
+      "deliveryOrders": 110,
+      "socialMentions": 95,
+      "repeatRate": 0.62
+    },
+    {
+      "neighborhood": "Little River",
+      "loyaltyMembers": 420,
+      "memberShare": 0.178,
+      "deliveryOrders": 130,
+      "socialMentions": 220,
+      "repeatRate": 0.70
+    },
+    {
+      "neighborhood": "Wynwood",
+      "loyaltyMembers": 220,
+      "memberShare": 0.093,
+      "deliveryOrders": 85,
+      "socialMentions": 520,
+      "repeatRate": 0.28
+    },
+    {
+      "neighborhood": "Brickell",
+      "loyaltyMembers": 310,
+      "memberShare": 0.131,
+      "deliveryOrders": 140,
+      "socialMentions": 180,
+      "repeatRate": 0.55
+    },
+    {
+      "neighborhood": "Miami Beach",
+      "loyaltyMembers": 150,
+      "memberShare": 0.064,
+      "deliveryOrders": 60,
+      "socialMentions": 280,
+      "repeatRate": 0.35
+    },
+    {
+      "neighborhood": "Doral",
+      "loyaltyMembers": 85,
+      "memberShare": 0.036,
+      "deliveryOrders": 45,
+      "socialMentions": 450,
+      "repeatRate": 0.22
+    },
+    {
+      "neighborhood": "Kendall",
+      "loyaltyMembers": 150,
+      "memberShare": 0.064,
+      "deliveryOrders": 70,
+      "socialMentions": 110,
+      "repeatRate": 0.48
+    },
+    {
+      "neighborhood": "Aventura",
+      "loyaltyMembers": 180,
+      "memberShare": 0.076,
+      "deliveryOrders": 85,
+      "socialMentions": 160,
+      "repeatRate": 0.42
+    }
+  ]
+}

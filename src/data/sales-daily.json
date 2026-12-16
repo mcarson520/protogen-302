@@ -1,0 +1,196 @@
+{
+  "salesDaily": [
+    {
+      "date": "2025-04-08",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 2850,
+      "dailyUnits": 420
+    },
+    {
+      "date": "2025-04-09",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 3200,
+      "dailyUnits": 475
+    },
+    {
+      "date": "2025-04-10",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 3850,
+      "dailyUnits": 570
+    },
+    {
+      "date": "2025-04-11",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 4200,
+      "dailyUnits": 620
+    },
+    {
+      "date": "2025-04-12",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 4500,
+      "dailyUnits": 665
+    },
+    {
+      "date": "2025-04-13",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 4100,
+      "dailyUnits": 605
+    },
+    {
+      "date": "2025-04-14",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 3600,
+      "dailyUnits": 530
+    },
+    {
+      "date": "2025-04-15",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 3100,
+      "dailyUnits": 460
+    },
+    {
+      "date": "2025-04-16",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 2650,
+      "dailyUnits": 390
+    },
+    {
+      "date": "2025-04-17",
+      "postId": "post_004",
+      "itemId": "ube_nube",
+      "locationId": 2,
+      "dailyRevenue": 2200,
+      "dailyUnits": 325
+    },
+    {
+      "date": "2025-09-29",
+      "postId": "post_007",
+      "itemId": "pastelito_verde",
+      "locationId": 1,
+      "dailyRevenue": 1850,
+      "dailyUnits": 370
+    },
+    {
+      "date": "2025-10-01",
+      "postId": "post_007",
+      "itemId": "pastelito_verde",
+      "locationId": 1,
+      "dailyRevenue": 2100,
+      "dailyUnits": 420
+    },
+    {
+      "date": "2025-10-02",
+      "postId": "post_007",
+      "itemId": "pastelito_verde",
+      "locationId": 1,
+      "dailyRevenue": 2350,
+      "dailyUnits": 470
+    },
+    {
+      "date": "2025-10-03",
+      "postId": "post_007",
+      "itemId": "pastelito_verde",
+      "locationId": 1,
+      "dailyRevenue": 2400,
+      "dailyUnits": 480
+    },
+    {
+      "date": "2025-10-04",
+      "postId": "post_007",
+      "itemId": "pastelito_verde",
+      "locationId": 1,
+      "dailyRevenue": 2200,
+      "dailyUnits": 440
+    },
+    {
+      "date": "2025-10-05",
+      "postId": "post_007",
+      "itemId": "pastelito_verde",
+      "locationId": 1,
+      "dailyRevenue": 2050,
+      "dailyUnits": 410
+    },
+    {
+      "date": "2025-10-06",
+      "postId": "post_007",
+      "itemId": "pastelito_verde",
+      "locationId": 1,
+      "dailyRevenue": 1950,
+      "dailyUnits": 390
+    },
+    {
+      "date": "2025-10-07",
+      "postId": "post_007",
+      "itemId": "pastelito_verde",
+      "locationId": 1,
+      "dailyRevenue": 1800,
+      "dailyUnits": 360
+    },
+    {
+      "date": "2026-02-12",
+      "postId": "post_009",
+      "itemId": "pistacho_crema",
+      "locationId": 2,
+      "dailyRevenue": 3500,
+      "dailyUnits": 390
+    },
+    {
+      "date": "2026-02-14",
+      "postId": "post_009",
+      "itemId": "pistacho_crema",
+      "locationId": 2,
+      "dailyRevenue": 4800,
+      "dailyUnits": 535
+    },
+    {
+      "date": "2026-02-15",
+      "postId": "post_009",
+      "itemId": "pistacho_crema",
+      "locationId": 2,
+      "dailyRevenue": 5100,
+      "dailyUnits": 570
+    },
+    {
+      "date": "2026-02-16",
+      "postId": "post_009",
+      "itemId": "pistacho_crema",
+      "locationId": 2,
+      "dailyRevenue": 4700,
+      "dailyUnits": 525
+    },
+    {
+      "date": "2026-02-17",
+      "postId": "post_009",
+      "itemId": "pistacho_crema",
+      "locationId": 2,
+      "dailyRevenue": 4200,
+      "dailyUnits": 470
+    },
+    {
+      "date": "2026-02-18",
+      "postId": "post_009",
+      "itemId": "pistacho_crema",
+      "locationId": 2,
+      "dailyRevenue": 3600,
+      "dailyUnits": 400
+    }
+  ]
+}

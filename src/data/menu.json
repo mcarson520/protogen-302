@@ -1,0 +1,198 @@
+{
+  "menu": [
+    {
+      "id": "brisa",
+      "name": "Brisa",
+      "category": "drinks",
+      "description": "Iced matcha latte, the best seller",
+      "permanent": true,
+      "launchDate": "2023-05-01",
+      "price": 7.50
+    },
+    {
+      "id": "morning_tide",
+      "name": "Morning Tide",
+      "category": "drinks",
+      "description": "Ceremonial hot matcha",
+      "permanent": true,
+      "launchDate": "2023-05-01",
+      "price": 8.00
+    },
+    {
+      "id": "key_cloud",
+      "name": "Key Cloud",
+      "category": "drinks",
+      "description": "Iced matcha with coconut cold foam",
+      "permanent": true,
+      "launchDate": "2024-01-15",
+      "price": 8.50
+    },
+    {
+      "id": "redland_strawberry",
+      "name": "Redland Strawberry",
+      "category": "drinks",
+      "description": "Strawberry matcha, named for the farm area south of Miami",
+      "permanent": true,
+      "launchDate": "2024-02-01",
+      "price": 8.00
+    },
+    {
+      "id": "matchita_cortadito",
+      "name": "Matchita Cortadito",
+      "category": "drinks",
+      "description": "A small, strong matcha with sweet foam, a nod to the cafecito window",
+      "permanent": true,
+      "launchDate": "2024-03-01",
+      "price": 6.50
+    },
+    {
+      "id": "bayfront_tonic",
+      "name": "Bayfront Tonic",
+      "category": "drinks",
+      "description": "Matcha over sparkling tonic and citrus",
+      "permanent": true,
+      "launchDate": "2024-06-01",
+      "price": 8.00
+    },
+    {
+      "id": "mango_season",
+      "name": "Mango Season",
+      "category": "seasonal",
+      "description": "Summer mango matcha",
+      "permanent": false,
+      "launchDate": "2024-06-01",
+      "retireDate": "2026-09-30",
+      "price": 8.50
+    },
+    {
+      "id": "guayaba",
+      "name": "Guayaba",
+      "category": "seasonal",
+      "description": "Guava matcha",
+      "permanent": false,
+      "launchDate": "2024-09-01",
+      "price": 8.50
+    },
+    {
+      "id": "ube_nube",
+      "name": "Ube Nube",
+      "category": "seasonal",
+      "description": "Ube matcha cloud, the viral one",
+      "permanent": false,
+      "launchDate": "2025-04-01",
+      "retireDate": "2026-05-31",
+      "price": 9.00,
+      "viralPost": true
+    },
+    {
+      "id": "pistacho_crema",
+      "name": "Pistacho Crema",
+      "category": "seasonal",
+      "description": "Pistachio cream matcha",
+      "permanent": false,
+      "launchDate": "2026-02-01",
+      "retireDate": "2026-05-31",
+      "price": 9.00
+    },
+    {
+      "id": "tostado",
+      "name": "Tostado",
+      "category": "seasonal",
+      "description": "Hojicha roasted tea latte, the 'beyond matcha' test",
+      "permanent": true,
+      "launchDate": "2025-10-01",
+      "price": 7.50
+    },
+    {
+      "id": "matcha_croissant",
+      "name": "Matcha Croissant",
+      "category": "bakery",
+      "description": "The classic",
+      "permanent": true,
+      "launchDate": "2023-05-01",
+      "price": 5.50
+    },
+    {
+      "id": "pastelito_verde",
+      "name": "Pastelito Verde",
+      "category": "bakery",
+      "description": "Guava & cheese matcha pastry",
+      "permanent": false,
+      "launchDate": "2025-10-01",
+      "price": 5.00,
+      "viralPost": true
+    },
+    {
+      "id": "tres_leches_verde",
+      "name": "Tres Leches Verde",
+      "category": "bakery",
+      "description": "Matcha tres leches slice",
+      "permanent": true,
+      "launchDate": "2024-04-01",
+      "price": 6.00
+    },
+    {
+      "id": "key_lime_matcha_tart",
+      "name": "Key Lime Matcha Tart",
+      "category": "bakery",
+      "description": "Key lime matcha tart",
+      "permanent": true,
+      "launchDate": "2024-05-01",
+      "price": 7.50
+    },
+    {
+      "id": "noche_cookie",
+      "name": "Noche Cookie",
+      "category": "bakery",
+      "description": "Black sesame matcha cookie",
+      "permanent": true,
+      "launchDate": "2024-08-01",
+      "price": 4.00
+    },
+    {
+      "id": "burnt_matcha_cheesecake",
+      "name": "Burnt Matcha Cheesecake",
+      "category": "bakery",
+      "description": "Burnt matcha cheesecake",
+      "permanent": true,
+      "launchDate": "2024-11-01",
+      "price": 8.00
+    },
+    {
+      "id": "coco_mochi_donut",
+      "name": "Coco Mochi Donut",
+      "category": "bakery",
+      "description": "Coconut mochi donut",
+      "permanent": true,
+      "launchDate": "2025-01-01",
+      "price": 5.50
+    },
+    {
+      "id": "casa_tin",
+      "name": "Casa Tin",
+      "category": "retail",
+      "description": "House ceremonial matcha",
+      "permanent": true,
+      "launchDate": "2024-06-01",
+      "price": 25.00
+    },
+    {
+      "id": "whisk_kit",
+      "name": "Whisk Kit",
+      "category": "retail",
+      "description": "Matcha whisk kit",
+      "permanent": true,
+      "launchDate": "2024-06-01",
+      "price": 18.00
+    },
+    {
+      "id": "gift_box",
+      "name": "Gift Box",
+      "category": "retail",
+      "description": "Matchita gift box",
+      "permanent": true,
+      "launchDate": "2024-10-01",
+      "price": 35.00
+    }
+  ]
+}

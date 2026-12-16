@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "id": "coconut_grove",
+      "name": "Coconut Grove",
+      "neighborhood": "Coconut Grove",
+      "rentLevel": "medium",
+      "competitionLevel": "low",
+      "loyaltyMembers": 450,
+      "loyaltyMemberShare": 0.19,
+      "socialBuzzScore": 35,
+      "deliveryOrders": 120,
+      "notes": "19% of loyalty members live here, no shop within 15 min"
+    },
+    {
+      "id": "doral",
+      "name": "Doral",
+      "neighborhood": "Doral",
+      "rentLevel": "medium",
+      "competitionLevel": "medium",
+      "loyaltyMembers": 85,
+      "loyaltyMemberShare": 0.036,
+      "socialBuzzScore": 92,
+      "deliveryOrders": 45,
+      "notes": "Leads in social buzz but few loyalty members, low repeat rate"
+    },
+    {
+      "id": "aventura",
+      "name": "Aventura",
+      "neighborhood": "Aventura",
+      "rentLevel": "high",
+      "competitionLevel": "high",
+      "loyaltyMembers": 120,
+      "loyaltyMemberShare": 0.051,
+      "socialBuzzScore": 45,
+      "deliveryOrders": 60,
+      "notes": "Landlord broker pushing this location"
+    },
+    {
+      "id": "kendall",
+      "name": "Kendall",
+      "neighborhood": "Kendall",
+      "rentLevel": "low",
+      "competitionLevel": "medium",
+      "loyaltyMembers": 95,
+      "loyaltyMemberShare": 0.040,
+      "socialBuzzScore": 28,
+      "deliveryOrders": 35,
+      "notes": "Lower rent, steady delivery orders"
+    },
+    {
+      "id": "north_beach",
+      "name": "North Beach",
+      "neighborhood": "North Beach",
+      "rentLevel": "high",
+      "competitionLevel": "medium",
+      "loyaltyMembers": 110,
+      "loyaltyMemberShare": 0.047,
+      "socialBuzzScore": 52,
+      "deliveryOrders": 50,
+      "notes": "Strong tourism potential, higher rent"
+    }
+  ]
+}

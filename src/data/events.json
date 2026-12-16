@@ -1,0 +1,50 @@
+{
+  "events": [
+    {
+      "id": "spring_break",
+      "name": "Spring Break",
+      "type": "seasonal",
+      "startMonth": 3,
+      "endMonth": 3,
+      "description": "School spring break tourism spike",
+      "impact": "high"
+    },
+    {
+      "id": "summer_heat",
+      "name": "Summer Heat",
+      "type": "seasonal",
+      "startMonth": 6,
+      "endMonth": 9,
+      "description": "Miami heat and humidity season",
+      "impact": "medium",
+      "drinkPreference": "iced"
+    },
+    {
+      "id": "art_basel",
+      "name": "Art Basel",
+      "type": "event",
+      "month": 12,
+      "description": "Annual art week in Miami",
+      "impact": "high"
+    },
+    {
+      "id": "hurricane_season",
+      "name": "Hurricane Season",
+      "type": "seasonal",
+      "startMonth": 6,
+      "endMonth": 11,
+      "description": "Atlantic hurricane season",
+      "impact": "low"
+    },
+    {
+      "id": "tourist_season",
+      "name": "Tourist Season",
+      "type": "seasonal",
+      "startMonth": 11,
+      "endMonth": 4,
+      "description": "Peak tourism season in Miami",
+      "impact": "high",
+      "affectedLocations": [2, 5]
+    }
+  ]
+}

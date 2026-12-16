@@ -1,0 +1,136 @@
+{
+  "cohorts": [
+    {
+      "cohortName": "Summer 2024 (all)",
+      "seasonStart": "2024-06",
+      "seasonEnd": "2024-08",
+      "isViralWeek": false,
+      "customerCount": 320,
+      "retentionAt3Months": 0.72,
+      "retentionAt6Months": 0.58,
+      "retentionAt12Months": 0.42
+    },
+    {
+      "cohortName": "Summer 2024 (viral)",
+      "seasonStart": "2024-06",
+      "seasonEnd": "2024-08",
+      "isViralWeek": true,
+      "customerCount": 85,
+      "retentionAt3Months": 0.35,
+      "retentionAt6Months": 0.18,
+      "retentionAt12Months": 0.08
+    },
+    {
+      "cohortName": "Fall 2024 (all)",
+      "seasonStart": "2024-09",
+      "seasonEnd": "2024-11",
+      "isViralWeek": false,
+      "customerCount": 410,
+      "retentionAt3Months": 0.75,
+      "retentionAt6Months": 0.62,
+      "retentionAt12Months": 0.48
+    },
+    {
+      "cohortName": "Fall 2024 (viral)",
+      "seasonStart": "2024-09",
+      "seasonEnd": "2024-11",
+      "isViralWeek": true,
+      "customerCount": 120,
+      "retentionAt3Months": 0.38,
+      "retentionAt6Months": 0.20,
+      "retentionAt12Months": 0.09
+    },
+    {
+      "cohortName": "Winter 2024-25 (all)",
+      "seasonStart": "2024-12",
+      "seasonEnd": "2025-02",
+      "isViralWeek": false,
+      "customerCount": 520,
+      "retentionAt3Months": 0.78,
+      "retentionAt6Months": 0.65,
+      "retentionAt12Months": 0.52
+    },
+    {
+      "cohortName": "Spring 2025 (all)",
+      "seasonStart": "2025-03",
+      "seasonEnd": "2025-05",
+      "isViralWeek": false,
+      "customerCount": 480,
+      "retentionAt3Months": 0.76,
+      "retentionAt6Months": 0.63,
+      "retentionAt12Months": 0.46
+    },
+    {
+      "cohortName": "Spring 2025 (viral)",
+      "seasonStart": "2025-03",
+      "seasonEnd": "2025-05",
+      "isViralWeek": true,
+      "customerCount": 310,
+      "retentionAt3Months": 0.32,
+      "retentionAt6Months": 0.16,
+      "retentionAt12Months": 0.11
+    },
+    {
+      "cohortName": "Summer 2025 (all)",
+      "seasonStart": "2025-06",
+      "seasonEnd": "2025-08",
+      "isViralWeek": false,
+      "customerCount": 390,
+      "retentionAt3Months": 0.74,
+      "retentionAt6Months": 0.60,
+      "retentionAt12Months": 0.44
+    }
+  ],
+  "repeatCustomerShareOfSales": [
+    {
+      "quarter": "Q2 2024",
+      "date": "2024-04-01",
+      "share": 0.35
+    },
+    {
+      "quarter": "Q3 2024",
+      "date": "2024-07-01",
+      "share": 0.38
+    },
+    {
+      "quarter": "Q4 2024",
+      "date": "2024-10-01",
+      "share": 0.42
+    },
+    {
+      "quarter": "Q1 2025",
+      "date": "2025-01-01",
+      "share": 0.46
+    },
+    {
+      "quarter": "Q2 2025",
+      "date": "2025-04-01",
+      "share": 0.49
+    },
+    {
+      "quarter": "Q3 2025",
+      "date": "2025-07-01",
+      "share": 0.52
+    },
+    {
+      "quarter": "Q4 2025",
+      "date": "2025-10-01",
+      "share": 0.55
+    },
+    {
+      "quarter": "Q1 2026",
+      "date": "2026-01-01",
+      "share": 0.56
+    },
+    {
+      "quarter": "Q2 2026",
+      "date": "2026-04-01",
+      "share": 0.57
+    },
+    {
+      "quarter": "Q3 2026",
+      "date": "2026-07-01",
+      "share": 0.58
+    }
+  ]
+}

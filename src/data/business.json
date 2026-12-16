@@ -1,0 +1,14 @@
+{
+  "business": {
+    "name": "Matchita",
+    "founded": "2023-05-01",
+    "description": "A family-run matcha café and bakery in Miami",
+    "founder": "Camila Reyes",
+    "currentLocations": 5
+  },
+  "storyDates": {
+    "dataStart": "2023-07-01",
+    "dataEnd": "2026-11-30",
+    "today": "2026-12-01"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "scenario": "new-shop",
+  "note": "Short-history data for testing empty states and new shop scenarios",
+  "salesMonthly": [
+    {
+      "month": "2026-09",
+      "locationId": 5,
+      "category": "drinks",
+      "itemId": "brisa",
+      "units": 150,
+      "revenue": 1125
+    },
+    {
+      "month": "2026-10",
+      "locationId": 5,
+      "category": "drinks",
+      "itemId": "brisa",
+      "units": 185,
+      "revenue": 1387
+    },
+    {
+      "month": "2026-11",
+      "locationId": 5,
+      "category": "drinks",
+      "itemId": "mango_season",
+      "units": 95,
+      "revenue": 807
+    }
+  ],
+  "note2": "Only 3 months of data for Miami Beach kiosk (opened Sep 2026)"
+}

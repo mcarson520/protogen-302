@@ -1,0 +1,68 @@
+{
+  "pairings": [
+    {
+      "drinkId": "brisa",
+      "drinkName": "Brisa",
+      "addOnId": "matcha_croissant",
+      "addOnName": "Matcha Croissant",
+      "pairingRate": 0.42,
+      "orderShare": 0.18
+    },
+    {
+      "drinkId": "brisa",
+      "drinkName": "Brisa",
+      "addOnId": "tres_leches_verde",
+      "addOnName": "Tres Leches Verde",
+      "pairingRate": 0.28,
+      "orderShare": 0.12
+    },
+    {
+      "drinkId": "brisa",
+      "drinkName": "Brisa",
+      "addOnId": "burnt_matcha_cheesecake",
+      "addOnName": "Burnt Matcha Cheesecake",
+      "pairingRate": 0.22,
+      "orderShare": 0.09
+    },
+    {
+      "drinkId": "redland_strawberry",
+      "drinkName": "Redland Strawberry",
+      "addOnId": "matcha_croissant",
+      "addOnName": "Matcha Croissant",
+      "pairingRate": 0.35,
+      "orderShare": 0.08
+    },
+    {
+      "drinkId": "redland_strawberry",
+      "drinkName": "Redland Strawberry",
+      "addOnId": "tres_leches_verde",
+      "addOnName": "Tres Leches Verde",
+      "pairingRate": 0.25,
+      "orderShare": 0.06
+    },
+    {
+      "drinkId": "morning_tide",
+      "drinkName": "Morning Tide",
+      "addOnId": "matcha_croissant",
+      "addOnName": "Matcha Croissant",
+      "pairingRate": 0.38,
+      "orderShare": 0.05
+    },
+    {
+      "drinkId": "key_cloud",
+      "drinkName": "Key Cloud",
+      "addOnId": "matcha_croissant",
+      "addOnName": "Matcha Croissant",
+      "pairingRate": 0.32,
+      "orderShare": 0.04
+    },
+    {
+      "drinkId": "matchita_cortadito",
+      "drinkName": "Matchita Cortadito",
+      "addOnId": "noche_cookie",
+      "addOnName": "Noche Cookie",
+      "pairingRate": 0.28,
+      "orderShare": 0.03
+    }
+  ]
+}

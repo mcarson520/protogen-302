@@ -1,0 +1,55 @@
+{
+  "locations": [
+    {
+      "id": 1,
+      "name": "Little River",
+      "type": "bakery",
+      "openedDate": "2024-03-15",
+      "neighborhood": "Little River",
+      "description": "Flagship bakery + kitchen",
+      "personality": "Where everything is baked. Neighborhood regulars, weekend lines.",
+      "carryAllItems": true
+    },
+    {
+      "id": 2,
+      "name": "Wynwood",
+      "type": "café",
+      "openedDate": "2024-11-01",
+      "neighborhood": "Wynwood",
+      "description": "Visitors, photos, weekend spikes",
+      "personality": "Most social posts are tagged here",
+      "carryAllItems": true
+    },
+    {
+      "id": 3,
+      "name": "Coral Gables",
+      "type": "café",
+      "openedDate": "2025-06-01",
+      "neighborhood": "Coral Gables",
+      "description": "Quieter online, but most loyal weekday regulars",
+      "personality": "Highest repeat rate and steadiest month-to-month",
+      "carryAllItems": true
+    },
+    {
+      "id": 4,
+      "name": "Brickell",
+      "type": "café",
+      "openedDate": "2026-03-01",
+      "neighborhood": "Brickell",
+      "description": "Morning commuter rush; grab-and-go drinks",
+      "personality": "High morning volume, lower pastry sales",
+      "carryAllItems": true
+    },
+    {
+      "id": 5,
+      "name": "Miami Beach",
+      "type": "kiosk",
+      "openedDate": "2026-09-15",
+      "neighborhood": "Miami Beach",
+      "description": "Tourist season test; drinks + short pastry case",
+      "personality": "Tourist-driven, seasonal",
+      "carryAllItems": false,
+      "carryCategories": ["drinks"]
+    }
+  ]
+}

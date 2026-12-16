@@ -1,0 +1,152 @@
+{
+  "socialPosts": [
+    {
+      "id": "post_001",
+      "date": "2024-08-15",
+      "platform": "instagram",
+      "itemId": "brisa",
+      "itemName": "Brisa",
+      "locationId": 1,
+      "views": 85000,
+      "salesLift": 0.45,
+      "daysToNormal": 5,
+      "newCustomersReturned": 0.22
+    },
+    {
+      "id": "post_002",
+      "date": "2024-11-22",
+      "platform": "tiktok",
+      "itemId": "matcha_croissant",
+      "itemName": "Matcha Croissant",
+      "locationId": 2,
+      "views": 320000,
+      "salesLift": 0.78,
+      "daysToNormal": 7,
+      "newCustomersReturned": 0.18
+    },
+    {
+      "id": "post_003",
+      "date": "2025-02-14",
+      "platform": "instagram",
+      "itemId": "tres_leches_verde",
+      "itemName": "Tres Leches Verde",
+      "locationId": 1,
+      "views": 125000,
+      "salesLift": 0.52,
+      "daysToNormal": 6,
+      "newCustomersReturned": 0.25
+    },
+    {
+      "id": "post_004",
+      "date": "2025-04-10",
+      "platform": "tiktok",
+      "itemId": "ube_nube",
+      "itemName": "Ube Nube",
+      "locationId": 2,
+      "views": 2100000,
+      "salesLift": 1.80,
+      "daysToNormal": 10,
+      "newCustomersReturned": 0.09,
+      "notes": "The viral one"
+    },
+    {
+      "id": "post_005",
+      "date": "2025-06-20",
+      "platform": "instagram",
+      "itemId": "key_lime_matcha_tart",
+      "itemName": "Key Lime Matcha Tart",
+      "locationId": 1,
+      "views": 95000,
+      "salesLift": 0.35,
+      "daysToNormal": 4,
+      "newCustomersReturned": 0.28
+    },
+    {
+      "id": "post_006",
+      "date": "2025-08-05",
+      "platform": "instagram",
+      "itemId": "mango_season",
+      "itemName": "Mango Season",
+      "locationId": 2,
+      "views": 142000,
+      "salesLift": 0.62,
+      "daysToNormal": 6,
+      "newCustomersReturned": 0.20
+    },
+    {
+      "id": "post_007",
+      "date": "2025-10-01",
+      "platform": "instagram",
+      "itemId": "pastelito_verde",
+      "itemName": "Pastelito Verde",
+      "locationId": 1,
+      "views": 240000,
+      "salesLift": 0.35,
+      "daysToNormal": 7,
+      "newCustomersReturned": 0.41,
+      "notes": "Became a permanent best seller"
+    },
+    {
+      "id": "post_008",
+      "date": "2025-10-28",
+      "platform": "tiktok",
+      "itemId": "burnt_matcha_cheesecake",
+      "itemName": "Burnt Matcha Cheesecake",
+      "locationId": 1,
+      "views": 180000,
+      "salesLift": 0.68,
+      "daysToNormal": 8,
+      "newCustomersReturned": 0.24
+    },
+    {
+      "id": "post_009",
+      "date": "2026-02-14",
+      "platform": "instagram",
+      "itemId": "pistacho_crema",
+      "itemName": "Pistacho Crema",
+      "locationId": 2,
+      "views": 350000,
+      "salesLift": 1.20,
+      "daysToNormal": 7,
+      "newCustomersReturned": 0.15,
+      "notes": "Big spike, retired in May"
+    },
+    {
+      "id": "post_010",
+      "date": "2026-04-18",
+      "platform": "tiktok",
+      "itemId": "coco_mochi_donut",
+      "itemName": "Coco Mochi Donut",
+      "locationId": 1,
+      "views": 215000,
+      "salesLift": 0.72,
+      "daysToNormal": 7,
+      "newCustomersReturned": 0.19
+    },
+    {
+      "id": "post_011",
+      "date": "2026-06-10",
+      "platform": "instagram",
+      "itemId": "tostado",
+      "itemName": "Tostado",
+      "locationId": 1,
+      "views": 45000,
+      "salesLift": 0.15,
+      "daysToNormal": 2,
+      "newCustomersReturned": 0.08,
+      "notes": "No viral push, steady seller"
+    },
+    {
+      "id": "post_012",
+      "date": "2026-10-20",
+      "platform": "instagram",
+      "itemId": "brisa",
+      "itemName": "Brisa",
+      "locationId": 5,
+      "views": 125000,
+      "salesLift": 0.55,
+      "daysToNormal": 5,
+      "newCustomersReturned": 0.26
+    }
+  ]
+}

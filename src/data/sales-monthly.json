@@ -1,0 +1,180 @@
+{
+  "salesMonthly": [
+    {
+      "month": "2023-07",
+      "locationId": 1,
+      "category": "drinks",
+      "itemId": "brisa",
+      "units": 150,
+      "revenue": 1125
+    },
+    {
+      "month": "2023-07",
+      "locationId": 1,
+      "category": "drinks",
+      "itemId": "redland_strawberry",
+      "units": 85,
+      "revenue": 680
+    },
+    {
+      "month": "2023-07",
+      "locationId": 1,
+      "category": "bakery",
+      "itemId": "matcha_croissant",
+      "units": 120,
+      "revenue": 660
+    },
+    {
+      "month": "2023-07",
+      "locationId": 1,
+      "category": "bakery",
+      "itemId": "tres_leches_verde",
+      "units": 45,
+      "revenue": 270
+    },
+    {
+      "month": "2024-03",
+      "locationId": 1,
+      "category": "drinks",
+      "itemId": "brisa",
+      "units": 320,
+      "revenue": 2400
+    },
+    {
+      "month": "2024-03",
+      "locationId": 1,
+      "category": "drinks",
+      "itemId": "redland_strawberry",
+      "units": 160,
+      "revenue": 1280
+    },
+    {
+      "month": "2024-03",
+      "locationId": 1,
+      "category": "bakery",
+      "itemId": "matcha_croissant",
+      "units": 280,
+      "revenue": 1540
+    },
+    {
+      "month": "2024-03",
+      "locationId": 1,
+      "category": "bakery",
+      "itemId": "tres_leches_verde",
+      "units": 90,
+      "revenue": 540
+    },
+    {
+      "month": "2024-11",
+      "locationId": 2,
+      "category": "drinks",
+      "itemId": "brisa",
+      "units": 210,
+      "revenue": 1575
+    },
+    {
+      "month": "2024-11",
+      "locationId": 2,
+      "category": "drinks",
+      "itemId": "redland_strawberry",
+      "units": 95,
+      "revenue": 760
+    },
+    {
+      "month": "2024-11",
+      "locationId": 2,
+      "category": "bakery",
+      "itemId": "matcha_croissant",
+      "units": 160,
+      "revenue": 880
+    },
+    {
+      "month": "2024-11",
+      "locationId": 2,
+      "category": "bakery",
+      "itemId": "burnt_matcha_cheesecake",
+      "units": 70,
+      "revenue": 560
+    },
+    {
+      "month": "2025-06",
+      "locationId": 3,
+      "category": "drinks",
+      "itemId": "brisa",
+      "units": 280,
+      "revenue": 2100
+    },
+    {
+      "month": "2025-06",
+      "locationId": 3,
+      "category": "drinks",
+      "itemId": "redland_strawberry",
+      "units": 140,
+      "revenue": 1120
+    },
+    {
+      "month": "2025-06",
+      "locationId": 3,
+      "category": "bakery",
+      "itemId": "matcha_croissant",
+      "units": 220,
+      "revenue": 1210
+    },
+    {
+      "month": "2025-06",
+      "locationId": 3,
+      "category": "bakery",
+      "itemId": "tres_leches_verde",
+      "units": 85,
+      "revenue": 510
+    },
+    {
+      "month": "2026-03",
+      "locationId": 4,
+      "category": "drinks",
+      "itemId": "brisa",
+      "units": 450,
+      "revenue": 3375
+    },
+    {
+      "month": "2026-03",
+      "locationId": 4,
+      "category": "drinks",
+      "itemId": "matchita_cortadito",
+      "units": 180,
+      "revenue": 1170
+    },
+    {
+      "month": "2026-03",
+      "locationId": 4,
+      "category": "bakery",
+      "itemId": "matcha_croissant",
+      "units": 280,
+      "revenue": 1540
+    },
+    {
+      "month": "2026-09",
+      "locationId": 5,
+      "category": "drinks",
+      "itemId": "brisa",
+      "units": 150,
+      "revenue": 1125
+    },
+    {
+      "month": "2026-09",
+      "locationId": 5,
+      "category": "drinks",
+      "itemId": "mango_season",
+      "units": 85,
+      "revenue": 722
+    },
+    {
+      "month": "2026-09",
+      "locationId": 5,
+      "category": "bakery",
+      "itemId": "matcha_croissant",
+      "units": 95,
+      "revenue": 522
+    }
+  ]
+}

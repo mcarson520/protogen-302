@@ -1,0 +1,84 @@
+{
+  "costs": [
+    {
+      "quarter": "Q2 2024",
+      "date": "2024-04-01",
+      "matcharPerKg": 180,
+      "marginPerLatte": 0.72,
+      "marginPerPastry": 0.65,
+      "marginPerRetail": 0.55
+    },
+    {
+      "quarter": "Q3 2024",
+      "date": "2024-07-01",
+      "matcharPerKg": 195,
+      "marginPerLatte": 0.70,
+      "marginPerPastry": 0.65,
+      "marginPerRetail": 0.55
+    },
+    {
+      "quarter": "Q4 2024",
+      "date": "2024-10-01",
+      "matcharPerKg": 215,
+      "marginPerLatte": 0.68,
+      "marginPerPastry": 0.64,
+      "marginPerRetail": 0.54
+    },
+    {
+      "quarter": "Q1 2025",
+      "date": "2025-01-01",
+      "matcharPerKg": 235,
+      "marginPerLatte": 0.66,
+      "marginPerPastry": 0.64,
+      "marginPerRetail": 0.53
+    },
+    {
+      "quarter": "Q2 2025",
+      "date": "2025-04-01",
+      "matcharPerKg": 255,
+      "marginPerLatte": 0.64,
+      "marginPerPastry": 0.64,
+      "marginPerRetail": 0.52
+    },
+    {
+      "quarter": "Q3 2025",
+      "date": "2025-07-01",
+      "matcharPerKg": 275,
+      "marginPerLatte": 0.62,
+      "marginPerPastry": 0.65,
+      "marginPerRetail": 0.51
+    },
+    {
+      "quarter": "Q4 2025",
+      "date": "2025-10-01",
+      "matcharPerKg": 295,
+      "marginPerLatte": 0.60,
+      "marginPerPastry": 0.65,
+      "marginPerRetail": 0.50
+    },
+    {
+      "quarter": "Q1 2026",
+      "date": "2026-01-01",
+      "matcharPerKg": 310,
+      "marginPerLatte": 0.59,
+      "marginPerPastry": 0.65,
+      "marginPerRetail": 0.49
+    },
+    {
+      "quarter": "Q2 2026",
+      "date": "2026-04-01",
+      "matcharPerKg": 325,
+      "marginPerLatte": 0.58,
+      "marginPerPastry": 0.65,
+      "marginPerRetail": 0.48
+    },
+    {
+      "quarter": "Q3 2026",
+      "date": "2026-07-01",
+      "matcharPerKg": 330,
+      "marginPerLatte": 0.58,
+      "marginPerPastry": 0.65,
+      "marginPerRetail": 0.48
+    }
+  ]
+}
