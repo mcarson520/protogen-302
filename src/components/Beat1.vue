@@ -1,5 +1,5 @@
 <template>
-  <section class="beat beat-1">
+  <section class="beat-1">
     <!-- Header Section -->
     <div class="beat-content">
       <div class="big-number">
