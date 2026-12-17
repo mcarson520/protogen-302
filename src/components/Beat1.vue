@@ -31,22 +31,22 @@
     <!-- Chart -->
     <div class="chart-wrapper">
       <svg
-        :viewBox="`0 0 1200 500`"
+        :viewBox="`0 0 1300 550`"
         class="stacked-area-chart"
         :style="{ maxWidth: '100%', height: 'auto' }"
       >
         <!-- Grid -->
         <defs>
-          <pattern id="grid" width="85.7" height="1" patternUnits="userSpaceOnUse">
+          <pattern id="grid" width="92.8" height="1" patternUnits="userSpaceOnUse">
             <line x1="0" y1="0" x2="0" y2="500" stroke="#E6E0D0" stroke-width="0.5" />
           </pattern>
         </defs>
-        <rect width="1200" height="500" fill="url(#grid)" />
+        <rect x="0" y="0" width="1300" height="500" fill="url(#grid)" />
 
         <!-- Y-axis labels and gridlines -->
         <g class="y-axis">
-          <line v-for="(val, i) in yAxisLabels" :key="`gridline-${i}`" x1="100" :y1="getYCoord(val)" x2="1050" :y2="getYCoord(val)" stroke="#E6E0D0" stroke-width="0.5" />
-          <text v-for="(val, i) in yAxisLabels" :key="`y-label-${i}`" x="95" :y="getYCoord(val) + 4" text-anchor="end" font-size="12" fill="#2f4a2a">
+          <line v-for="(val, i) in yAxisLabels" :key="`gridline-${i}`" x1="130" :y1="getYCoord(val)" x2="1150" :y2="getYCoord(val)" stroke="#E6E0D0" stroke-width="0.5" />
+          <text v-for="(val, i) in yAxisLabels" :key="`y-label-${i}`" x="120" :y="getYCoord(val) + 4" text-anchor="end" font-size="12" fill="#2f4a2a">
             ${{ Math.round(val) }}k
           </text>
         </g>
@@ -56,7 +56,7 @@
           <rect
             v-for="shop in visibleShops"
             :key="`not-open-${shop.id}`"
-            x="100"
+            x="130"
             y="20"
             :width="getNotOpenWidth(shop)"
             height="480"
@@ -66,7 +66,7 @@
           <text
             v-for="shop in visibleShops"
             :key="`not-open-text-${shop.id}`"
-            :x="100 + getNotOpenWidth(shop) / 2"
+            :x="130 + getNotOpenWidth(shop) / 2"
             y="270"
             text-anchor="middle"
             font-size="14"
@@ -136,7 +136,7 @@
           <text
             v-for="shop in shops"
             :key="`label-${shop.id}`"
-            x="1070"
+            x="1170"
             :y="getLabelY(shop)"
             font-size="12"
             fill="#2f4a2a"
@@ -258,7 +258,7 @@ const openingMarkers = computed(() => {
 })
 
 const getXCoord = (idx: number) => {
-  return 100 + (idx / (quarters.length - 1)) * 940
+  return 130 + (idx / (quarters.length - 1)) * 1000
 }
 
 const getYCoord = (value: number) => {
@@ -355,8 +355,8 @@ const getLabelY = (shop: Shop) => {
 
 const getNotOpenWidth = (shop: Shop) => {
   const firstOpenIdx = shop.values.findIndex(v => v !== null)
-  if (firstOpenIdx === -1) return 940
-  return getXCoord(firstOpenIdx) - 100
+  if (firstOpenIdx === -1) return 1000
+  return getXCoord(firstOpenIdx) - 130
 }
 
 const latestValue = (shop: Shop) => {
