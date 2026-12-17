@@ -77,8 +77,13 @@ const chartOptions = computed(() => ({
   },
   scales: {
     y: {
+      beginAtZero: true,
       grid: {
         color: 'var(--color-neutral-100)',
+      },
+      title: {
+        display: true,
+        text: '$k',
       },
       ticks: {
         font: {
@@ -86,6 +91,9 @@ const chartOptions = computed(() => ({
           size: 11,
         },
         color: '#2f4a2a',
+        callback: function(value: any) {
+          return value
+        },
       },
     },
     x: {
