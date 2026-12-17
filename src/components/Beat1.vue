@@ -46,9 +46,35 @@
 
         <!-- Y-axis labels and gridlines -->
         <g class="y-axis">
-          <line v-for="i in 5" :key="`gridline-${i}`" :x1="80" :y1="`${500 - i * 100}`" x2="950" :y2="`${500 - i * 100}`" stroke="#E6E0D0" stroke-width="0.5" />
-          <text v-for="i in 5" :key="`y-label-${i}`" x="70" :y="`${502 - i * 100}`" text-anchor="end" font-size="12" fill="#2f4a2a">
+          <line v-for="i in 5" :key="`gridline-${i}`" x1="80" :y1="500 - i * 100" x2="950" :y2="500 - i * 100" stroke="#E6E0D0" stroke-width="0.5" />
+          <text v-for="i in 5" :key="`y-label-${i}`" x="70" :y="502 - i * 100" text-anchor="end" font-size="12" fill="#2f4a2a">
             ${{ i * 80 }}k
+          </text>
+        </g>
+
+        <!-- "Not open yet" areas for single shop view -->
+        <g v-if="selectedShop" class="not-open-areas">
+          <rect
+            v-for="shop in visibleShops"
+            :key="`not-open-${shop.id}`"
+            x="80"
+            y="20"
+            :width="getNotOpenWidth(shop)"
+            height="480"
+            fill="#F3EEE2"
+            opacity="0.4"
+          />
+          <text
+            v-for="shop in visibleShops"
+            :key="`not-open-text-${shop.id}`"
+            :x="80 + getNotOpenWidth(shop) / 2"
+            y="270"
+            text-anchor="middle"
+            font-size="14"
+            fill="#999"
+            opacity="0.6"
+          >
+            Not open yet
           </text>
         </g>
 
@@ -302,6 +328,12 @@ const getLabelY = (shop: Shop) => {
     if (val !== null) cumulative += val
   }
   return 0
+}
+
+const getNotOpenWidth = (shop: Shop) => {
+  const firstOpenIdx = shop.values.findIndex(v => v !== null)
+  if (firstOpenIdx === -1) return 870
+  return getXCoord(firstOpenIdx) - 80
 }
 
 const latestValue = (shop: Shop) => {
