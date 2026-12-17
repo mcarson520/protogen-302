@@ -45,8 +45,8 @@
 
         <!-- Y-axis labels and gridlines -->
         <g class="y-axis">
-          <line v-for="(val, i) in yAxisLabels" :key="`gridline-${i}`" x1="80" :y1="getYCoord(val)" x2="1050" :y2="getYCoord(val)" stroke="#E6E0D0" stroke-width="0.5" />
-          <text v-for="(val, i) in yAxisLabels" :key="`y-label-${i}`" x="70" :y="getYCoord(val) + 4" text-anchor="end" font-size="12" fill="#2f4a2a">
+          <line v-for="(val, i) in yAxisLabels" :key="`gridline-${i}`" x1="100" :y1="getYCoord(val)" x2="1050" :y2="getYCoord(val)" stroke="#E6E0D0" stroke-width="0.5" />
+          <text v-for="(val, i) in yAxisLabels" :key="`y-label-${i}`" x="95" :y="getYCoord(val) + 4" text-anchor="end" font-size="12" fill="#2f4a2a">
             ${{ Math.round(val) }}k
           </text>
         </g>
@@ -56,7 +56,7 @@
           <rect
             v-for="shop in visibleShops"
             :key="`not-open-${shop.id}`"
-            x="80"
+            x="100"
             y="20"
             :width="getNotOpenWidth(shop)"
             height="480"
@@ -66,7 +66,7 @@
           <text
             v-for="shop in visibleShops"
             :key="`not-open-text-${shop.id}`"
-            :x="80 + getNotOpenWidth(shop) / 2"
+            :x="100 + getNotOpenWidth(shop) / 2"
             y="270"
             text-anchor="middle"
             font-size="14"
@@ -258,7 +258,7 @@ const openingMarkers = computed(() => {
 })
 
 const getXCoord = (idx: number) => {
-  return 80 + (idx / (quarters.length - 1)) * 970
+  return 100 + (idx / (quarters.length - 1)) * 940
 }
 
 const getYCoord = (value: number) => {
@@ -355,8 +355,8 @@ const getLabelY = (shop: Shop) => {
 
 const getNotOpenWidth = (shop: Shop) => {
   const firstOpenIdx = shop.values.findIndex(v => v !== null)
-  if (firstOpenIdx === -1) return 970
-  return getXCoord(firstOpenIdx) - 80
+  if (firstOpenIdx === -1) return 940
+  return getXCoord(firstOpenIdx) - 100
 }
 
 const latestValue = (shop: Shop) => {
