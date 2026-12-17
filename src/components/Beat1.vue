@@ -6,7 +6,6 @@
         <span class="value">$18k → $310k</span>
         <span class="unit">a month</span>
       </div>
-      <p class="caption">First pop-up, Jul 2023 → five shops, Nov 2026.</p>
     </div>
 
     <!-- Shop Pills -->
@@ -89,25 +88,13 @@
           />
         </g>
 
-        <!-- Opening markers -->
-        <g v-if="!selectedShop" class="opening-markers">
-          <line
-            v-for="marker in openingMarkers"
-            :key="`line-${marker.quarter}`"
-            :x1="getXCoord(marker.index)"
-            :y1="20"
-            :x2="getXCoord(marker.index)"
-            y2="500"
-            stroke="#2f4a2a"
-            stroke-width="1"
-            stroke-dasharray="4,4"
-            opacity="0.5"
-          />
+        <!-- Opening markers (labels above chart) -->
+        <g v-if="!selectedShop" class="opening-labels">
           <text
             v-for="marker in openingMarkers"
-            :key="`text-${marker.quarter}`"
+            :key="`marker-label-${marker.quarter}`"
             :x="getXCoord(marker.index)"
-            y="25"
+            y="12"
             text-anchor="middle"
             font-size="11"
             fill="#2f4a2a"
@@ -117,15 +104,31 @@
           </text>
           <text
             v-for="marker in openingMarkers"
-            :key="`date-${marker.quarter}`"
+            :key="`marker-date-${marker.quarter}`"
             :x="getXCoord(marker.index)"
-            y="38"
+            y="24"
             text-anchor="middle"
             font-size="10"
-            fill="#666"
+            fill="#999"
           >
             {{ marker.quarter }}
           </text>
+        </g>
+
+        <!-- Opening marker lines -->
+        <g v-if="!selectedShop" class="opening-markers">
+          <line
+            v-for="marker in openingMarkers"
+            :key="`line-${marker.quarter}`"
+            :x1="getXCoord(marker.index)"
+            y1="30"
+            :x2="getXCoord(marker.index)"
+            y2="500"
+            stroke="#2f4a2a"
+            stroke-width="1"
+            stroke-dasharray="4,4"
+            opacity="0.3"
+          />
         </g>
 
         <!-- Shop labels (right edge) -->
@@ -193,6 +196,9 @@
     <div v-if="selectedShop && selectedShopData?.isNew" class="new-shop-pill">
       Only 2 quarters of data so far, opened Sep 2026
     </div>
+
+    <!-- Caption below chart -->
+    <p class="caption">First pop-up, Jul 2023 → five shops, Nov 2026.</p>
 
     <!-- Footer -->
     <p class="footer">
@@ -382,7 +388,7 @@ const yAxisLabels = computed(() => {
 }
 
 .beat-content {
-  margin-bottom: var(--space-12);
+  margin-bottom: var(--space-8);
 }
 
 .big-number {
@@ -403,6 +409,7 @@ const yAxisLabels = computed(() => {
 .caption {
   font-size: var(--font-size-base);
   color: var(--color-neutral-600);
+  margin-top: var(--space-8);
   margin-bottom: var(--space-8);
 }
 
