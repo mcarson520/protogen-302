@@ -243,16 +243,17 @@ const openingMarkers = computed(() => {
     const shop = shops.find(s => s.id === selectedShop.value)
     if (!shop) return []
     const idx = quarters.indexOf(shop.openedQuarter)
-    return [{ quarter: shop.openedQuarter, shop: shop.name, index: idx }]
+    const dateStr = shop.openedLabel.split(' ').slice(-2).join(' ')
+    return [{ quarter: dateStr, shop: shop.name, index: idx }]
   }
 
   return [
-    { quarter: "Q3 '23", shop: "First pop-up", index: 0 },
-    { quarter: "Q1 '24", shop: "Flagship", index: 2 },
-    { quarter: "Q4 '24", shop: "Wynwood", index: 5 },
-    { quarter: "Q2 '25", shop: "Coral Gables", index: 7 },
-    { quarter: "Q1 '26", shop: "Brickell", index: 10 },
-    { quarter: "Q3 '26", shop: "Miami Beach", index: 12 },
+    { quarter: 'Jul 23', shop: 'First pop-up', index: 0 },
+    { quarter: 'Mar 24', shop: 'Flagship opens', index: 2 },
+    { quarter: 'Nov 24', shop: 'Wynwood', index: 5 },
+    { quarter: 'Jun 25', shop: 'Coral Gables', index: 7 },
+    { quarter: 'Mar 26', shop: 'Brickell', index: 10 },
+    { quarter: 'Sep 26', shop: 'Miami Beach', index: 12 },
   ]
 })
 
