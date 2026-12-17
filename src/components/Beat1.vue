@@ -1,0 +1,431 @@
+<template>
+  <section class="beat beat-1">
+    <!-- Header Section -->
+    <div class="beat-content">
+      <div class="big-number">
+        <span class="value">$18k → $310k</span>
+        <span class="unit">a month</span>
+      </div>
+      <p class="caption">First pop-up, Jul 2023 → five shops, Nov 2026.</p>
+    </div>
+
+    <!-- Shop Pills -->
+    <div class="shop-pills">
+      <button
+        class="pill"
+        :class="{ active: selectedShop === null }"
+        @click="selectedShop = null"
+      >
+        All shops
+      </button>
+      <button
+        v-for="shop in shops"
+        :key="shop.id"
+        class="pill"
+        :class="{ active: selectedShop === shop.id }"
+        @click="selectedShop = shop.id"
+      >
+        {{ shop.name }}
+      </button>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-wrapper">
+      <svg
+        :viewBox="`0 0 1000 500`"
+        class="stacked-area-chart"
+        :style="{ maxWidth: '100%', height: 'auto' }"
+      >
+        <!-- Grid -->
+        <defs>
+          <pattern id="grid" width="71.4" height="1" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="500" stroke="#E6E0D0" stroke-width="0.5" />
+          </pattern>
+        </defs>
+        <rect width="1000" height="500" fill="url(#grid)" />
+
+        <!-- Y-axis labels and gridlines -->
+        <g class="y-axis">
+          <line v-for="i in 5" :key="`gridline-${i}`" :x1="80" :y1="`${500 - i * 100}`" x2="950" :y2="`${500 - i * 100}`" stroke="#E6E0D0" stroke-width="0.5" />
+          <text v-for="i in 5" :key="`y-label-${i}`" x="70" :y="`${502 - i * 100}`" text-anchor="end" font-size="12" fill="#2f4a2a">
+            ${{ i * 80 }}k
+          </text>
+        </g>
+
+        <!-- Stacked areas or single shop area -->
+        <g class="areas">
+          <path
+            v-for="(shop, idx) in visibleShops"
+            :key="shop.id"
+            :d="getAreaPath(shop, idx)"
+            :fill="shop.color"
+            :opacity="0.8"
+          />
+        </g>
+
+        <!-- Opening markers -->
+        <g v-if="!selectedShop" class="opening-markers">
+          <line
+            v-for="marker in openingMarkers"
+            :key="`line-${marker.quarter}`"
+            :x1="getXCoord(marker.index)"
+            :y1="20"
+            :x2="getXCoord(marker.index)"
+            y2="500"
+            stroke="#2f4a2a"
+            stroke-width="1"
+            stroke-dasharray="4,4"
+            opacity="0.5"
+          />
+          <text
+            v-for="marker in openingMarkers"
+            :key="`text-${marker.quarter}`"
+            :x="getXCoord(marker.index)"
+            y="25"
+            text-anchor="middle"
+            font-size="11"
+            fill="#2f4a2a"
+            font-weight="600"
+          >
+            {{ marker.shop }}
+          </text>
+          <text
+            v-for="marker in openingMarkers"
+            :key="`date-${marker.quarter}`"
+            :x="getXCoord(marker.index)"
+            y="38"
+            text-anchor="middle"
+            font-size="10"
+            fill="#666"
+          >
+            {{ marker.quarter }}
+          </text>
+        </g>
+
+        <!-- Shop labels (right edge) -->
+        <g v-if="!selectedShop" class="shop-labels">
+          <text
+            v-for="shop in shops"
+            :key="`label-${shop.id}`"
+            x="960"
+            :y="getLabelY(shop)"
+            font-size="12"
+            fill="#2f4a2a"
+            font-weight="600"
+          >
+            {{ shop.name }} ${{ latestValue(shop) }}k
+          </text>
+        </g>
+
+        <!-- X-axis labels -->
+        <g class="x-axis">
+          <text
+            v-for="(q, idx) in quarters"
+            :key="`x-${idx}`"
+            :x="getXCoord(idx)"
+            y="520"
+            text-anchor="middle"
+            font-size="11"
+            fill="#2f4a2a"
+          >
+            {{ q }}
+          </text>
+        </g>
+
+        <!-- Hover area for tooltips -->
+        <g class="hover-layer">
+          <rect
+            v-for="(q, idx) in quarters"
+            :key="`hover-${idx}`"
+            :x="getXCoord(idx) - 25"
+            y="20"
+            width="50"
+            height="480"
+            fill="transparent"
+            @mouseover="hoveredQuarter = idx"
+            @mouseout="hoveredQuarter = null"
+          />
+        </g>
+
+        <!-- Tooltip -->
+        <g v-if="hoveredQuarter !== null" class="tooltip" :transform="`translate(${getXCoord(hoveredQuarter)}, 100)`">
+          <rect x="-60" y="-15" width="120" height="60" rx="6" fill="white" filter="drop-shadow(0 2px 8px rgba(0,0,0,0.1))" />
+          <text x="0" y="0" text-anchor="middle" font-size="12" font-weight="600" fill="#2f4a2a">
+            {{ quarters[hoveredQuarter] }}
+          </text>
+          <text x="0" y="16" text-anchor="middle" font-size="11" fill="#666">
+            Total: ${{ totals[hoveredQuarter] }}k
+          </text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Single shop description -->
+    <p v-if="selectedShop" class="shop-description">
+      {{ getShopDescription() }}
+    </p>
+
+    <!-- Footer -->
+    <p class="footer">
+      <span>Average monthly revenue per quarter. Hover or tap a quarter for the breakdown. Picking one shop zooms the scale to that shop.</span>
+      <span class="invented-pill">Invented data</span>
+    </p>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import revenueData from '../data/revenue-quarterly.json'
+
+interface Shop {
+  id: string
+  name: string
+  color: string
+  openedQuarter: string
+  openedLabel: string
+  share: number
+  description: string
+  values: (number | null)[]
+  isNew?: boolean
+}
+
+const selectedShop = ref<string | null>(null)
+const hoveredQuarter = ref<number | null>(null)
+
+const quarters = revenueData.quarters
+const shops = revenueData.shops as Shop[]
+const totals = revenueData.totals
+
+const visibleShops = computed(() => {
+  if (selectedShop.value) {
+    return shops.filter(s => s.id === selectedShop.value)
+  }
+  return shops
+})
+
+const openingMarkers = computed(() => {
+  if (selectedShop.value) {
+    const shop = shops.find(s => s.id === selectedShop.value)
+    if (!shop) return []
+    const idx = quarters.indexOf(shop.openedQuarter)
+    return [{ quarter: shop.openedQuarter, shop: shop.name, index: idx }]
+  }
+
+  return [
+    { quarter: "Q3 '23", shop: "First pop-up", index: 0 },
+    { quarter: "Q1 '24", shop: "Flagship", index: 2 },
+    { quarter: "Q4 '24", shop: "Wynwood", index: 5 },
+    { quarter: "Q2 '25", shop: "Coral Gables", index: 7 },
+    { quarter: "Q1 '26", shop: "Brickell", index: 10 },
+    { quarter: "Q3 '26", shop: "Miami Beach", index: 12 },
+  ]
+})
+
+const getXCoord = (idx: number) => {
+  return 80 + (idx / (quarters.length - 1)) * 870
+}
+
+const getYCoord = (value: number) => {
+  const maxValue = 320
+  return 500 - (value / maxValue) * 480
+}
+
+const getAreaPath = (shop: Shop, layerIdx: number) => {
+  if (selectedShop.value) {
+    // Single shop view: solid area from bottom
+    const points: Array<[number, number]> = []
+    for (let i = 0; i < quarters.length; i++) {
+      const val = shop.values[i]
+      if (val !== null) {
+        points.push([getXCoord(i), getYCoord(val)])
+      }
+    }
+    if (points.length === 0) return ''
+
+    // Build closed path: top line + bottom line back
+    let pathD = `M ${points[0][0]},${points[0][1]}`
+    for (let i = 1; i < points.length; i++) {
+      pathD += ` L ${points[i][0]},${points[i][1]}`
+    }
+    // Return to baseline
+    for (let i = points.length - 1; i >= 0; i--) {
+      pathD += ` L ${points[i][0]},500`
+    }
+    pathD += ' Z'
+    return pathD
+  } else {
+    // Stacked view: cumulative areas
+    const topPoints: Array<[number, number]> = []
+    const bottomPoints: Array<[number, number]> = []
+
+    for (let i = 0; i < quarters.length; i++) {
+      let cumulativeBelow = 0
+      for (let j = 0; j < layerIdx; j++) {
+        const val = shops[j].values[i]
+        if (val !== null) cumulativeBelow += val
+      }
+
+      const val = shop.values[i]
+      if (val !== null) {
+        topPoints.push([getXCoord(i), getYCoord(cumulativeBelow + val)])
+        bottomPoints.push([getXCoord(i), getYCoord(cumulativeBelow)])
+      }
+    }
+    if (topPoints.length === 0) return ''
+
+    // Build path
+    let pathD = `M ${topPoints[0][0]},${topPoints[0][1]}`
+    for (let i = 1; i < topPoints.length; i++) {
+      pathD += ` L ${topPoints[i][0]},${topPoints[i][1]}`
+    }
+    for (let i = bottomPoints.length - 1; i >= 0; i--) {
+      pathD += ` L ${bottomPoints[i][0]},${bottomPoints[i][1]}`
+    }
+    pathD += ' Z'
+    return pathD
+  }
+}
+
+const getLabelY = (shop: Shop) => {
+  let cumulative = 0
+  const idx = quarters.length - 1
+
+  for (const s of shops) {
+    if (s.id === shop.id) {
+      const val = s.values[idx]
+      if (val !== null) {
+        return getYCoord(cumulative + val / 2)
+      }
+      return 0
+    }
+    const val = s.values[idx]
+    if (val !== null) cumulative += val
+  }
+  return 0
+}
+
+const latestValue = (shop: Shop) => {
+  const val = shop.values[quarters.length - 1]
+  return val ?? 0
+}
+
+const getShopDescription = () => {
+  const shop = shops.find(s => s.id === selectedShop.value)
+  return shop?.description || ''
+}
+</script>
+
+<style scoped>
+.beat-1 {
+  margin-bottom: var(--space-16);
+}
+
+.beat-content {
+  margin-bottom: var(--space-12);
+}
+
+.big-number {
+  font-family: var(--font-family-serif);
+  font-size: 52px;
+  font-weight: 700;
+  color: #2f4a2a;
+  margin-bottom: var(--space-2);
+  line-height: 1.1;
+}
+
+.unit {
+  font-size: 24px;
+  font-weight: 400;
+  margin-left: var(--space-2);
+}
+
+.caption {
+  font-size: var(--font-size-base);
+  color: var(--color-neutral-600);
+  margin-bottom: var(--space-8);
+}
+
+.shop-pills {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-12);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.pill {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 20px;
+  border: 1px solid #E6E0D0;
+  background-color: white;
+  color: #2f4a2a;
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.pill.active {
+  background-color: #2f4a2a;
+  color: white;
+  border-color: #2f4a2a;
+}
+
+.pill:hover {
+  border-color: #2f4a2a;
+}
+
+.chart-wrapper {
+  margin-bottom: var(--space-12);
+  background-color: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.stacked-area-chart {
+  font-family: var(--font-family-sans);
+}
+
+.shop-description {
+  font-size: var(--font-size-base);
+  color: var(--color-neutral-700);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-8);
+}
+
+.footer {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-500);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.invented-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 12px;
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-600);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .big-number {
+    font-size: 36px;
+  }
+
+  .unit {
+    font-size: 18px;
+  }
+
+  .shop-pills {
+    min-width: 100%;
+  }
+}
+</style>

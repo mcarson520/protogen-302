@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import Beat1 from '../components/Beat1.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
@@ -16,10 +17,9 @@ interface BeatConfig {
   interaction?: string
 }
 
-const { beat1Data, beat2Data, beat3Data, beat56Data, beat7Data, beat9Data, beat10Data, beat11Data } = useMatchitaData()
+const { beat2Data, beat3Data, beat56Data, beat7Data, beat9Data, beat10Data, beat11Data } = useMatchitaData()
 
 // Load data
-const data1 = ref(beat1Data())
 const data2 = ref(beat2Data())
 const data3 = ref(beat3Data())
 const data5 = ref(beat56Data())
@@ -164,8 +164,11 @@ const sections: Array<{
           <p class="section-tagline">{{ section.tagline }}</p>
         </div>
 
+        <!-- Opening beat (special component) -->
+        <Beat1 v-if="section.id === 'question'" />
+
         <!-- Beats within section -->
-        <article v-for="(beat, beatIdx) in section.beats" :key="beatIdx" :class="['beat', { 'is-opening': beat.isOpening, 'is-decision': beat.isDecision }]">
+        <article v-for="(beat, beatIdx) in section.beats" :key="beatIdx" :class="['beat', { 'is-opening': beat.isOpening, 'is-decision': beat.isDecision }]" v-show="!beat.isOpening">
           <div class="beat-content">
             <h3>{{ beat.headline }}</h3>
             <p class="beat-text">{{ beat.description }}</p>
@@ -176,12 +179,6 @@ const sections: Array<{
 
           <div class="beat-chart">
             <!-- Line charts -->
-            <LineChart
-              v-if="beat.chartType === 'line' && beat.dataKey === 'data1'"
-              :labels="data1.labels"
-              :datasets="data1.datasets"
-              :height="350"
-            />
             <LineChart
               v-else-if="beat.chartType === 'line' && beat.dataKey === 'data5-daily'"
               :labels="data5.daily.labels"
