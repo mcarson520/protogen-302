@@ -46,9 +46,9 @@
 
         <!-- Y-axis labels and gridlines -->
         <g class="y-axis">
-          <line v-for="i in 5" :key="`gridline-${i}`" x1="80" :y1="500 - i * 100" x2="950" :y2="500 - i * 100" stroke="#E6E0D0" stroke-width="0.5" />
-          <text v-for="i in 5" :key="`y-label-${i}`" x="70" :y="502 - i * 100" text-anchor="end" font-size="12" fill="#2f4a2a">
-            ${{ i * 80 }}k
+          <line v-for="(val, i) in yAxisLabels" :key="`gridline-${i}`" x1="80" :y1="getYCoord(val)" x2="950" :y2="getYCoord(val)" stroke="#E6E0D0" stroke-width="0.5" />
+          <text v-for="(val, i) in yAxisLabels" :key="`y-label-${i}`" x="70" :y="getYCoord(val) + 4" text-anchor="end" font-size="12" fill="#2f4a2a">
+            ${{ Math.round(val) }}k
           </text>
         </g>
 
@@ -255,8 +255,21 @@ const getXCoord = (idx: number) => {
 }
 
 const getYCoord = (value: number) => {
-  const maxValue = 320
+  const maxValue = selectedShop.value ? getMaxForShop() : 320
   return 500 - (value / maxValue) * 480
+}
+
+const getMaxForShop = () => {
+  if (!selectedShop.value) return 320
+  const shop = shops.find(s => s.id === selectedShop.value)
+  if (!shop) return 320
+
+  const maxVal = Math.max(...shop.values.filter(v => v !== null))
+  if (!maxVal) return 40
+
+  // Round up to nearest $20k
+  const rounded = Math.ceil(maxVal / 20) * 20
+  return Math.max(rounded, 40)
 }
 
 const getAreaPath = (shop: Shop, layerIdx: number) => {
@@ -351,6 +364,15 @@ const getShopDescription = () => {
 
 const selectedShopData = computed(() => {
   return shops.find(s => s.id === selectedShop.value)
+})
+
+const yAxisMax = computed(() => {
+  return selectedShop.value ? getMaxForShop() : 320
+})
+
+const yAxisLabels = computed(() => {
+  const max = yAxisMax.value
+  return [max * 0.75, max * 0.5, max * 0.25, 0]
 })
 </script>
 
