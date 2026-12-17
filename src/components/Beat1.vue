@@ -146,7 +146,7 @@
         <!-- X-axis labels -->
         <g class="x-axis">
           <text
-            v-for="(q, idx) in quarters"
+            v-for="(_, idx) in quarters"
             :key="`x-${idx}`"
             :x="getXCoord(idx)"
             y="520"
@@ -154,14 +154,14 @@
             font-size="11"
             fill="#2f4a2a"
           >
-            {{ q }}
+            {{ quarters[idx] }}
           </text>
         </g>
 
         <!-- Hover area for tooltips -->
         <g class="hover-layer">
           <rect
-            v-for="(q, idx) in quarters"
+            v-for="(_, idx) in quarters"
             :key="`hover-${idx}`"
             :x="getXCoord(idx) - 25"
             y="20"

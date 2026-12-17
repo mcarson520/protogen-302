@@ -168,23 +168,24 @@ const sections: Array<{
         <Beat1 v-if="section.id === 'question'" />
 
         <!-- Beats within section -->
-        <article v-for="(beat, beatIdx) in section.beats" :key="beatIdx" :class="['beat', { 'is-opening': beat.isOpening, 'is-decision': beat.isDecision }]" v-show="!beat.isOpening">
-          <div class="beat-content">
-            <h3>{{ beat.headline }}</h3>
-            <p class="beat-text">{{ beat.description }}</p>
-            <div v-if="beat.hasInteraction" class="beat-interaction">
-              <small>💡 {{ beat.interaction }}</small>
+        <template v-else>
+          <article v-for="(beat, beatIdx) in section.beats" :key="beatIdx" :class="['beat', { 'is-opening': beat.isOpening, 'is-decision': beat.isDecision }]" v-show="!beat.isOpening">
+            <div class="beat-content">
+              <h3>{{ beat.headline }}</h3>
+              <p class="beat-text">{{ beat.description }}</p>
+              <div v-if="beat.hasInteraction" class="beat-interaction">
+                <small>💡 {{ beat.interaction }}</small>
+              </div>
             </div>
-          </div>
 
-          <div class="beat-chart">
-            <!-- Line charts -->
-            <LineChart
-              v-else-if="beat.chartType === 'line' && beat.dataKey === 'data5-daily'"
-              :labels="data5.daily.labels"
-              :datasets="data5.daily.datasets"
-              :height="350"
-            />
+            <div class="beat-chart">
+              <!-- Line charts -->
+              <LineChart
+                v-if="beat.chartType === 'line' && beat.dataKey === 'data5-daily'"
+                :labels="data5.daily.labels"
+                :datasets="data5.daily.datasets"
+                :height="350"
+              />
             <LineChart
               v-else-if="beat.chartType === 'line' && beat.dataKey === 'data7'"
               :labels="data7.labels"
@@ -242,7 +243,8 @@ const sections: Array<{
               <p>{{ beat.headline }}</p>
             </div>
           </div>
-        </article>
+          </article>
+        </template>
       </section>
 
       <!-- Growth Plan -->
