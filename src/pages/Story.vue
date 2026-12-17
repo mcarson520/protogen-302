@@ -157,18 +157,15 @@ const sections: Array<{
 
     <!-- Story Sections -->
     <main class="story-container">
-      <!-- Section: The Question -->
+      <!-- Sections with beats -->
       <section v-for="section in sections" :key="section.id" :class="['story-section', `section-${section.id}`]">
         <div class="section-header">
           <h2>{{ section.title }}</h2>
           <p class="section-tagline">{{ section.tagline }}</p>
         </div>
 
-        <!-- Opening beat (special component) -->
+        <!-- Opening beat (special component) for question section only -->
         <Beat1 v-if="section.id === 'question'" />
-
-        <!-- Beats within section -->
-        <template v-else>
           <article v-for="(beat, beatIdx) in section.beats" :key="beatIdx" :class="['beat', { 'is-opening': beat.isOpening, 'is-decision': beat.isDecision }]" v-show="!beat.isOpening">
             <div class="beat-content">
               <h3>{{ beat.headline }}</h3>
@@ -244,7 +241,6 @@ const sections: Array<{
             </div>
           </div>
           </article>
-        </template>
       </section>
 
       <!-- Growth Plan -->
