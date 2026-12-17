@@ -83,7 +83,7 @@ export const useMatchitaData = () => {
         {
           label: 'Units Sold',
           data: sorted.map(item => item.units),
-          backgroundColor: '#5e8c3a',
+          backgroundColor: '#2f4a2a',
         },
       ],
     }
@@ -99,7 +99,7 @@ export const useMatchitaData = () => {
         {
           label: 'Pairing Rate (%)',
           data: topPairings.map(p => Math.round(p.pairingRate * 100)),
-          backgroundColor: '#f2789f',
+          backgroundColor: '#2f4a2a',
         },
       ],
     }
@@ -121,8 +121,8 @@ export const useMatchitaData = () => {
           {
             label: 'Daily Revenue ($100s)',
             data: ubeRevenue,
-            borderColor: '#f2789f',
-            backgroundColor: 'rgba(242, 120, 159, 0.1)',
+            borderColor: '#2f4a2a',
+            backgroundColor: 'rgba(47, 74, 42, 0.1)',
           },
         ],
       },
@@ -137,8 +137,8 @@ export const useMatchitaData = () => {
               y: Math.round(p.newCustomersReturned * 100),
               label: p.itemName,
             })),
-            backgroundColor: 'rgba(94, 140, 58, 0.5)',
-            borderColor: '#5e8c3a',
+            backgroundColor: 'rgba(47, 74, 42, 0.5)',
+            borderColor: '#2f4a2a',
           },
         ],
       },
@@ -160,8 +160,8 @@ export const useMatchitaData = () => {
             Math.round(regularCohorts[0]?.retentionAt6Months * 100 || 0),
             Math.round(regularCohorts[0]?.retentionAt12Months * 100 || 0),
           ],
-          borderColor: '#5e8c3a',
-          backgroundColor: 'rgba(94, 140, 58, 0.1)',
+          borderColor: '#2f4a2a',
+          backgroundColor: 'rgba(47, 74, 42, 0.1)',
         },
         {
           label: 'Viral weeks (retention %)',
@@ -170,8 +170,8 @@ export const useMatchitaData = () => {
             Math.round(viralCohorts[0]?.retentionAt6Months * 100 || 0),
             Math.round(viralCohorts[0]?.retentionAt12Months * 100 || 0),
           ],
-          borderColor: '#f2789f',
-          backgroundColor: 'rgba(242, 120, 159, 0.1)',
+          borderColor: '#5e8c3a',
+          backgroundColor: 'rgba(94, 140, 58, 0.1)',
         },
       ],
     }
@@ -185,8 +185,8 @@ export const useMatchitaData = () => {
         {
           label: 'Matcha Cost per kg ($)',
           data: costs.costs.map(c => c.matcharPerKg),
-          borderColor: '#5e8c3a',
-          backgroundColor: 'rgba(94, 140, 58, 0.1)',
+          borderColor: '#2f4a2a',
+          backgroundColor: 'rgba(47, 74, 42, 0.1)',
         },
       ],
     }
@@ -204,7 +204,7 @@ export const useMatchitaData = () => {
         {
           label: 'Loyalty Members',
           data: topAreas.map(a => a.loyaltyMembers),
-          backgroundColor: '#5e8c3a',
+          backgroundColor: '#2f4a2a',
         },
       ],
     }

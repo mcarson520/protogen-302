@@ -9,18 +9,11 @@
   --matcha-100: #e6efd8;
 
   --cream: #fbf6ec;
-  --teal: #17a9a4;
-  --flamingo: #f2789f;
-  --sunset: linear-gradient(90deg, #5b2a86, #c2458a, #f47b4f, #ffb547);
 
   /* Semantic Colors */
   --color-primary: var(--matcha-600);
   --color-primary-light: var(--matcha-300);
   --color-primary-dark: var(--matcha-900);
-
-  --color-accent: var(--flamingo);
-  --color-accent-light: #f8a8c0;
-  --color-accent-dark: #da4a6f;
 
   --color-success: #10b981;
   --color-success-light: #34d399;

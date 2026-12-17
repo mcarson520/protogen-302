@@ -126,8 +126,8 @@ const chartOptions = computed(() => ({
 const chartData = computed(() => ({
   datasets: props.datasets.map((dataset) => ({
     ...dataset,
-    backgroundColor: dataset.backgroundColor || 'rgba(94, 140, 58, 0.6)',
-    borderColor: dataset.borderColor || '#5e8c3a',
+    backgroundColor: dataset.backgroundColor || 'rgba(47, 74, 42, 0.5)',
+    borderColor: dataset.borderColor || '#2f4a2a',
     borderWidth: 1,
     pointRadius: 6,
     pointHoverRadius: 8,

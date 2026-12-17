@@ -103,14 +103,9 @@ const chartOptions = computed(() => ({
 
 const chartData = computed(() => ({
   labels: props.labels,
-  datasets: props.datasets.map((dataset, index) => ({
+  datasets: props.datasets.map((dataset) => ({
     ...dataset,
-    backgroundColor: dataset.backgroundColor || [
-      '#5e8c3a',
-      '#f2789f',
-      '#17a9a4',
-      '#a8c686',
-    ][index % 4],
+    backgroundColor: dataset.backgroundColor || '#2f4a2a',
     borderRadius: 6,
     borderSkipped: false,
   })),
