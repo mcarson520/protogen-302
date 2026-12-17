@@ -166,6 +166,9 @@ const sections: Array<{
 
         <!-- Opening beat (special component) for question section only -->
         <Beat1 v-if="section.id === 'question'" />
+
+        <!-- Regular beats for all other sections -->
+        <template v-if="section.id !== 'question'">
           <article v-for="(beat, beatIdx) in section.beats" :key="beatIdx" :class="['beat', { 'is-opening': beat.isOpening, 'is-decision': beat.isDecision }]" v-show="!beat.isOpening">
             <div class="beat-content">
               <h3>{{ beat.headline }}</h3>
@@ -241,6 +244,7 @@ const sections: Array<{
             </div>
           </div>
           </article>
+        </template>
       </section>
 
       <!-- Growth Plan -->
