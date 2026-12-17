@@ -23,8 +23,6 @@ export const useMatchitaData = () => {
 
   // Beat 1: Monthly sales growth
   const beat1Data = () => {
-    const monthLabels: string[] = []
-    const monthlyRevenue: number[] = []
     const monthMap: { [key: string]: number } = {}
 
     // Aggregate sales by month
@@ -32,24 +30,68 @@ export const useMatchitaData = () => {
       const month = sale.month
       if (!monthMap[month]) {
         monthMap[month] = 0
-        monthLabels.push(month)
       }
       monthMap[month] += sale.revenue
     })
 
-    monthLabels.sort().forEach(month => {
-      monthlyRevenue.push(Math.round(monthMap[month] / 1000)) // Convert to thousands
+    // Sort months chronologically
+    const sortedMonths = Object.keys(monthMap).sort()
+
+    // Format labels as "Jul '23", "Aug '23", etc.
+    const labels = sortedMonths.map(month => {
+      const [year, monthNum] = month.split('-')
+      const monthNames = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      const shortYear = year.substring(2)
+      return `${monthNames[parseInt(monthNum)]} '${shortYear}`
     })
 
+    const revenue = sortedMonths.map(month => Math.round(monthMap[month] / 1000)) // Convert to thousands
+
+    // Add shop opening markers
+    const shopOpenings = [
+      { month: '2024-03', name: 'Little River' },
+      { month: '2024-11', name: 'Wynwood' },
+      { month: '2025-06', name: 'Coral Gables' },
+      { month: '2026-03', name: 'Brickell' },
+      { month: '2026-09', name: 'Miami Beach' },
+    ]
+
+    // Create shop opening points
+    const shopOpeningData = sortedMonths.map((month, idx) => {
+      const shop = shopOpenings.find(s => s.month === month)
+      if (shop) {
+        return {
+          x: idx,
+          y: revenue[idx],
+          label: shop.name,
+        }
+      }
+      return null
+    }).filter(Boolean)
+
     return {
-      labels: monthLabels.map(m => m.substring(5)), // Show just month-year
+      labels,
       datasets: [
         {
           label: 'Monthly Revenue ($k)',
-          data: monthlyRevenue,
-          borderColor: 'var(--matcha-600)',
-          backgroundColor: 'rgba(94, 140, 58, 0.1)',
+          data: revenue,
+          borderColor: '#2f4a2a',
+          backgroundColor: 'rgba(47, 74, 42, 0.1)',
           fill: true,
+          borderWidth: 2,
+          tension: 0.4,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+        },
+        {
+          label: 'Shop Openings',
+          data: shopOpeningData,
+          borderColor: '#000000',
+          backgroundColor: '#000000',
+          pointRadius: 6,
+          pointHoverRadius: 8,
+          showLine: false,
+          pointStyle: 'circle',
         },
       ],
     }
