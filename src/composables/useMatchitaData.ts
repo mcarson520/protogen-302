@@ -83,7 +83,7 @@ export const useMatchitaData = () => {
         {
           label: 'Units Sold',
           data: sorted.map(item => item.units),
-          backgroundColor: 'var(--matcha-600)',
+          backgroundColor: '#5e8c3a',
         },
       ],
     }
@@ -99,7 +99,7 @@ export const useMatchitaData = () => {
         {
           label: 'Pairing Rate (%)',
           data: topPairings.map(p => Math.round(p.pairingRate * 100)),
-          backgroundColor: 'var(--flamingo)',
+          backgroundColor: '#f2789f',
         },
       ],
     }
@@ -121,7 +121,7 @@ export const useMatchitaData = () => {
           {
             label: 'Daily Revenue ($100s)',
             data: ubeRevenue,
-            borderColor: 'var(--flamingo)',
+            borderColor: '#f2789f',
             backgroundColor: 'rgba(242, 120, 159, 0.1)',
           },
         ],
@@ -138,7 +138,7 @@ export const useMatchitaData = () => {
               label: p.itemName,
             })),
             backgroundColor: 'rgba(94, 140, 58, 0.5)',
-            borderColor: 'var(--matcha-600)',
+            borderColor: '#5e8c3a',
           },
         ],
       },
@@ -160,7 +160,7 @@ export const useMatchitaData = () => {
             Math.round(regularCohorts[0]?.retentionAt6Months * 100 || 0),
             Math.round(regularCohorts[0]?.retentionAt12Months * 100 || 0),
           ],
-          borderColor: 'var(--matcha-600)',
+          borderColor: '#5e8c3a',
           backgroundColor: 'rgba(94, 140, 58, 0.1)',
         },
         {
@@ -170,7 +170,7 @@ export const useMatchitaData = () => {
             Math.round(viralCohorts[0]?.retentionAt6Months * 100 || 0),
             Math.round(viralCohorts[0]?.retentionAt12Months * 100 || 0),
           ],
-          borderColor: 'var(--flamingo)',
+          borderColor: '#f2789f',
           backgroundColor: 'rgba(242, 120, 159, 0.1)',
         },
       ],
@@ -185,7 +185,7 @@ export const useMatchitaData = () => {
         {
           label: 'Matcha Cost per kg ($)',
           data: costs.costs.map(c => c.matcharPerKg),
-          borderColor: 'var(--matcha-600)',
+          borderColor: '#5e8c3a',
           backgroundColor: 'rgba(94, 140, 58, 0.1)',
         },
       ],
@@ -204,7 +204,7 @@ export const useMatchitaData = () => {
         {
           label: 'Loyalty Members',
           data: topAreas.map(a => a.loyaltyMembers),
-          backgroundColor: 'var(--matcha-600)',
+          backgroundColor: '#5e8c3a',
         },
       ],
     }
