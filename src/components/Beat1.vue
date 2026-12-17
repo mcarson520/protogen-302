@@ -190,6 +190,9 @@
     <p v-if="selectedShop" class="shop-description">
       {{ getShopDescription() }}
     </p>
+    <div v-if="selectedShop && selectedShopData?.isNew" class="new-shop-pill">
+      Only 2 quarters of data so far, opened Sep 2026
+    </div>
 
     <!-- Footer -->
     <p class="footer">
@@ -345,6 +348,10 @@ const getShopDescription = () => {
   const shop = shops.find(s => s.id === selectedShop.value)
   return shop?.description || ''
 }
+
+const selectedShopData = computed(() => {
+  return shops.find(s => s.id === selectedShop.value)
+})
 </script>
 
 <style scoped>
@@ -424,6 +431,18 @@ const getShopDescription = () => {
   font-size: var(--font-size-base);
   color: var(--color-neutral-700);
   line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-8);
+}
+
+.new-shop-pill {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  background-color: #EEF4EC;
+  border: 1px solid #D0D8C8;
+  border-radius: 12px;
+  font-size: var(--font-size-sm);
+  color: #666;
+  font-weight: 500;
   margin-bottom: var(--space-8);
 }
 
