@@ -31,21 +31,21 @@
     <!-- Chart -->
     <div class="chart-wrapper">
       <svg
-        :viewBox="`0 0 1000 500`"
+        :viewBox="`0 0 1200 500`"
         class="stacked-area-chart"
         :style="{ maxWidth: '100%', height: 'auto' }"
       >
         <!-- Grid -->
         <defs>
-          <pattern id="grid" width="71.4" height="1" patternUnits="userSpaceOnUse">
+          <pattern id="grid" width="85.7" height="1" patternUnits="userSpaceOnUse">
             <line x1="0" y1="0" x2="0" y2="500" stroke="#E6E0D0" stroke-width="0.5" />
           </pattern>
         </defs>
-        <rect width="1000" height="500" fill="url(#grid)" />
+        <rect width="1200" height="500" fill="url(#grid)" />
 
         <!-- Y-axis labels and gridlines -->
         <g class="y-axis">
-          <line v-for="(val, i) in yAxisLabels" :key="`gridline-${i}`" x1="80" :y1="getYCoord(val)" x2="950" :y2="getYCoord(val)" stroke="#E6E0D0" stroke-width="0.5" />
+          <line v-for="(val, i) in yAxisLabels" :key="`gridline-${i}`" x1="80" :y1="getYCoord(val)" x2="1050" :y2="getYCoord(val)" stroke="#E6E0D0" stroke-width="0.5" />
           <text v-for="(val, i) in yAxisLabels" :key="`y-label-${i}`" x="70" :y="getYCoord(val) + 4" text-anchor="end" font-size="12" fill="#2f4a2a">
             ${{ Math.round(val) }}k
           </text>
@@ -136,7 +136,7 @@
           <text
             v-for="shop in shops"
             :key="`label-${shop.id}`"
-            x="960"
+            x="1070"
             :y="getLabelY(shop)"
             font-size="12"
             fill="#2f4a2a"
@@ -258,7 +258,7 @@ const openingMarkers = computed(() => {
 })
 
 const getXCoord = (idx: number) => {
-  return 80 + (idx / (quarters.length - 1)) * 870
+  return 80 + (idx / (quarters.length - 1)) * 970
 }
 
 const getYCoord = (value: number) => {
@@ -355,7 +355,7 @@ const getLabelY = (shop: Shop) => {
 
 const getNotOpenWidth = (shop: Shop) => {
   const firstOpenIdx = shop.values.findIndex(v => v !== null)
-  if (firstOpenIdx === -1) return 870
+  if (firstOpenIdx === -1) return 970
   return getXCoord(firstOpenIdx) - 80
 }
 
