@@ -176,13 +176,48 @@
           />
         </g>
 
+        <!-- Hover vertical line -->
+        <line
+          v-if="hoveredQuarter !== null"
+          :x1="getXCoord(hoveredQuarter)"
+          y1="20"
+          :x2="getXCoord(hoveredQuarter)"
+          y2="500"
+          stroke="#2f4a2a"
+          stroke-width="2"
+          opacity="0.5"
+        />
+
         <!-- Tooltip -->
-        <g v-if="hoveredQuarter !== null" class="tooltip" :transform="`translate(${getXCoord(hoveredQuarter)}, 100)`">
-          <rect x="-60" y="-15" width="120" height="60" rx="6" fill="white" filter="drop-shadow(0 2px 8px rgba(0,0,0,0.1))" />
-          <text x="0" y="0" text-anchor="middle" font-size="12" font-weight="600" fill="#2f4a2a">
+        <g v-if="hoveredQuarter !== null" class="tooltip">
+          <rect
+            :x="getXCoord(hoveredQuarter) - 70"
+            y="30"
+            width="140"
+            height="50"
+            rx="6"
+            fill="white"
+            stroke="#2f4a2a"
+            stroke-width="1"
+            filter="drop-shadow(0 2px 8px rgba(0,0,0,0.15))"
+          />
+          <text
+            :x="getXCoord(hoveredQuarter)"
+            y="52"
+            text-anchor="middle"
+            font-size="12"
+            font-weight="600"
+            fill="#2f4a2a"
+          >
             {{ quarters[hoveredQuarter] }}
           </text>
-          <text x="0" y="16" text-anchor="middle" font-size="11" fill="#666">
+          <text
+            :x="getXCoord(hoveredQuarter)"
+            y="68"
+            text-anchor="middle"
+            font-size="11"
+            fill="#666"
+          >
             Total: ${{ totals[hoveredQuarter] }}k
           </text>
         </g>
