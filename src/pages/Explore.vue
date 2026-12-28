@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { useMatchitaData } from '../composables/useMatchitaData'
 
 const router = useRouter()
-const { salesMonthly, locations } = useMatchitaData()
+const { salesMonthly, locations, menu } = useMatchitaData()
 
 // Filters
 const selectedShop = ref<string>('all')
@@ -12,8 +12,23 @@ const startDate = ref<string>('')
 const endDate = ref<string>('')
 const selectedCategory = ref<string>('all')
 
-// Get unique categories from menu
-const categories = ['drinks', 'seasonal', 'bakery', 'retail']
+// Sorting
+const sortField = ref<string>('month')
+const sortDirection = ref<'asc' | 'desc'>('asc')
+
+// Get categories from menu items
+const categories = computed(() => {
+  const cats = new Set<string>()
+  menu.menu.forEach(item => {
+    if (item.category) cats.add(item.category)
+  })
+  return Array.from(cats).sort()
+})
+
+// Map items to categories
+const getItemCategory = (itemId: string) => {
+  return menu.menu.find(m => m.id === itemId)?.category || 'other'
+}
 
 // Filter data
 const filteredData = computed(() => {
@@ -31,7 +46,32 @@ const filteredData = computed(() => {
     data = data.filter(item => item.month <= endDate.value)
   }
 
+  if (selectedCategory.value !== 'all') {
+    data = data.filter(item => getItemCategory(item.itemId) === selectedCategory.value)
+  }
+
   return data
+})
+
+// Sort data
+const sortedData = computed(() => {
+  const sorted = [...filteredData.value]
+
+  sorted.sort((a, b) => {
+    let aVal: any = a[sortField.value as keyof typeof a]
+    let bVal: any = b[sortField.value as keyof typeof b]
+
+    if (sortField.value === 'revenue' || sortField.value === 'units') {
+      aVal = Number(aVal)
+      bVal = Number(bVal)
+    }
+
+    if (aVal < bVal) return sortDirection.value === 'asc' ? -1 : 1
+    if (aVal > bVal) return sortDirection.value === 'asc' ? 1 : -1
+    return 0
+  })
+
+  return sorted
 })
 
 const hasFilters = computed(() => selectedShop.value !== 'all' || startDate.value || endDate.value || selectedCategory.value !== 'all')
@@ -41,6 +81,20 @@ const clearFilters = () => {
   startDate.value = ''
   endDate.value = ''
   selectedCategory.value = 'all'
+}
+
+const toggleSort = (field: string) => {
+  if (sortField.value === field) {
+    sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc'
+  } else {
+    sortField.value = field
+    sortDirection.value = 'asc'
+  }
+}
+
+const getSortIndicator = (field: string) => {
+  if (sortField.value !== field) return ''
+  return sortDirection.value === 'asc' ? ' ↑' : ' ↓'
 }
 
 const getLocationName = (id: number) => {
@@ -116,27 +170,27 @@ const goAbout = () => router.push('/about')
 
         <div v-else class="results-grid">
           <div class="results-info">
-            <p>Showing <strong>{{ filteredData.length }}</strong> results</p>
+            <p>Showing <strong>{{ filteredData.length }}</strong> results <span v-if="filteredData.length > 50"> (displaying first 50)</span></p>
             <button v-if="hasFilters" class="text-link" @click="clearFilters">Clear filters</button>
           </div>
 
           <table class="results-table">
             <thead>
               <tr>
-                <th>Month</th>
-                <th>Shop</th>
-                <th>Item ID</th>
-                <th>Units</th>
-                <th>Revenue</th>
+                <th class="sortable" @click="toggleSort('month')">Month{{ getSortIndicator('month') }}</th>
+                <th class="sortable" @click="toggleSort('locationId')">Shop{{ getSortIndicator('locationId') }}</th>
+                <th class="sortable" @click="toggleSort('itemId')">Item{{ getSortIndicator('itemId') }}</th>
+                <th class="sortable" @click="toggleSort('units')">Units{{ getSortIndicator('units') }}</th>
+                <th class="sortable" @click="toggleSort('revenue')">Revenue{{ getSortIndicator('revenue') }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(row, idx) in filteredData.slice(0, 50)" :key="idx">
+              <tr v-for="(row, idx) in sortedData.slice(0, 50)" :key="idx">
                 <td>{{ row.month }}</td>
                 <td>{{ getLocationName(row.locationId) }}</td>
-                <td>{{ row.itemId }}</td>
-                <td>{{ row.units }}</td>
-                <td>${{ (row.revenue / 1000).toFixed(1) }}k</td>
+                <td class="item-cell">{{ row.itemId }}</td>
+                <td class="number-cell">{{ row.units }}</td>
+                <td class="number-cell">${{ (row.revenue / 1000).toFixed(1) }}k</td>
               </tr>
             </tbody>
           </table>
@@ -357,10 +411,31 @@ const goAbout = () => router.push('/about')
   color: var(--matcha-900);
 }
 
+.results-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.results-table th.sortable:hover {
+  background-color: rgba(94, 140, 58, 0.1);
+}
+
 .results-table td {
   padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--color-neutral-200);
   font-size: var(--font-size-sm);
+}
+
+.results-table td.number-cell {
+  text-align: right;
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+
+.results-table td.item-cell {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-600);
+  font-weight: var(--font-weight-medium);
 }
 
 .results-table tbody tr:hover {
