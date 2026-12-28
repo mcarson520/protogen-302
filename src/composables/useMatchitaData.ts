@@ -70,10 +70,11 @@ export const useMatchitaData = () => {
   }
 
   // Beat 2: Menu mix - top items
-  const beat2Data = () => {
+  const beat2Data = (shopId?: number) => {
     const itemTotals: { [key: string]: { units: number; revenue: number } } = {}
 
     salesMonthly.salesMonthly.forEach(sale => {
+      if (shopId && sale.locationId !== shopId) return
       if (!itemTotals[sale.itemId]) {
         itemTotals[sale.itemId] = { units: 0, revenue: 0 }
       }

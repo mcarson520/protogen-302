@@ -209,7 +209,7 @@ const sections: Array<{
 
             <!-- Bar charts -->
             <BarChart
-              v-else-if="beat.chartType === 'bar' && beat.dataKey === 'data2'"
+              v-if="beat.chartType === 'bar' && beat.dataKey === 'data2'"
               :labels="data2.labels"
               :datasets="data2.datasets"
               :height="350"
