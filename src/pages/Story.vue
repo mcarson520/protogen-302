@@ -149,7 +149,7 @@ const sections: Array<{
         <p class="subtitle">A growth plan for Matchita, a Miami matcha bakery</p>
         <div class="big-number">
           <div class="label">From pop-up to 5 shops in</div>
-          <div class="value">36 months</div>
+          <div class="value">under 3 years</div>
         </div>
         <p class="cta">But is it sustainable?</p>
       </div>

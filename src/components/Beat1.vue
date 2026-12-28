@@ -1,11 +1,20 @@
 <template>
   <section class="beat-1">
-    <!-- Header Section -->
-    <div class="beat-content">
+    <!-- Headline -->
+    <h1 class="beat-headline">From pop-up to five shops in under three years.</h1>
+
+    <!-- Introduction paragraph -->
+    <p class="beat-intro">
+      Matchita grew from weekend Instagram pop-ups to five shops across Miami. Founder Camila Reyes is about to sign a 10-year lease for shop #6. Before she does, she needs to know: is this growth real, or riding a trend?
+    </p>
+
+    <!-- Big Number with Caption -->
+    <div class="number-section">
       <div class="big-number">
         <span class="value">$18k → $310k</span>
         <span class="unit">a month</span>
       </div>
+      <p class="caption">First pop-up, Jul 2023 → five shops, Nov 2026.</p>
     </div>
 
     <!-- Shop Pills -->
@@ -37,16 +46,17 @@
       >
         <!-- Grid -->
         <defs>
-          <pattern id="grid" width="92.8" height="1" patternUnits="userSpaceOnUse">
-            <line x1="0" y1="0" x2="0" y2="500" stroke="#E6E0D0" stroke-width="0.5" />
-          </pattern>
+          <!-- No vertical grid pattern, just horizontal gridlines via g below -->
         </defs>
-        <rect x="0" y="0" width="1300" height="500" fill="url(#grid)" />
+        <!-- Horizontal gridlines only (no vertical) -->
+        <g class="gridlines">
+          <line v-for="(val, i) in yAxisLabels" :key="`gridline-${i}`" x1="130" :y1="getYCoord(val)" x2="1150" :y2="getYCoord(val)" stroke="#E6E0D0" stroke-width="0.5" />
+        </g>
 
         <!-- Y-axis labels and gridlines -->
         <g class="y-axis">
           <line v-for="(val, i) in yAxisLabels" :key="`gridline-${i}`" x1="130" :y1="getYCoord(val)" x2="1150" :y2="getYCoord(val)" stroke="#E6E0D0" stroke-width="0.5" />
-          <text v-for="(val, i) in yAxisLabels" :key="`y-label-${i}`" x="120" :y="getYCoord(val) + 4" text-anchor="end" font-size="12" fill="#2f4a2a">
+          <text v-for="(val, i) in yAxisLabels" :key="`y-label-${i}`" x="120" :y="getYCoord(val) + 4" text-anchor="end" font-size="13" fill="#2f4a2a">
             ${{ Math.round(val) }}k
           </text>
         </g>
@@ -84,7 +94,7 @@
             :key="shop.id"
             :d="getAreaPath(shop, idx)"
             :fill="shop.color"
-            :opacity="0.8"
+            :opacity="1"
           />
         </g>
 
@@ -96,7 +106,7 @@
             :x="getXCoord(marker.index)"
             y="12"
             text-anchor="middle"
-            font-size="11"
+            font-size="12"
             fill="#2f4a2a"
             font-weight="600"
           >
@@ -106,9 +116,9 @@
             v-for="marker in openingMarkers"
             :key="`marker-date-${marker.quarter}`"
             :x="getXCoord(marker.index)"
-            y="24"
+            y="26"
             text-anchor="middle"
-            font-size="10"
+            font-size="12"
             fill="#999"
           >
             {{ marker.quarter }}
@@ -241,9 +251,6 @@
       </div>
     </div>
 
-    <!-- Caption below chart -->
-    <p class="caption">First pop-up, Jul 2023 → five shops, Nov 2026.</p>
-
     <!-- Footer -->
     <p class="footer">
       <span>Average monthly revenue per quarter. Hover or tap a quarter for the breakdown. Picking one shop zooms the scale to that shop.</span>
@@ -292,12 +299,12 @@ const openingMarkers = computed(() => {
   }
 
   return [
-    { quarter: 'Jul 23', shop: 'First pop-up', index: 0 },
-    { quarter: 'Mar 24', shop: 'Flagship opens', index: 2 },
-    { quarter: 'Nov 24', shop: 'Wynwood', index: 5 },
-    { quarter: 'Jun 25', shop: 'Coral Gables', index: 7 },
-    { quarter: 'Mar 26', shop: 'Brickell', index: 10 },
-    { quarter: 'Sep 26', shop: 'Miami Beach', index: 12 },
+    { quarter: "Jul '23", shop: "First pop-up", index: 0 },
+    { quarter: "Mar '24", shop: "Flagship opens", index: 2 },
+    { quarter: "Nov '24", shop: "Wynwood", index: 5 },
+    { quarter: "Jun '25", shop: "Coral Gables", index: 7 },
+    { quarter: "Mar '26", shop: "Brickell", index: 10 },
+    { quarter: "Sep '26", shop: "Miami Beach", index: 12 },
   ]
 })
 
@@ -423,7 +430,7 @@ const yAxisMax = computed(() => {
 
 const yAxisLabels = computed(() => {
   const max = yAxisMax.value
-  return [max * 0.75, max * 0.5, max * 0.25, 0]
+  return [max, max * 0.75, max * 0.5, max * 0.25, 0]
 })
 
 const shouldShowLabel = (idx: number) => {
@@ -438,6 +445,26 @@ const shouldShowLabel = (idx: number) => {
 <style scoped>
 .beat-1 {
   margin-bottom: var(--space-16);
+}
+
+.beat-headline {
+  font-family: var(--font-family-serif);
+  font-size: 48px;
+  font-weight: 700;
+  color: #2f4a2a;
+  margin: 0 0 var(--space-8) 0;
+  line-height: 1.2;
+}
+
+.beat-intro {
+  font-size: var(--font-size-base);
+  color: var(--color-neutral-700);
+  line-height: var(--line-height-relaxed);
+  margin: 0 0 var(--space-12) 0;
+}
+
+.number-section {
+  margin-bottom: var(--space-12);
 }
 
 .beat-content {
@@ -462,8 +489,8 @@ const shouldShowLabel = (idx: number) => {
 .caption {
   font-size: var(--font-size-base);
   color: var(--color-neutral-600);
-  margin-top: var(--space-8);
-  margin-bottom: var(--space-8);
+  margin-top: var(--space-4);
+  margin-bottom: 0;
 }
 
 .shop-pills {
