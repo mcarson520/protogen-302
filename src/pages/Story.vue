@@ -673,6 +673,23 @@ const sections: Array<{
   .beat {
     grid-template-columns: 1fr;
     gap: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+
+  .beat-content {
+    padding: 0;
+  }
+
+  .beat h3 {
+    font-size: var(--font-size-xl);
+  }
+
+  .beat-chart {
+    background-color: white;
+    border-radius: 0;
+    padding: 0;
+    min-height: auto;
+    margin: 0 -1rem;
   }
 
   .progress-nav {
@@ -680,7 +697,7 @@ const sections: Array<{
   }
 
   .story-container {
-    padding: var(--space-8) var(--space-4);
+    padding: var(--space-6) var(--space-4);
   }
 
   .section-header {
@@ -692,6 +709,7 @@ const sections: Array<{
   }
 
   .plan-container {
+    grid-template-columns: 1fr;
     gap: var(--space-4);
   }
 

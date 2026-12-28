@@ -131,7 +131,7 @@
           />
         </g>
 
-        <!-- Shop labels (right edge) -->
+        <!-- Shop labels (right edge) - desktop only -->
         <g v-if="!selectedShop" class="shop-labels">
           <text
             v-for="shop in shops"
@@ -154,8 +154,9 @@
             :x="getXCoord(idx)"
             y="520"
             text-anchor="middle"
-            font-size="11"
+            font-size="12"
             fill="#2f4a2a"
+            :display="shouldShowLabel(idx) ? 'block' : 'none'"
           >
             {{ quarters[idx] }}
           </text>
@@ -230,6 +231,14 @@
     </p>
     <div v-if="selectedShop && selectedShopData?.isNew" class="new-shop-pill">
       Only 2 quarters of data so far, opened Sep 2026
+    </div>
+
+    <!-- Shop legend (mobile only) -->
+    <div v-if="!selectedShop" class="shop-legend">
+      <div v-for="shop in shops" :key="shop.id" class="legend-item">
+        <div class="legend-color" :style="{ backgroundColor: shop.color }"></div>
+        <span>{{ shop.name }}: ${{ latestValue(shop) }}k</span>
+      </div>
     </div>
 
     <!-- Caption below chart -->
@@ -416,6 +425,14 @@ const yAxisLabels = computed(() => {
   const max = yAxisMax.value
   return [max * 0.75, max * 0.5, max * 0.25, 0]
 })
+
+const shouldShowLabel = (idx: number) => {
+  // On mobile, show every other quarter
+  if (typeof window !== 'undefined' && window.innerWidth < 768) {
+    return idx % 2 === 0
+  }
+  return true
+}
 </script>
 
 <style scoped>
@@ -529,6 +546,41 @@ const yAxisLabels = computed(() => {
   font-size: var(--font-size-xs);
   color: var(--color-neutral-600);
   font-weight: 500;
+}
+
+.shop-legend {
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  background-color: var(--color-neutral-50);
+  border-radius: var(--radius-md);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-700);
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .shop-legend {
+    display: grid;
+  }
+
+  .shop-labels {
+    display: none;
+  }
 }
 
 @media (max-width: 768px) {
