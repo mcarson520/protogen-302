@@ -1,41 +1,23 @@
-export const middleware = (request: Request) => {
-  const sitePassword = process.env.SITE_PASSWORD
+// Password gate (runs on Vercel before any page is shown).
+// Any username works; the password must match the SITE_PASSWORD
+// environment variable set in Vercel. The password is never stored in this repo.
 
-  // Skip auth for some paths if needed
-  const path = new URL(request.url).pathname
-  if (path.startsWith('/_next') || path.startsWith('/api')) {
-    return
+export const config = {
+  matcher: '/(.*)',
+}
+
+export default function middleware(request: Request) {
+  const expected = process.env.SITE_PASSWORD
+  const header = request.headers.get('authorization')
+
+  if (expected && header?.startsWith('Basic ')) {
+    const decoded = atob(header.slice(6))
+    const password = decoded.slice(decoded.indexOf(':') + 1)
+    if (password === expected) return
   }
 
-  // If no password is set, allow access
-  if (!sitePassword) {
-    return
-  }
-
-  // Check for Basic Auth header
-  const auth = request.headers.get('authorization')
-
-  if (!auth || !auth.startsWith('Basic ')) {
-    return new Response('Unauthorized', {
-      status: 401,
-      headers: {
-        'WWW-Authenticate': 'Basic realm="Site Password"',
-      },
-    })
-  }
-
-  // Decode and verify credentials
-  const encoded = auth.slice(6)
-  const decoded = Buffer.from(encoded, 'base64').toString('utf-8')
-  const [username, password] = decoded.split(':')
-
-  // Accept any username with the correct password
-  if (password !== sitePassword) {
-    return new Response('Unauthorized', {
-      status: 401,
-      headers: {
-        'WWW-Authenticate': 'Basic realm="Site Password"',
-      },
-    })
-  }
+  return new Response('This demo is password protected.', {
+    status: 401,
+    headers: { 'WWW-Authenticate': 'Basic realm="Matchita data story"' },
+  })
 }
