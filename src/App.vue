@@ -1,15 +1,23 @@
 <script setup lang="ts">
-import Story from './pages/Story.vue'
+// Router is used by router-view below
+import { useRouter } from 'vue-router'
+useRouter()
 </script>
 
 <template>
-  <Story />
+  <div class="app">
+    <router-view />
+  </div>
 </template>
 
 <style>
 body {
   margin: 0;
   padding: 0;
+}
+
+.app {
+  min-height: 100vh;
 }
 </style>
 
