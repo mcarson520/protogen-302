@@ -417,6 +417,7 @@ const sections: Array<{
 /* Story Section */
 .story-section {
   margin-bottom: var(--space-24);
+  scroll-margin-top: 100px;
 }
 
 .section-header {
