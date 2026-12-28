@@ -28,6 +28,13 @@ const data9 = ref(beat9Data())
 const data10 = ref(beat10Data())
 const data11 = ref(beat11Data())
 
+const scrollToSection = (sectionId: string) => {
+  const element = document.getElementById(sectionId)
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+
 const sections: Array<{
   id: string
   title: string
@@ -150,7 +157,7 @@ const sections: Array<{
 
     <!-- Progress Indicator -->
     <nav class="progress-nav">
-      <button v-for="section in sections" :key="section.id" class="progress-link">
+      <button v-for="section in sections" :key="section.id" class="progress-link" @click="scrollToSection(section.id)">
         {{ section.title }}
       </button>
     </nav>
@@ -158,7 +165,7 @@ const sections: Array<{
     <!-- Story Sections -->
     <main class="story-container">
       <!-- Sections with beats -->
-      <section v-for="section in sections" :key="section.id" :class="['story-section', `section-${section.id}`]">
+      <section v-for="section in sections" :key="section.id" :id="section.id" :class="['story-section', `section-${section.id}`]">
         <div class="section-header">
           <h2>{{ section.title }}</h2>
           <p class="section-tagline">{{ section.tagline }}</p>
