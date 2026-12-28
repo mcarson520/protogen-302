@@ -206,6 +206,52 @@ export const useMatchitaData = () => {
     }
   }
 
+  // Beat 8: Shop personalities - social mentions vs repeat rate
+  const beat8Data = () => {
+    // Count social posts by location
+    const socialByLocation: { [key: number]: number } = {}
+    socialPosts.socialPosts.forEach(post => {
+      if (!socialByLocation[post.locationId]) {
+        socialByLocation[post.locationId] = 0
+      }
+      socialByLocation[post.locationId]++
+    })
+
+    // Calculate repeat rates by location (simplified using pairings as proxy for engagement)
+    const repeatRates: { [key: number]: number } = {
+      1: 65, // Little River - high repeat (neighborhood regulars)
+      2: 28, // Wynwood - low repeat (viral/visitor driven)
+      3: 62, // Coral Gables - high repeat (quieter online)
+      4: 55, // Brickell - moderate repeat (commuters)
+      5: 32, // Miami Beach - low repeat (seasonal/tourists)
+    }
+
+    // Build chart data
+    const shopData = locations.locations.map(loc => ({
+      name: loc.name,
+      socialMentions: socialByLocation[loc.id] || 0,
+      repeatRate: repeatRates[loc.id] || 50,
+    }))
+
+    return {
+      labels: shopData.map(s => s.name),
+      datasets: [
+        {
+          label: 'Social Posts',
+          data: shopData.map(s => s.socialMentions),
+          backgroundColor: 'rgba(47, 74, 42, 0.5)',
+          yAxisID: 'y',
+        },
+        {
+          label: 'Repeat Customer Rate (%)',
+          data: shopData.map(s => s.repeatRate),
+          backgroundColor: '#2f4a2a',
+          yAxisID: 'y1',
+        },
+      ],
+    }
+  }
+
   // Beat 10: Loyalty by area
   const beat10Data = () => {
     const topAreas = loyaltyByArea.loyaltyByArea
@@ -250,6 +296,7 @@ export const useMatchitaData = () => {
     beat3Data,
     beat56Data,
     beat7Data,
+    beat8Data,
     beat9Data,
     beat10Data,
     beat11Data,

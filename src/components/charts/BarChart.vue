@@ -19,15 +19,18 @@ interface Props {
     label: string
     data: number[]
     backgroundColor?: string
+    yAxisID?: string
   }>
   title?: string
   height?: number
   indexAxis?: 'x' | 'y'
+  hasSecondaryAxis?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   height: 300,
   indexAxis: 'x',
+  hasSecondaryAxis: false,
 })
 
 const chartOptions = computed(() => ({
@@ -86,6 +89,23 @@ const chartOptions = computed(() => ({
         color: '#2f4a2a',
       },
     },
+    ...(props.hasSecondaryAxis || props.datasets.some(d => d.yAxisID === 'y1') ? {
+      y1: {
+        type: 'linear' as const,
+        display: true,
+        position: 'right' as const,
+        grid: {
+          drawOnChartArea: false,
+        },
+        ticks: {
+          font: {
+            family: "var(--font-family-sans)",
+            size: 11,
+          },
+          color: '#2f4a2a',
+        },
+      },
+    } : {}),
     x: {
       grid: {
         display: false,
@@ -108,6 +128,7 @@ const chartData = computed(() => ({
     backgroundColor: dataset.backgroundColor || '#2f4a2a',
     borderRadius: 6,
     borderSkipped: false,
+    yAxisID: dataset.yAxisID || 'y',
   })),
 }))
 </script>

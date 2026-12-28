@@ -17,13 +17,14 @@ interface BeatConfig {
   interaction?: string
 }
 
-const { beat2Data, beat3Data, beat56Data, beat7Data, beat9Data, beat10Data, beat11Data } = useMatchitaData()
+const { beat2Data, beat3Data, beat56Data, beat7Data, beat8Data, beat9Data, beat10Data, beat11Data } = useMatchitaData()
 
 // Load data
 const data2 = ref(beat2Data())
 const data3 = ref(beat3Data())
 const data5 = ref(beat56Data())
 const data7 = ref(beat7Data())
+const data8 = ref(beat8Data())
 const data9 = ref(beat9Data())
 const data10 = ref(beat10Data())
 const data11 = ref(beat11Data())
@@ -105,7 +106,7 @@ const sections: Array<{
         headline: 'Each shop has a personality—and not all attention converts to loyalty.',
         description: 'Wynwood has 3x the social mentions of Coral Gables, but Coral Gables has 62% repeat rate vs 28% at Wynwood. Shop personalities matter.',
         chartType: 'bar',
-        dataKey: 'placeholder',
+        dataKey: 'data8',
       },
       {
         headline: 'Good matcha costs almost twice what it did. Pastry holds the margin.',
@@ -218,6 +219,13 @@ const sections: Array<{
               :labels="data3.labels"
               :datasets="data3.datasets"
               :height="350"
+            />
+            <BarChart
+              v-else-if="beat.chartType === 'bar' && beat.dataKey === 'data8'"
+              :labels="data8.labels"
+              :datasets="data8.datasets"
+              :height="350"
+              hasSecondaryAxis
             />
             <BarChart
               v-else-if="beat.chartType === 'bar' && beat.dataKey === 'data10'"
