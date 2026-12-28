@@ -445,6 +445,7 @@ const shouldShowLabel = (idx: number) => {
 <style scoped>
 .beat-1 {
   margin-bottom: var(--space-16);
+  animation: fadeInUp 0.6s ease-out;
 }
 
 .beat-headline {
@@ -519,10 +520,12 @@ const shouldShowLabel = (idx: number) => {
   background-color: #2f4a2a;
   color: white;
   border-color: #2f4a2a;
+  box-shadow: 0 2px 8px rgba(47, 74, 42, 0.15);
 }
 
 .pill:hover {
   border-color: #2f4a2a;
+  background-color: rgba(47, 74, 42, 0.05);
 }
 
 .chart-wrapper {

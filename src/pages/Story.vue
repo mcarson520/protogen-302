@@ -426,12 +426,14 @@ const sections: Array<{
 .story-section {
   margin-bottom: var(--space-24);
   scroll-margin-top: 120px;
+  animation: fadeInUp 0.6s ease-out;
 }
 
 .section-header {
   margin-bottom: var(--space-12);
   padding-bottom: var(--space-8);
   border-bottom: 2px solid var(--matcha-300);
+  animation: slideInLeft 0.5s ease-out;
 }
 
 .section-header h2 {
@@ -453,6 +455,7 @@ const sections: Array<{
   grid-template-columns: 1fr 1fr;
   gap: var(--space-12);
   align-items: start;
+  animation: fadeInUp 0.6s ease-out;
 }
 
 .beat.is-opening,
@@ -496,6 +499,12 @@ const sections: Array<{
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   min-height: 350px;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.beat:hover .beat-chart {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
 }
 
 .placeholder-chart {
@@ -535,6 +544,26 @@ const sections: Array<{
   border: 2px solid var(--matcha-300);
   border-radius: var(--radius-xl);
   padding: var(--space-8);
+  animation: scaleIn 0.5s ease-out;
+  animation-fill-mode: both;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.plan-step:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.plan-step:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.plan-step:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
+.plan-step:hover {
+  border-color: var(--matcha-600);
+  box-shadow: 0 8px 24px rgba(94, 140, 58, 0.12);
 }
 
 .step-marker {
@@ -590,6 +619,7 @@ const sections: Array<{
   border-radius: var(--radius-xl);
   padding: var(--space-12) var(--space-8);
   margin-top: var(--space-24);
+  animation: slideInLeft 0.6s ease-out;
 }
 
 .watch-content h3 {
@@ -613,6 +643,11 @@ const sections: Array<{
   padding-left: var(--space-6);
   position: relative;
   color: var(--color-neutral-700);
+  transition: transform var(--transition-fast);
+}
+
+.watch-list li:hover {
+  transform: translateX(4px);
 }
 
 .watch-list li:before {
@@ -630,6 +665,7 @@ const sections: Array<{
   text-align: center;
   border-top: 2px solid var(--matcha-300);
   margin-top: var(--space-24);
+  animation: fadeIn 0.6s ease-out;
 }
 
 .footer-content p {
@@ -654,12 +690,13 @@ const sections: Array<{
   font-weight: var(--font-weight-semibold);
   transition: all var(--transition-fast);
   text-decoration: none;
+  transform: translateY(0);
 }
 
 .footer-link:hover {
   background-color: var(--matcha-900);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 4px 12px rgba(47, 74, 42, 0.2);
 }
 
 /* Responsive */
