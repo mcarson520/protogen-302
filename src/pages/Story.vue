@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import StoryNav from '../components/StoryNav.vue'
+import HeroSection from '../components/HeroSection.vue'
+import StatBand from '../components/StatBand.vue'
 import Beat1 from '../components/Beat1.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
@@ -28,13 +31,6 @@ const data8 = ref(beat8Data())
 const data9 = ref(beat9Data())
 const data10 = ref(beat10Data())
 const data11 = ref(beat11Data())
-
-const scrollToSection = (sectionId: string) => {
-  const element = document.getElementById(sectionId)
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-}
 
 const sections: Array<{
   id: string
@@ -143,25 +139,14 @@ const sections: Array<{
 
 <template>
   <div class="story-page">
-    <!-- Header -->
-    <header class="story-header">
-      <div class="header-content">
-        <h1>Built to last</h1>
-        <p class="subtitle">A growth plan for Matchita, a Miami matcha bakery</p>
-        <div class="big-number">
-          <div class="label">From pop-up to 5 shops in</div>
-          <div class="value">under 3 years</div>
-        </div>
-        <p class="cta">But is it sustainable?</p>
-      </div>
-    </header>
+    <!-- New Navigation -->
+    <StoryNav />
 
-    <!-- Progress Indicator -->
-    <nav class="progress-nav">
-      <button v-for="section in sections" :key="section.id" class="progress-link" @click="scrollToSection(section.id)">
-        {{ section.title }}
-      </button>
-    </nav>
+    <!-- Hero Section -->
+    <HeroSection />
+
+    <!-- Stat Band -->
+    <StatBand />
 
     <!-- Story Sections -->
     <main class="story-container">
@@ -263,7 +248,7 @@ const sections: Array<{
       </section>
 
       <!-- Growth Plan -->
-      <section class="story-section section-plan">
+      <section class="story-section section-plan" id="plan">
         <div class="section-header">
           <h2>The Three-Step Plan</h2>
           <p class="section-tagline">Built to last, not built on a trend</p>
