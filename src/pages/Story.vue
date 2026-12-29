@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import StoryNav from '../components/StoryNav.vue'
 import HeroSection from '../components/HeroSection.vue'
 import StatBand from '../components/StatBand.vue'
-import Beat1 from '../components/Beat1.vue'
+import QuestionSection from '../components/QuestionSection.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
@@ -158,7 +158,7 @@ const sections: Array<{
         </div>
 
         <!-- Opening beat (special component) for question section only -->
-        <Beat1 v-if="section.id === 'question'" />
+        <QuestionSection v-if="section.id === 'question'" />
 
         <!-- Regular beats for all other sections -->
         <template v-if="section.id !== 'question'">
