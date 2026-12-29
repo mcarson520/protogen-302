@@ -523,26 +523,29 @@ const shouldShowLabel = (idx: number) => {
 
 .big-number-wrapper {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0;
 }
 
 .stat-value {
   font-family: var(--font-family-serif);
   font-weight: var(--font-weight-bold);
-  font-size: clamp(96px, 14vw, 208px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   color: var(--deep);
   margin: 0;
 }
 
 .stat-label {
   font-family: var(--font-family-sans);
-  font-size: 18px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.4;
   color: var(--body);
   margin: 0;
+  display: inline;
+  margin-left: 0.3em;
 }
 
 .stat-caption {
