@@ -476,6 +476,22 @@ const shouldShowLabel = (idx: number) => {
   }
 }
 
+.question-left {
+  /* Left column content */
+}
+
+.question-right {
+  /* Right column content */
+}
+
+.question-chart-wrapper {
+  grid-column: 1 / -1;
+  background-color: var(--white);
+  border-radius: 8px;
+  padding: 1.5rem;
+  width: 100%;
+}
+
 .question-label {
   font-size: 15px;
   font-weight: var(--font-weight-semibold);
@@ -568,13 +584,6 @@ const shouldShowLabel = (idx: number) => {
 .pill:hover {
   border-color: var(--forest);
   background-color: rgba(47, 74, 42, 0.05);
-}
-
-.question-chart-wrapper {
-  background-color: var(--white);
-  border-radius: 8px;
-  padding: 1.5rem;
-  width: 100%;
 }
 
 .stacked-area-chart {
