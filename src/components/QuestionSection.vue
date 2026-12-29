@@ -1,8 +1,8 @@
 <template>
   <ColorBlock id="question" background="cream">
     <div class="question-section">
-      <!-- Top Row: Label & Headline (left) + Description (right) -->
-      <div class="question-top">
+      <!-- Top Row: Headline (left) + Description (right, bottom-aligned) -->
+      <div class="question-header">
         <div class="question-left">
           <div class="question-label">The question</div>
           <h2 class="question-headline">From pop-up to five shops in under three years.</h2>
@@ -14,38 +14,36 @@
         </div>
       </div>
 
-      <!-- Middle Row: Big Number (left) + Shop Pills (right) -->
-      <div class="question-middle">
-        <div class="question-left">
-          <div class="big-number-wrapper">
-            <div class="stat-value">$18k → $310k</div>
-            <div class="stat-label">a month</div>
-          </div>
-          <p class="stat-caption">First pop-up, Jul 2023 → five shops, Nov 2026.</p>
+      <!-- Left Side: Big Number and Caption -->
+      <div class="question-number-section">
+        <div class="big-number-wrapper">
+          <span class="stat-value">$18k → $310k</span>
+          <span class="stat-label">a month</span>
         </div>
-        <div class="question-right">
-          <div class="shop-pills">
-            <button
-              class="pill"
-              :class="{ active: selectedShop === null }"
-              @click="selectedShop = null"
-            >
-              All shops
-            </button>
-            <button
-              v-for="shop in shops"
-              :key="shop.id"
-              class="pill"
-              :class="{ active: selectedShop === shop.id }"
-              @click="selectedShop = shop.id"
-            >
-              {{ shop.name }}
-            </button>
-          </div>
-        </div>
+        <p class="stat-caption">First pop-up, Jul 2023 → five shops, Nov 2026.</p>
       </div>
 
-      <!-- Chart Row -->
+      <!-- Full Width: Shop Pills -->
+      <div class="question-pills-row">
+        <button
+          class="pill"
+          :class="{ active: selectedShop === null }"
+          @click="selectedShop = null"
+        >
+          All shops
+        </button>
+        <button
+          v-for="shop in shops"
+          :key="shop.id"
+          class="pill"
+          :class="{ active: selectedShop === shop.id }"
+          @click="selectedShop = shop.id"
+        >
+          {{ shop.name }}
+        </button>
+      </div>
+
+      <!-- Full Width Chart -->
       <div class="question-chart-wrapper">
         <svg
           :viewBox="`0 0 1300 550`"
@@ -461,27 +459,54 @@ const shouldShowLabel = (idx: number) => {
   gap: 2rem;
 }
 
-.question-top,
-.question-middle {
+.question-header {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
-  align-items: start;
+  align-items: flex-end;
 }
 
 @media (max-width: 768px) {
-  .question-top,
-  .question-middle {
+  .question-header {
     grid-template-columns: 1fr;
+    align-items: start;
   }
 }
 
-.question-left {
-  /* Left column content */
+.question-left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 50%;
 }
 
-.question-right {
-  /* Right column content */
+@media (max-width: 768px) {
+  .question-left-stack {
+    max-width: 100%;
+  }
+}
+
+.question-number-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 50%;
+}
+
+@media (max-width: 768px) {
+  .question-number-section {
+    max-width: 100%;
+  }
+}
+
+.question-pills-row {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  width: 100%;
+  padding-bottom: 0.5rem;
 }
 
 .question-chart-wrapper {
@@ -557,10 +582,10 @@ const shouldShowLabel = (idx: number) => {
 
 .shop-pills {
   display: flex;
+  flex-direction: row;
   gap: 0.75rem;
+  flex-wrap: nowrap;
   overflow-x: auto;
-  padding-bottom: 0.5rem;
-  flex-wrap: wrap;
 }
 
 .pill {
