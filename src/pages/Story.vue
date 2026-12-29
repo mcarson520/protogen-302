@@ -4,6 +4,9 @@ import StoryNav from '../components/StoryNav.vue'
 import HeroSection from '../components/HeroSection.vue'
 import StatBand from '../components/StatBand.vue'
 import QuestionSection from '../components/QuestionSection.vue'
+import DataSection from '../components/DataSection.vue'
+import PairingSection from '../components/PairingSection.vue'
+import BakerySection from '../components/BakerySection.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
@@ -148,20 +151,29 @@ const sections: Array<{
     <!-- Stat Band -->
     <StatBand />
 
+    <!-- Question Section -->
+    <QuestionSection />
+
+    <!-- Data/What People Buy Section -->
+    <DataSection />
+
+    <!-- Pairing Section -->
+    <PairingSection />
+
+    <!-- Bakery Section -->
+    <BakerySection />
+
     <!-- Story Sections -->
     <main class="story-container">
       <!-- Sections with beats -->
-      <section v-for="section in sections" :key="section.id" :id="section.id" :class="['story-section', `section-${section.id}`]">
+      <section v-for="section in sections.filter(s => s.id !== 'question')" :key="section.id" :id="section.id" :class="['story-section', `section-${section.id}`]">
         <div class="section-header">
           <h2>{{ section.title }}</h2>
           <p class="section-tagline">{{ section.tagline }}</p>
         </div>
 
-        <!-- Opening beat (special component) for question section only -->
-        <QuestionSection v-if="section.id === 'question'" />
-
         <!-- Regular beats for all other sections -->
-        <template v-if="section.id !== 'question'">
+        <template>
           <article v-for="(beat, beatIdx) in section.beats" :key="beatIdx" :class="['beat', { 'is-opening': beat.isOpening, 'is-decision': beat.isDecision }]" v-show="!beat.isOpening">
             <div class="beat-content">
               <h3>{{ beat.headline }}</h3>
