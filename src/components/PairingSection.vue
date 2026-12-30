@@ -48,11 +48,19 @@ import OrderIcon from './OrderIcon.vue'
   padding: clamp(56px, 7vw, 104px) clamp(20px, 5.5vw, 80px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .pairing-right {
   min-height: clamp(420px, 50vw, 760px);
+  overflow: hidden;
+}
+
+.pairing-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .pairing-heading {
