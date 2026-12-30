@@ -59,18 +59,16 @@
 
       <!-- Readout -->
       <div class="seasons-readout">
-        <div class="readout-month" role="status" aria-live="polite" aria-atomic="true">
+        <div class="readout-month">
           {{ seasonsData.monthsFull[selectedMonth] }}
         </div>
-        <div class="readout-stats">
-          <div class="readout-line">
-            {{ seasonsData.icedDrinksShare[selectedMonth] }}% of drinks are iced
-            <span class="readout-hint">(top row, darker is more)</span>
-          </div>
-          <div class="readout-line">
-            {{ pastrySalesReadout }}% pastry sales vs an average month
-            <span class="readout-hint">(bottom row)</span>
-          </div>
+        <div class="readout-stat">
+          <div class="readout-value">{{ seasonsData.icedDrinksShare[selectedMonth] }}%</div>
+          <div class="readout-description">of drinks are iced <span class="readout-hint">(top row, darker is more)</span></div>
+        </div>
+        <div class="readout-stat">
+          <div class="readout-value">{{ pastrySalesReadout }}%</div>
+          <div class="readout-description">pastry sales vs an average month <span class="readout-hint">(bottom row)</span></div>
         </div>
       </div>
     </div>
@@ -298,7 +296,7 @@ const getPastryColor = (monthIdx: number): string => {
 
 .seasons-readout {
   display: grid;
-  grid-template-columns: 150px 1fr;
+  grid-template-columns: auto auto 1fr;
   gap: 3rem;
   align-items: flex-start;
   margin-top: 2rem;
@@ -313,15 +311,25 @@ const getPastryColor = (monthIdx: number): string => {
   margin: 0;
 }
 
-.readout-stats {
+.readout-stat {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.5rem;
+  align-items: flex-start;
 }
 
-.readout-line {
-  font-size: 18px;
+.readout-value {
+  font-family: var(--font-family-serif);
+  font-weight: var(--font-weight-bold);
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 0.9;
   color: var(--deep);
+  margin: 0;
+}
+
+.readout-description {
+  font-size: 16px;
+  color: var(--body);
   line-height: 1.6;
 }
 
