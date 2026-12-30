@@ -7,6 +7,7 @@ import QuestionSection from '../components/QuestionSection.vue'
 import DataSection from '../components/DataSection.vue'
 import PairingSection from '../components/PairingSection.vue'
 import BakerySection from '../components/BakerySection.vue'
+import SeasonsSection from '../components/SeasonsSection.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
@@ -162,6 +163,9 @@ const sections: Array<{
 
     <!-- Bakery Section -->
     <BakerySection />
+
+    <!-- Seasons Section -->
+    <SeasonsSection />
 
     <!-- Story Sections -->
     <main class="story-container">
