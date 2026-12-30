@@ -15,6 +15,7 @@ import RealitySection from '../components/RealitySection.vue'
 import CostSection from '../components/CostSection.vue'
 import AnswerSection from '../components/AnswerSection.vue'
 import WhereSection from '../components/WhereSection.vue'
+import PlanSection from '../components/PlanSection.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
@@ -195,6 +196,9 @@ const sections: Array<{
 
     <!-- Where Section -->
     <WhereSection />
+
+    <!-- Plan Section (includes Plan, Watch List, Footer) -->
+    <PlanSection />
 
     <!-- Story Sections -->
     <main class="story-container">
