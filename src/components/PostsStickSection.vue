@@ -29,6 +29,8 @@ const getRadius = (r: number) => r
       <div class="posts-chart-wrapper">
         <h3 class="posts-chart-title">New customers who came back within 60 days</h3>
 
+        <div class="posts-chart-graph-title">Sales lift vs. retention</div>
+
         <div class="posts-chart-container">
           <div class="posts-chart-label">
             <span>New customers who came back within 60 days</span>
@@ -66,14 +68,15 @@ const getRadius = (r: number) => r
           <div class="posts-x-axis-label">% Sales lift from post</div>
         </div>
 
-        <!-- Dot labels below chart -->
-        <div class="posts-labels">
-          <div
-            v-for="(dot, idx) in dots.filter(d => d.label)"
-            :key="idx"
-            class="posts-label-item"
-          >
-            {{ dot.label }}
+        <!-- Legend below chart -->
+        <div class="posts-legend">
+          <div class="posts-legend-item">
+            <span class="posts-legend-dot" style="background-color: #B23A2A"></span>
+            <span>Pastelito Verde / 41% came back</span>
+          </div>
+          <div class="posts-legend-item">
+            <span class="posts-legend-dot" style="background-color: #7B5EA7"></span>
+            <span>Ube Nube / 9% came back</span>
           </div>
         </div>
       </div>
@@ -113,6 +116,13 @@ const getRadius = (r: number) => r
   font-weight: var(--font-weight-semibold);
   color: var(--body);
   margin: 0;
+}
+
+.posts-chart-graph-title {
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--deep);
+  margin: 0.5rem 0 0;
 }
 
 .posts-chart-container {
@@ -200,6 +210,29 @@ const getRadius = (r: number) => r
 
 .posts-label-item {
   line-height: 1.4;
+}
+
+.posts-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 14px;
+  color: var(--body);
+  margin-top: 1rem;
+}
+
+.posts-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.posts-legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .posts-content {
