@@ -44,6 +44,10 @@ import OrderIcon from './OrderIcon.vue'
 </script>
 
 <style scoped>
+.pairing-left {
+  padding: clamp(56px, 7vw, 104px) clamp(20px, 5.5vw, 80px);
+}
+
 .pairing-heading {
   display: flex;
   flex-direction: column;

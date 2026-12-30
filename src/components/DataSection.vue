@@ -49,6 +49,7 @@ import StoryPhoto from './StoryPhoto.vue'
 .data-right {
   grid-column: 2;
   order: 0;
+  padding: clamp(56px, 7vw, 104px) clamp(20px, 5.5vw, 80px);
 }
 
 @media (max-width: 1024px) {
