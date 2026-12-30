@@ -2,22 +2,25 @@
 import ColorBlock from './ColorBlock.vue'
 import StoryPhoto from './StoryPhoto.vue'
 
-// Dot data: [x (sales lift %), y (% came back), radius, color]
+// Dot data: [x (sales lift %), y (% came back), radius (scaled), color]
 const dots = [
-  { x: 35, y: 41, r: 36, color: '#B23A2A', label: 'Pastelito Verde / 41% came back', prominent: true },
-  { x: 180, y: 9, r: 24, color: '#7B5EA7', label: 'Ube Nube / 9% came back', prominent: true },
-  { x: 52, y: 25, r: 16, color: '#517545', label: null, prominent: false },
-  { x: 55, y: 26, r: 16, color: '#517545', label: null, prominent: false },
-  { x: 62, y: 20, r: 16, color: '#517545', label: null, prominent: false },
-  { x: 68, y: 24, r: 16, color: '#517545', label: null, prominent: false },
-  { x: 72, y: 19, r: 16, color: '#517545', label: null, prominent: false },
-  { x: 78, y: 18, r: 16, color: '#517545', label: null, prominent: false },
-  { x: 120, y: 15, r: 16, color: '#517545', label: null, prominent: false },
+  { x: 35, y: 41, r: 1.2, color: '#B23A2A', label: 'Pastelito Verde / 41% came back', prominent: true },
+  { x: 180, y: 9, r: 0.8, color: '#7B5EA7', label: 'Ube Nube / 9% came back', prominent: true },
+  { x: 52, y: 25, r: 0.5, color: '#517545', label: null, prominent: false },
+  { x: 55, y: 26, r: 0.5, color: '#517545', label: null, prominent: false },
+  { x: 62, y: 20, r: 0.5, color: '#517545', label: null, prominent: false },
+  { x: 68, y: 24, r: 0.5, color: '#517545', label: null, prominent: false },
+  { x: 72, y: 19, r: 0.5, color: '#517545', label: null, prominent: false },
+  { x: 78, y: 18, r: 0.5, color: '#517545', label: null, prominent: false },
+  { x: 120, y: 15, r: 0.5, color: '#517545', label: null, prominent: false },
 ]
 
-// Scale functions
-const xScale = (val: number) => (val / 200) * 100 // 0-200 range to 0-100%
-const yScale = (val: number) => (val / 40) * 100 // 0-40 range to 0-100%
+// Scale functions (SVG coords)
+const xScale = (val: number) => (val / 200) * 100
+const yScale = (val: number) => (val / 40) * 100
+
+// Get pixel radius for SVG
+const getRadius = (r: number) => r
 </script>
 
 <template>
@@ -26,43 +29,46 @@ const yScale = (val: number) => (val / 40) * 100 // 0-40 range to 0-100%
       <div class="posts-chart-wrapper">
         <h3 class="posts-chart-title">New customers who came back within 60 days</h3>
 
-        <div class="posts-chart">
-          <!-- Y-axis labels -->
+        <div class="posts-chart-container">
           <div class="posts-y-axis">
-            <div class="posts-y-label" style="top: 0%">40%</div>
-            <div class="posts-y-label" style="top: 50%">20%</div>
-            <div class="posts-y-label" style="top: 100%">0%</div>
+            <span class="posts-y-label">40%</span>
+            <span class="posts-y-label">20%</span>
+            <span class="posts-y-label">0%</span>
           </div>
 
-          <!-- Grid -->
-          <svg class="posts-grid" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <!-- Faint horizontal gridlines at 0%, 20%, 40% -->
-            <line x1="0" y1="100" x2="100" y2="100" stroke="var(--line)" stroke-width="0.5" opacity="0.3" />
-            <line x1="0" y1="50" x2="100" y2="50" stroke="var(--line)" stroke-width="0.5" opacity="0.3" />
+          <svg class="posts-chart" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <!-- Faint horizontal gridlines -->
             <line x1="0" y1="0" x2="100" y2="0" stroke="var(--line)" stroke-width="0.5" opacity="0.3" />
-          </svg>
+            <line x1="0" y1="50" x2="100" y2="50" stroke="var(--line)" stroke-width="0.5" opacity="0.3" />
+            <line x1="0" y1="100" x2="100" y2="100" stroke="var(--line)" stroke-width="0.5" opacity="0.3" />
 
-          <!-- Dots -->
-          <div class="posts-dots">
-            <div
+            <!-- Dots -->
+            <circle
               v-for="(dot, idx) in dots"
               :key="idx"
-              class="posts-dot-wrapper"
-              :style="{ left: `${xScale(dot.x)}%`, top: `${100 - yScale(dot.y)}%` }"
-            >
-              <div
-                class="posts-dot"
-                :style="{ width: `${dot.r * 2}px`, height: `${dot.r * 2}px`, backgroundColor: dot.color }"
-              ></div>
-              <div v-if="dot.label" class="posts-dot-label">{{ dot.label }}</div>
-            </div>
-          </div>
+              :cx="xScale(dot.x)"
+              :cy="100 - yScale(dot.y)"
+              :r="getRadius(dot.r)"
+              :fill="dot.color"
+              opacity="0.9"
+            />
+          </svg>
 
-          <!-- X-axis labels -->
           <div class="posts-x-axis">
-            <div class="posts-x-label" style="left: 0%">+50%</div>
-            <div class="posts-x-label" style="left: 50%">+100%</div>
-            <div class="posts-x-label" style="left: 100%">+150%</div>
+            <span class="posts-x-label">+50%</span>
+            <span class="posts-x-label">+100%</span>
+            <span class="posts-x-label">+150%</span>
+          </div>
+        </div>
+
+        <!-- Dot labels below chart -->
+        <div class="posts-labels">
+          <div
+            v-for="(dot, idx) in dots.filter(d => d.label)"
+            :key="idx"
+            class="posts-label-item"
+          >
+            {{ dot.label }}
           </div>
         </div>
       </div>
@@ -104,14 +110,13 @@ const yScale = (val: number) => (val / 40) * 100 // 0-40 range to 0-100%
   margin: 0;
 }
 
-.posts-chart {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+.posts-chart-container {
   display: grid;
-  grid-template-columns: 60px 1fr;
-  grid-template-rows: 1fr 40px;
+  grid-template-columns: 50px 1fr;
+  grid-template-rows: 1fr 30px;
   gap: 0.5rem;
+  width: 100%;
+  min-height: 300px;
 }
 
 .posts-y-axis {
@@ -120,50 +125,24 @@ const yScale = (val: number) => (val / 40) * 100 // 0-40 range to 0-100%
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--body);
   text-align: right;
   padding-right: 0.5rem;
+  line-height: 1;
 }
 
 .posts-y-label {
-  position: relative;
+  display: block;
 }
 
-.posts-grid {
+.posts-chart {
   grid-column: 2;
   grid-row: 1;
   width: 100%;
   height: 100%;
-}
-
-.posts-dots {
-  grid-column: 2;
-  grid-row: 1;
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.posts-dot-wrapper {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.posts-dot {
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.posts-dot-label {
-  font-size: 12px;
-  color: var(--body);
-  white-space: nowrap;
-  margin-top: 0.25rem;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .posts-x-axis {
@@ -171,9 +150,22 @@ const yScale = (val: number) => (val / 40) * 100 // 0-40 range to 0-100%
   grid-row: 2;
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--body);
   padding: 0 0.5rem;
+}
+
+.posts-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 13px;
+  color: var(--body);
+  margin-top: 1rem;
+}
+
+.posts-label-item {
+  line-height: 1.4;
 }
 
 .posts-content {
@@ -206,8 +198,8 @@ const yScale = (val: number) => (val / 40) * 100 // 0-40 range to 0-100%
 }
 
 @media (max-width: 768px) {
-  .posts-chart {
-    aspect-ratio: 2 / 2;
+  .posts-chart-container {
+    min-height: 250px;
   }
 
   .posts-photo {
@@ -216,3 +208,4 @@ const yScale = (val: number) => (val / 40) * 100 // 0-40 range to 0-100%
   }
 }
 </style>
+
