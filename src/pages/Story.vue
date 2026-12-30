@@ -10,6 +10,7 @@ import BakerySection from '../components/BakerySection.vue'
 import SeasonsSection from '../components/SeasonsSection.vue'
 import ViralSection from '../components/ViralSection.vue'
 import PostsStickSection from '../components/PostsStickSection.vue'
+import PhaseSection from '../components/PhaseSection.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
@@ -175,6 +176,9 @@ const sections: Array<{
 
     <!-- Posts That Stick Section -->
     <PostsStickSection />
+
+    <!-- Phase Section -->
+    <PhaseSection />
 
     <!-- Story Sections -->
     <main class="story-container">
