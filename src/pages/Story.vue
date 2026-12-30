@@ -11,6 +11,8 @@ import SeasonsSection from '../components/SeasonsSection.vue'
 import ViralSection from '../components/ViralSection.vue'
 import PostsStickSection from '../components/PostsStickSection.vue'
 import PhaseSection from '../components/PhaseSection.vue'
+import RealitySection from '../components/RealitySection.vue'
+import CostSection from '../components/CostSection.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
@@ -179,6 +181,12 @@ const sections: Array<{
 
     <!-- Phase Section -->
     <PhaseSection />
+
+    <!-- Reality Section (Shops) -->
+    <RealitySection />
+
+    <!-- Cost Section -->
+    <CostSection />
 
     <!-- Story Sections -->
     <main class="story-container">
