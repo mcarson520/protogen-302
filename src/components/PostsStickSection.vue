@@ -59,10 +59,11 @@ const getRadius = (r: number) => r
           </svg>
 
           <div class="posts-x-axis">
-            <span class="posts-x-label">+50%</span>
+            <span class="posts-x-label">0%</span>
             <span class="posts-x-label">+100%</span>
-            <span class="posts-x-label">+150%</span>
+            <span class="posts-x-label">+200%</span>
           </div>
+          <div class="posts-x-axis-label">% Sales lift from post</div>
         </div>
 
         <!-- Dot labels below chart -->
@@ -117,7 +118,7 @@ const getRadius = (r: number) => r
 .posts-chart-container {
   display: grid;
   grid-template-columns: 30px 50px 1fr;
-  grid-template-rows: 1fr 30px;
+  grid-template-rows: 1fr 30px 25px;
   gap: 0.5rem;
   width: 100%;
   min-height: 300px;
@@ -177,6 +178,15 @@ const getRadius = (r: number) => r
   font-size: 12px;
   color: var(--body);
   padding: 0 0.5rem;
+}
+
+.posts-x-axis-label {
+  grid-column: 3;
+  grid-row: 3;
+  font-size: 12px;
+  color: var(--body);
+  text-align: center;
+  margin-top: 0.25rem;
 }
 
 .posts-labels {
