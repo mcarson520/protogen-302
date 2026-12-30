@@ -8,10 +8,12 @@ import DataSection from '../components/DataSection.vue'
 import PairingSection from '../components/PairingSection.vue'
 import BakerySection from '../components/BakerySection.vue'
 import SeasonsSection from '../components/SeasonsSection.vue'
+import ViralSection from '../components/ViralSection.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
 import { useMatchitaData } from '../composables/useMatchitaData'
+import { getPhotoUrl } from '../data/photos'
 
 interface BeatConfig {
   headline: string
@@ -166,6 +168,9 @@ const sections: Array<{
 
     <!-- Seasons Section -->
     <SeasonsSection />
+
+    <!-- Viral Section -->
+    <ViralSection :photo="getPhotoUrl('ube-nube')" />
 
     <!-- Story Sections -->
     <main class="story-container">

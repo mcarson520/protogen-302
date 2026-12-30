@@ -20,7 +20,7 @@ export const photos: Record<string, PhotoData> = {
   },
   pairing: {
     key: 'pairing',
-    file: 'matcha + pastry.jpeg',
+    file: 'matcha-pastry.jpeg',
     objectPosition: '55% 50%',
     alt: 'A hand reaching for a pastry next to an iced matcha, seen from above',
   },

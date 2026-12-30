@@ -52,6 +52,7 @@ import OrderIcon from './OrderIcon.vue'
 }
 
 .pairing-right {
+  height: 100%;
   min-height: clamp(420px, 50vw, 760px);
   overflow: hidden;
 }
