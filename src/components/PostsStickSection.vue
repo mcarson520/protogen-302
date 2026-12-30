@@ -27,8 +27,6 @@ const getRadius = (r: number) => r
   <ColorBlock id="stick" background="cream">
     <div class="posts-container">
       <div class="posts-chart-wrapper">
-        <h3 class="posts-chart-title">New customers who came back within 60 days</h3>
-
         <div class="posts-chart-graph-title">Sales lift vs. retention</div>
 
         <div class="posts-chart-container">
@@ -160,7 +158,7 @@ const getRadius = (r: number) => r
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--body);
   text-align: right;
   padding-right: 0.5rem;
@@ -185,7 +183,7 @@ const getRadius = (r: number) => r
   grid-row: 2;
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--body);
   padding: 0 0.5rem;
 }
