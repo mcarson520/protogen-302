@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import ColorBlock from './ColorBlock.vue'
 import StoryPhoto from './StoryPhoto.vue'
 
@@ -35,6 +36,9 @@ const viralPolygon = [
   `100,100`,
   `0,100`
 ].join(' ')
+
+// Toggle state
+const showMode = ref<'both' | 'regular' | 'viral'>('both')
 </script>
 
 <template>
@@ -42,6 +46,18 @@ const viralPolygon = [
     <div class="phase-container">
       <div class="phase-content">
         <h2 class="phase-headline">The hype faded. Our regulars didn't.</h2>
+
+        <!-- Toggle -->
+        <div class="phase-toggle">
+          <button
+            v-for="mode in ['both', 'regular', 'viral']"
+            :key="mode"
+            :class="['toggle-btn', { active: showMode === mode }]"
+            @click="showMode = mode"
+          >
+            {{ mode === 'both' ? 'Both' : mode === 'regular' ? 'Regular week' : 'Viral week' }}
+          </button>
+        </div>
 
         <div class="phase-numbers">
           <div class="phase-stat">
@@ -56,11 +72,11 @@ const viralPolygon = [
 
         <svg class="phase-graph" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Retention comparison. Regular week customers decline from 100% at first visit to 46% after one year. Viral week customers decline more steeply to 11%.">
           <!-- Regular week area (forest, behind) -->
-          <polygon :points="regularPolygon" fill="#2F4A2A" opacity="0.7" />
+          <polygon v-if="showMode === 'both' || showMode === 'regular'" :points="regularPolygon" fill="#2F4A2A" opacity="0.7" />
 
           <!-- Viral week area (guava, in front with forest outline) -->
-          <polygon :points="viralPolygon" fill="#F5B5A8" opacity="0.9" />
-          <polyline :points="viralWeekPoints.map(p => `${p.x},${100 - p.y}`).join(' ')" fill="none" stroke="#2F4A2A" stroke-width="3" />
+          <polygon v-if="showMode === 'both' || showMode === 'viral'" :points="viralPolygon" fill="#F5B5A8" opacity="0.9" />
+          <polyline v-if="showMode === 'both' || showMode === 'viral'" :points="viralWeekPoints.map(p => `${p.x},${100 - p.y}`).join(' ')" fill="none" stroke="#2F4A2A" stroke-width="3" />
 
           <!-- Y-axis (100%) -->
           <line x1="0" y1="0" x2="100" y2="0" stroke="var(--deep)" stroke-width="1" opacity="0.3" />
@@ -219,5 +235,41 @@ const viralPolygon = [
   .phase-photo-wrapper {
     min-height: 400px;
   }
+}
+
+.phase-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.toggle-btn {
+  padding: 0.5rem 1rem;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  border: 2px solid transparent;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  min-height: 44px;
+  transition: all 0.2s;
+}
+
+.toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.toggle-btn.active {
+  background-color: var(--white);
+  color: var(--deep);
+  font-weight: var(--font-weight-bold);
+}
+
+.toggle-btn:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--matcha);
 }
 </style>

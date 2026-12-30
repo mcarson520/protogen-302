@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import ColorBlock from './ColorBlock.vue'
 import StoryPhoto from './StoryPhoto.vue'
 
@@ -21,6 +22,12 @@ const yScale = (val: number) => (val / 45) * 100
 
 // Get pixel radius for SVG
 const getRadius = (r: number) => r
+
+// Track hovered/focused dot
+const hoveredIndex = ref<number | null>(null)
+
+// Tooltip for hovered dot
+const getTooltipText = (dot: any) => `${dot.x}% sales lift, ${dot.y}% came back`
 </script>
 
 <template>
@@ -55,7 +62,35 @@ const getRadius = (r: number) => r
               :r="getRadius(dot.r)"
               :fill="dot.color"
               opacity="0.9"
+              class="interactive-dot"
+              :class="{ 'is-hovered': hoveredIndex === idx }"
+              @mouseenter="hoveredIndex = idx"
+              @mouseleave="hoveredIndex = null"
+              role="img"
+              :aria-label="getTooltipText(dot)"
             />
+
+            <!-- Hover tooltip -->
+            <g v-if="hoveredIndex !== null" class="tooltip">
+              <text
+                :x="xScale(dots[hoveredIndex].x) + 10"
+                :y="100 - yScale(dots[hoveredIndex].y) - 10"
+                font-size="12"
+                fill="var(--deep)"
+                font-weight="600"
+              >
+                {{ dots[hoveredIndex].x }}% lift
+              </text>
+              <text
+                :x="xScale(dots[hoveredIndex].x) + 10"
+                :y="100 - yScale(dots[hoveredIndex].y) + 2"
+                font-size="12"
+                fill="var(--deep)"
+                font-weight="600"
+              >
+                {{ dots[hoveredIndex].y }}% came back
+              </text>
+            </g>
           </svg>
 
           <div class="posts-x-axis">
@@ -271,6 +306,17 @@ const getRadius = (r: number) => r
     aspect-ratio: auto;
     max-height: 300px;
   }
+}
+
+.interactive-dot {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.interactive-dot:hover,
+.interactive-dot.is-hovered {
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.3));
 }
 </style>
 
