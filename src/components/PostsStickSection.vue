@@ -226,7 +226,7 @@ const getTooltipText = (dot: any) => `${dot.x}% sales lift, ${dot.y}% came back`
 .posts-x-axis-label {
   grid-column: 3;
   grid-row: 3;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--body);
   text-align: center;
   margin-top: 0.25rem;
