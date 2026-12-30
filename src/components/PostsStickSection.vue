@@ -17,7 +17,7 @@ const dots = [
 
 // Scale functions (SVG coords)
 const xScale = (val: number) => (val / 200) * 100
-const yScale = (val: number) => (val / 40) * 100
+const yScale = (val: number) => (val / 45) * 100
 
 // Get pixel radius for SVG
 const getRadius = (r: number) => r
@@ -37,8 +37,8 @@ const getRadius = (r: number) => r
           </div>
 
           <div class="posts-y-axis">
-            <span class="posts-y-label">40</span>
-            <span class="posts-y-label">20</span>
+            <span class="posts-y-label">45</span>
+            <span class="posts-y-label">22</span>
             <span class="posts-y-label">0</span>
           </div>
 
