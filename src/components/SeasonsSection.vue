@@ -11,10 +11,20 @@
 
     <div class="seasons-panel">
       <!-- Season bars -->
-      <div class="seasons-row season-bars">
-        <div class="month-column" v-for="idx in 12" :key="`season-${idx - 1}`">
-          <div class="season-label" v-if="getSeasonForMonth(idx - 1)">{{ getSeasonForMonth(idx - 1) }}</div>
-          <div v-for="season in getSeasons(idx - 1)" :key="season.name" class="season-bar" :style="{ backgroundColor: season.color, height: '10px' }"></div>
+      <div class="season-bars-container">
+        <div v-for="season in getSeasonBars()" :key="season.name" class="season-bar-row">
+          <span class="season-name">{{ season.name }}</span>
+          <div class="bars-track">
+            <div
+              v-for="segment in season.segments"
+              :key="`${season.name}-${segment.start}`"
+              class="season-bar"
+              :style="{
+                gridColumn: `${segment.start + 1} / span ${segment.span}`,
+                backgroundColor: season.color
+              }"
+            ></div>
+          </div>
         </div>
       </div>
 
@@ -93,15 +103,33 @@ const pastrySalesReadout = computed((): string => {
   return diff > 0 ? `+${diff}` : `${diff}`
 })
 
-const getSeasonForMonth = (monthIdx: number): string | null => {
-  const season = seasonsData.seasons.find(s => s.months.includes(monthIdx as never))
-  return season?.name || null
-}
+const getSeasonBars = () => {
+  return seasonsData.seasons.map(season => {
+    const segments: Array<{ start: number; span: number }> = []
+    const months = Array.from(season.months)
 
-const getSeasons = (monthIdx: number) => {
-  return seasonsData.seasons
-    .filter(s => s.months.includes(monthIdx as never))
-    .map(s => ({ ...s, color: seasonColors[s.name] }))
+    // Sort months to find continuous segments
+    const sorted = [...months].sort((a, b) => a - b)
+    let start = sorted[0]
+    let span = 1
+
+    for (let i = 1; i < sorted.length; i++) {
+      if (sorted[i] === sorted[i - 1] + 1) {
+        span++
+      } else {
+        segments.push({ start, span })
+        start = sorted[i]
+        span = 1
+      }
+    }
+    segments.push({ start, span })
+
+    return {
+      name: season.name,
+      color: seasonColors[season.name],
+      segments
+    }
+  })
 }
 
 const getIcedColor = (monthIdx: number): string => {
@@ -193,6 +221,36 @@ const getPastryColor = (monthIdx: number): string => {
   gap: 1.5rem;
 }
 
+.season-bars-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.season-bar-row {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.season-name {
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--deep);
+}
+
+.bars-track {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.5rem;
+}
+
+.season-bar {
+  height: 10px;
+  border-radius: 2px;
+}
+
 .seasons-row {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -204,23 +262,6 @@ const getPastryColor = (monthIdx: number): string => {
   flex-direction: column;
   gap: 0.25rem;
   align-items: center;
-}
-
-.season-label {
-  font-size: 11px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--deep);
-  text-align: center;
-  min-height: 1.2em;
-  max-width: 3ch;
-  word-break: break-word;
-  line-height: 1.1;
-}
-
-.season-bar {
-  width: 100%;
-  min-width: 20px;
-  border-radius: 2px;
 }
 
 .color-square {
