@@ -85,7 +85,7 @@ const selectedMonth = ref(6) // July
 const isMobile = ref(false)
 
 const seasonColors: Record<string, string> = {
-  Tourist: '#B23A2A',
+  Tourist: '#3FA5A5',
   Heat: '#7A4300',
   Storm: '#2C5F72'
 }
