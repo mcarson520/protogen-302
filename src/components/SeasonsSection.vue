@@ -62,13 +62,15 @@
         <div class="readout-month" role="status" aria-live="polite" aria-atomic="true">
           {{ seasonsData.monthsFull[selectedMonth] }}
         </div>
-        <div class="readout-line">
-          {{ seasonsData.icedDrinksShare[selectedMonth] }}% of drinks are iced
-          <span class="readout-hint">(top row, darker is more)</span>
-        </div>
-        <div class="readout-line">
-          {{ pastrySalesReadout }}% pastry sales vs an average month
-          <span class="readout-hint">(bottom row)</span>
+        <div class="readout-stats">
+          <div class="readout-line">
+            {{ seasonsData.icedDrinksShare[selectedMonth] }}% of drinks are iced
+            <span class="readout-hint">(top row, darker is more)</span>
+          </div>
+          <div class="readout-line">
+            {{ pastrySalesReadout }}% pastry sales vs an average month
+            <span class="readout-hint">(bottom row)</span>
+          </div>
         </div>
       </div>
     </div>
@@ -295,9 +297,10 @@ const getPastryColor = (monthIdx: number): string => {
 }
 
 .seasons-readout {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: flex-start;
   margin-top: 1rem;
 }
 
@@ -305,8 +308,15 @@ const getPastryColor = (monthIdx: number): string => {
   font-family: var(--font-family-serif);
   font-weight: var(--font-weight-bold);
   font-size: 44px;
-  line-height: 1;
+  line-height: 0.9;
   color: var(--deep);
+  margin: 0;
+}
+
+.readout-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .readout-line {
