@@ -9,6 +9,7 @@ import PairingSection from '../components/PairingSection.vue'
 import BakerySection from '../components/BakerySection.vue'
 import SeasonsSection from '../components/SeasonsSection.vue'
 import ViralSection from '../components/ViralSection.vue'
+import PostsStickSection from '../components/PostsStickSection.vue'
 import LineChart from '../components/charts/LineChart.vue'
 import BarChart from '../components/charts/BarChart.vue'
 import ScatterChart from '../components/charts/ScatterChart.vue'
@@ -171,6 +172,9 @@ const sections: Array<{
 
     <!-- Viral Section -->
     <ViralSection :photo="getPhotoUrl('ube-nube')" />
+
+    <!-- Posts That Stick Section -->
+    <PostsStickSection />
 
     <!-- Story Sections -->
     <main class="story-container">
