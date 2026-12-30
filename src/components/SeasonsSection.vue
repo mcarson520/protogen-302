@@ -298,16 +298,16 @@ const getPastryColor = (monthIdx: number): string => {
 
 .seasons-readout {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 2rem;
+  grid-template-columns: 150px 1fr;
+  gap: 3rem;
   align-items: flex-start;
-  margin-top: 1rem;
+  margin-top: 2rem;
 }
 
 .readout-month {
   font-family: var(--font-family-serif);
   font-weight: var(--font-weight-bold);
-  font-size: 44px;
+  font-size: clamp(48px, 8vw, 96px);
   line-height: 0.9;
   color: var(--deep);
   margin: 0;
@@ -316,13 +316,13 @@ const getPastryColor = (monthIdx: number): string => {
 .readout-stats {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
 .readout-line {
-  font-size: 16px;
+  font-size: 18px;
   color: var(--deep);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .readout-hint {
