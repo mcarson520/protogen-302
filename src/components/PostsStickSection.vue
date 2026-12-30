@@ -30,10 +30,14 @@ const getRadius = (r: number) => r
         <h3 class="posts-chart-title">New customers who came back within 60 days</h3>
 
         <div class="posts-chart-container">
+          <div class="posts-chart-label">
+            <span>New customers who came back within 60 days</span>
+          </div>
+
           <div class="posts-y-axis">
-            <span class="posts-y-label">40%</span>
-            <span class="posts-y-label">20%</span>
-            <span class="posts-y-label">0%</span>
+            <span class="posts-y-label">40</span>
+            <span class="posts-y-label">20</span>
+            <span class="posts-y-label">0</span>
           </div>
 
           <svg class="posts-chart" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -112,15 +116,35 @@ const getRadius = (r: number) => r
 
 .posts-chart-container {
   display: grid;
-  grid-template-columns: 50px 1fr;
+  grid-template-columns: 30px 50px 1fr;
   grid-template-rows: 1fr 30px;
   gap: 0.5rem;
   width: 100%;
   min-height: 300px;
 }
 
-.posts-y-axis {
+.posts-chart-label {
   grid-column: 1;
+  grid-row: 1 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--body);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-orientation: mixed;
+  line-height: 1.2;
+}
+
+.posts-chart-label span {
+  word-break: break-word;
+  max-width: 20px;
+  text-align: center;
+}
+
+.posts-y-axis {
+  grid-column: 2;
   grid-row: 1;
   display: flex;
   flex-direction: column;
@@ -137,7 +161,7 @@ const getRadius = (r: number) => r
 }
 
 .posts-chart {
-  grid-column: 2;
+  grid-column: 3;
   grid-row: 1;
   width: 100%;
   height: 100%;
@@ -146,7 +170,7 @@ const getRadius = (r: number) => r
 }
 
 .posts-x-axis {
-  grid-column: 2;
+  grid-column: 3;
   grid-row: 2;
   display: flex;
   justify-content: space-between;
