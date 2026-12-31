@@ -26,18 +26,18 @@ const getRepeatWidth = (repeat: number) => (repeat / maxRepeat) * 100
       </div>
 
       <div class="reality-chart">
-        <div class="chart-title">Mirrored comparison</div>
-
         <div class="mirrored-bars">
-          <div class="chart-axis-label left-label">Social mentions a month</div>
+          <div class="chart-axis-labels">
+            <div class="chart-axis-label left-label">Social mentions a month</div>
+            <div class="chart-axis-label right-label">Customers who come back</div>
+          </div>
 
           <div class="bars-container">
             <div v-for="shop in shops" :key="shop.id" class="bar-row">
               <!-- Left bar (mentions) -->
               <div class="bar-left-wrapper">
-                <div class="bar-left" :style="{ width: `${getMentionsWidth(shop.mentions)}%` }">
-                  <span class="bar-value">{{ shop.mentions }}</span>
-                </div>
+                <span class="bar-value left-value">{{ shop.mentions }}</span>
+                <div class="bar-left" :class="shop.id" :style="{ width: `${getMentionsWidth(shop.mentions)}%` }" />
               </div>
 
               <!-- Shop name in center -->
@@ -45,14 +45,11 @@ const getRepeatWidth = (repeat: number) => (repeat / maxRepeat) * 100
 
               <!-- Right bar (repeat customers) -->
               <div class="bar-right-wrapper">
-                <div class="bar-right" :style="{ width: `${getRepeatWidth(shop.repeat)}%` }">
-                  <span class="bar-value">{{ shop.repeat }}%</span>
-                </div>
+                <div class="bar-right" :class="shop.id" :style="{ width: `${getRepeatWidth(shop.repeat)}%` }" />
+                <span class="bar-value right-value">{{ shop.repeat }}%</span>
               </div>
             </div>
           </div>
-
-          <div class="chart-axis-label right-label">Customers who come back</div>
         </div>
       </div>
     </div>
@@ -113,22 +110,18 @@ const getRepeatWidth = (repeat: number) => (repeat / maxRepeat) * 100
   gap: 1.5rem;
 }
 
-.chart-title {
-  font-size: 14px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--body);
-}
-
-.mirrored-bars {
-  display: flex;
-  flex-direction: column;
+.chart-axis-labels {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
 }
 
 .chart-axis-label {
-  font-size: 12px;
-  color: var(--line);
-  font-weight: var(--font-weight-medium);
+  font-size: 16px;
+  color: var(--deep);
+  font-weight: var(--font-weight-semibold);
 }
 
 .left-label {
@@ -137,6 +130,13 @@ const getRepeatWidth = (repeat: number) => (repeat / maxRepeat) * 100
 
 .right-label {
   text-align: right;
+  grid-column: 3;
+}
+
+.mirrored-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .bars-container {
@@ -156,16 +156,16 @@ const getRepeatWidth = (repeat: number) => (repeat / maxRepeat) * 100
 .bar-left-wrapper {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
 }
 
 .bar-left {
+  flex: 1;
+  height: 32px;
   background-color: #B0817A;
   border-radius: 4px;
-  padding: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  min-width: 40px;
+  flex-shrink: 1;
 }
 
 .bar-left.wynwood {
@@ -175,16 +175,16 @@ const getRepeatWidth = (repeat: number) => (repeat / maxRepeat) * 100
 .bar-right-wrapper {
   display: flex;
   justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
 }
 
 .bar-right {
+  flex: 1;
+  height: 32px;
   background-color: #789A62;
   border-radius: 4px;
-  padding: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  min-width: 40px;
+  flex-shrink: 1;
 }
 
 .bar-right.coral-gables {
@@ -192,10 +192,19 @@ const getRepeatWidth = (repeat: number) => (repeat / maxRepeat) * 100
 }
 
 .bar-value {
-  font-size: 12px;
-  color: white;
-  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+  color: var(--deep);
+  font-weight: var(--font-weight-medium);
   white-space: nowrap;
+  min-width: 60px;
+}
+
+.left-value {
+  text-align: right;
+}
+
+.right-value {
+  text-align: left;
 }
 
 .shop-name {

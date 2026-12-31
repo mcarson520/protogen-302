@@ -203,7 +203,7 @@ const sections: Array<{
     <!-- Story Sections -->
     <main class="story-container">
       <!-- Sections with beats -->
-      <section v-for="section in sections.filter(s => s.id !== 'question')" :key="section.id" :id="section.id" :class="['story-section', `section-${section.id}`]">
+      <section v-for="section in sections.filter(s => s.id !== 'question')" :key="section.id" :id="section.id === 'investigation' ? 'start' : section.id" :class="['story-section', `section-${section.id}`]">
         <div class="section-header">
           <h2>{{ section.title }}</h2>
           <p class="section-tagline">{{ section.tagline }}</p>
@@ -459,8 +459,12 @@ const sections: Array<{
 /* Story Section */
 .story-section {
   margin-bottom: var(--space-24);
-  scroll-margin-top: 120px;
+  scroll-margin-top: 72px;
   animation: fadeInUp 0.6s ease-out;
+}
+
+[id] {
+  scroll-margin-top: 72px;
 }
 
 .section-header {

@@ -24,8 +24,7 @@ const cards: PlanCard[] = [
     reason: '19% of loyalty members live nearby with no shop.',
     linkText: 'See where regulars live',
     linkTarget: '#where',
-    isTile: true,
-    tileColor: '#F5B5A8',
+    photoKey: 'new-shop',
   },
   {
     id: 'next',
@@ -57,12 +56,9 @@ const cards: PlanCard[] = [
 
       <div class="plan-cards">
         <div v-for="card in cards" :key="card.id" class="plan-card">
-          <!-- Top section: Tile or Photo -->
-          <div class="card-top" :class="{ 'is-tile': card.isTile }">
-            <div v-if="card.isTile" class="card-tile" :style="{ backgroundColor: card.tileColor }">
-              <div class="tile-number">#6</div>
-            </div>
-            <StoryPhoto v-else :photo-key="card.photoKey!" class="card-photo" />
+          <!-- Top section: Photo -->
+          <div class="card-top">
+            <StoryPhoto :photo-key="card.photoKey!" class="card-photo" />
           </div>
 
           <!-- Card content -->
@@ -133,7 +129,7 @@ const cards: PlanCard[] = [
   font-size: clamp(32px, 4.6vw, 56px);
   line-height: 1.1;
   letter-spacing: -0.015em;
-  color: var(--white);
+  color: var(--deep);
   margin: 0;
   max-width: 20ch;
 }
@@ -164,28 +160,6 @@ const cards: PlanCard[] = [
   aspect-ratio: 4 / 3;
   overflow: hidden;
   flex-shrink: 0;
-}
-
-.card-top.is-tile {
-  background-color: #F5B5A8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-tile {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 120px;
-  font-weight: var(--font-weight-bold);
-  color: rgba(255, 255, 255, 0.3);
-}
-
-.tile-number {
-  line-height: 0.8;
 }
 
 .card-photo {

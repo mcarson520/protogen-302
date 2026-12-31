@@ -258,8 +258,7 @@
 
       <!-- Footer -->
       <p class="chart-footer">
-        <span>Average monthly revenue per quarter. Hover or tap a quarter for the breakdown. Picking one shop zooms the scale to that shop.</span>
-        <span class="invented-pill">Invented data</span>
+        Average monthly revenue per quarter. Hover or tap a quarter for the breakdown. Picking one shop zooms the scale to that shop.
       </p>
     </div>
   </ColorBlock>
@@ -645,12 +644,10 @@ const shouldShowLabel = (idx: number) => {
 
 .chart-footer {
   font-size: 16px;
-  color: var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin: 0;
+  color: var(--body);
+  display: block;
+  margin: 20px 0 0 0;
+  width: 100%;
 }
 
 .invented-pill {

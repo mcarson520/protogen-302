@@ -8,22 +8,30 @@
       <div class="data-charts">
         <!-- Orders Chart -->
         <div class="chart-row">
-          <div class="chart-label">What people order</div>
-          <div class="split-bar">
-            <div class="bar-segment drinks-orders" style="width: 65%"></div>
-            <div class="bar-segment pastry-orders" style="width: 35%"></div>
+          <div class="chart-title">What people order</div>
+          <div class="chart-subtitle">Out of every 100 items sold</div>
+          <div class="chart-values">
+            <span>65% drinks</span>
+            <span>35% pastry</span>
           </div>
-          <div class="chart-values">65% drinks | 35% pastry</div>
+          <div style="display:flex; height:56px; width:100%">
+            <div style="flex:0 0 65%; box-sizing:border-box; border-right:3px solid #E4EDD3; background:#517545"></div>
+            <div style="flex:0 0 35%; background:#B23A2A"></div>
+          </div>
         </div>
 
         <!-- Spending Chart -->
         <div class="chart-row">
-          <div class="chart-label">What they spend</div>
-          <div class="split-bar">
-            <div class="bar-segment drinks-spend" style="width: 55%"></div>
-            <div class="bar-segment pastry-spend" style="width: 45%"></div>
+          <div class="chart-title">What they spend</div>
+          <div class="chart-subtitle">Out of every $100 in sales</div>
+          <div class="chart-values">
+            <span>55% drinks</span>
+            <span>45% pastry</span>
           </div>
-          <div class="chart-values">55% drinks | 45% pastry</div>
+          <div style="display:flex; height:56px; width:100%">
+            <div style="flex:0 0 55%; box-sizing:border-box; border-right:3px solid #E4EDD3; background:#517545"></div>
+            <div style="flex:0 0 45%; background:#B23A2A"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -96,7 +104,7 @@ import StoryPhoto from './StoryPhoto.vue'
 .data-charts {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 26px;
 }
 
 .chart-row {
@@ -105,43 +113,26 @@ import StoryPhoto from './StoryPhoto.vue'
   gap: 0.5rem;
 }
 
-.chart-label {
+.chart-title {
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  color: var(--deep);
+  margin: 0;
+}
+
+.chart-subtitle {
   font-size: 16px;
-  font-weight: var(--font-weight-medium);
   color: var(--body);
-}
-
-.split-bar {
-  display: flex;
-  height: 64px;
-  gap: 3px;
-  border-radius: 0;
-}
-
-.bar-segment {
-  flex: 1;
-}
-
-.drinks-orders {
-  background-color: var(--leaf);
-}
-
-.pastry-orders {
-  background-color: var(--brick);
-}
-
-.drinks-spend {
-  background-color: var(--leaf);
-}
-
-.pastry-spend {
-  background-color: var(--brick);
+  margin: 0;
 }
 
 .chart-values {
+  display: flex;
+  justify-content: space-between;
   font-size: 16px;
   color: var(--body);
   font-weight: var(--font-weight-medium);
+  margin-bottom: 0.5rem;
 }
 
 @media (max-width: 768px) {

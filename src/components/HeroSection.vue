@@ -9,7 +9,7 @@
       <div class="hero-content">
         <h1 class="hero-title">Built to last</h1>
         <p class="hero-subtitle">A growth plan for Matchita, a Miami matcha bakery.</p>
-        <button class="hero-cta" @click="scrollTo('question')">
+        <button class="hero-cta" @click="scrollTo('start')">
           Start the story
         </button>
       </div>
