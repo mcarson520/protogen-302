@@ -9,7 +9,7 @@ import PairingSection from '../components/PairingSection.vue'
 import BakerySection from '../components/BakerySection.vue'
 import SeasonsSection from '../components/SeasonsSection.vue'
 import ViralSection from '../components/ViralSection.vue'
-import PostsStickSection from '../components/PostsStickSection.vue'
+import PostsSection from '../components/PostsSection.vue'
 import PhaseSection from '../components/PhaseSection.vue'
 import RealitySection from '../components/RealitySection.vue'
 import CostSection from '../components/CostSection.vue'
@@ -174,16 +174,16 @@ const sections: Array<{
     <BakerySection />
 
     <!-- Seasons Section -->
-    <SeasonsSection />
+    <SeasonsSection :photo="getPhotoUrl('seasons')" />
 
     <!-- Viral Section -->
     <ViralSection :photo="getPhotoUrl('ube-nube')" />
 
     <!-- Posts That Stick Section -->
-    <PostsStickSection />
+    <PostsSection :photo="getPhotoUrl('pastelito-verde')" />
 
     <!-- Phase Section -->
-    <PhaseSection />
+    <PhaseSection :photo="getPhotoUrl('whisk')" />
 
     <!-- Reality Section (Shops) -->
     <RealitySection />

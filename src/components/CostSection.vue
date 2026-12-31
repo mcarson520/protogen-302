@@ -1,194 +1,66 @@
-<script setup lang="ts">
-import ColorBlock from './ColorBlock.vue'
-
-// Line data: latte goes 72% → 58%, pastry stays 65%
-const latteData = [
-  { x: 0, y: 72, label: '72%' },
-  { x: 100, y: 58, label: '58%' }
-]
-
-const pastryData = [
-  { x: 0, y: 65, label: '65%' },
-  { x: 100, y: 65, label: '65%' }
-]
-
-const lattePoints = latteData.map(p => `${p.x},${100 - p.y}`).join(' ')
-const pastryPoints = pastryData.map(p => `${p.x},${100 - p.y}`).join(' ')
-</script>
-
 <template>
-  <ColorBlock id="cost" background="mango">
-    <div class="cost-container">
-      <div class="cost-content">
-        <div class="cost-big-number">+85%</div>
-        <h2 class="cost-headline">Good matcha costs almost twice what it did. Pastry holds the margin.</h2>
-        <p class="cost-description">A kilo went from about $180 in early 2024 to $333 in late 2026. Lattes took the hit. Pastry didn't move.</p>
+  <section id="cost" class="cost">
+    <div class="cost__inner">
+      <div>
+        <p class="cost__stat">+85%</p>
+        <h2 class="cost__headline">Good matcha costs almost twice what it did. Pastry holds the margin.</h2>
+        <p class="cost__text">A kilo went from about $180 in early 2024 to $333 in late 2026. Lattes took the hit. Pastry didn’t move.</p>
       </div>
 
-      <div class="cost-chart-wrapper">
-        <div class="cost-chart-title">What's left from each sale, after ingredients</div>
-
-        <svg class="cost-chart" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Margin comparison. Latte margin decreased from 72% to 58%. Pastry margin remained stable at 65%.">
-          <!-- Latte line (brick, 72% to 58%) -->
-          <polyline
-            :points="lattePoints"
-            fill="none"
-            stroke="#B23A2A"
-            stroke-width="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-
-          <!-- Pastry line (forest, 65% to 65%) -->
-          <polyline
-            :points="pastryPoints"
-            fill="none"
-            stroke="#2F4A2A"
-            stroke-width="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-
-        <!-- Labels -->
-        <div class="cost-labels">
-          <div class="cost-label-column cost-label-left">
-            <div class="cost-label-item latte-label">Latte: 72%</div>
-            <div class="cost-label-item pastry-label">Pastry: 65%</div>
-          </div>
-          <div class="cost-label-column cost-label-right">
-            <div class="cost-label-item latte-label">58%</div>
-            <div class="cost-label-item pastry-label">65%</div>
-          </div>
-        </div>
-
-        <div class="cost-timeline">
-          <span class="cost-year">2024</span>
-          <span class="cost-year">2026</span>
+      <div>
+        <p class="cost__title">What’s left from each sale, after ingredients</p>
+        <!-- The chart runs from 76% (top) to 54% (bottom) -->
+        <div class="cost__chart">
+          <span class="cost__end cost__end--left cost__end--latte24"><b>72%</b>Latte</span>
+          <span class="cost__end cost__end--left cost__end--pastry"><b>65%</b>Pastry</span>
+          <svg class="cost__lines" viewBox="0 0 100 220" preserveAspectRatio="none" role="img" aria-label="Latte margin fell from 72 percent in 2024 to 58 percent in 2026. Pastry margin stayed at 65 percent.">
+            <line class="is-pastry" x1="0" y1="110" x2="100" y2="110" />
+            <line class="is-latte" x1="0" y1="40" x2="100" y2="180" />
+          </svg>
+          <span class="cost__end cost__end--right cost__end--pastry"><b>65%</b>Pastry</span>
+          <span class="cost__end cost__end--right cost__end--latte26"><b>58%</b>Latte</span>
+          <span class="cost__year cost__year--start">2024</span>
+          <span class="cost__year cost__year--end">2026</span>
         </div>
       </div>
     </div>
-  </ColorBlock>
+  </section>
 </template>
 
 <style scoped>
-.cost-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: start;
-}
+.cost { width: 100%; box-sizing: border-box; padding: 80px; background: #f8c765; color: #22371f; font-family: 'DM Sans', sans-serif; }
+.cost__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 96px; align-items: center; max-width: 1280px; margin: 0 auto; }
+.cost__stat { margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-size: 96px; line-height: 88px; font-weight: 700; letter-spacing: 0; font-variation-settings: 'opsz' 40; }
+.cost__headline { margin: 0; text-wrap: balance; max-width: 540px; font-family: Fraunces, Georgia, serif; font-size: 42px; line-height: 47px; font-weight: 700; letter-spacing: -0.015em; color: #22371f; }
+.cost__text { margin: 20px 0 0; max-width: 480px; font-size: 18px; line-height: 29px; }
 
-@media (max-width: 1024px) {
-  .cost-container {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
+.cost__title { margin: 0 0 16px; font-size: 16px; line-height: 22px; font-weight: 600; }
+.cost__chart { position: relative; height: 320px; margin: 0 84px 36px; }
+.cost__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cost__lines line { stroke-width: 10; vector-effect: non-scaling-stroke; }
+.cost__lines .is-pastry { stroke: #2f4a2a; }
+.cost__lines .is-latte { stroke: #b23a2a; }
+.cost__end { position: absolute; font-size: 16px; line-height: 20px; transform: translateY(-50%); }
+.cost__end b { display: block; font-size: 24px; line-height: 28px; font-weight: 700; }
+.cost__end--left { right: 100%; margin-right: 16px; text-align: right; }
+.cost__end--right { left: 100%; margin-left: 16px; }
+.cost__end--latte24 { top: 18.2%; }
+.cost__end--pastry { top: 50%; }
+.cost__end--latte26 { top: 81.8%; color: #8f2a1c; }
+.cost__year { position: absolute; top: 100%; margin-top: 12px; font-size: 16px; line-height: 22px; }
+.cost__year--start { left: 0; }
+.cost__year--end { right: 0; }
 
-.cost-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+@media (max-width: 1099px) {
+  .cost { padding: 64px 40px; }
+  .cost__inner { gap: 40px; }
+  .cost__stat { font-size: 80px; line-height: 74px; }
+  .cost__headline { font-size: 32px; line-height: 36px; }
+  .cost__chart { height: 280px; margin: 0 72px 36px; }
 }
-
-.cost-big-number {
-  font-family: var(--font-family-serif);
-  font-weight: var(--font-weight-bold);
-  font-size: clamp(96px, 14vw, 208px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: var(--deep);
-  margin: 0;
-}
-
-.cost-headline {
-  font-family: var(--font-family-serif);
-  font-weight: var(--font-weight-bold);
-  font-size: clamp(32px, 4.6vw, 56px);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  color: var(--deep);
-  margin: 0;
-  max-width: 20ch;
-}
-
-.cost-description {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--deep);
-  margin: 0;
-  max-width: 52ch;
-}
-
-.cost-chart-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.cost-chart-title {
-  font-size: 14px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--deep);
-}
-
-.cost-chart {
-  width: 100%;
-  height: 240px;
-  display: block;
-}
-
-.cost-labels {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  font-size: 14px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--deep);
-}
-
-.cost-label-column {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  text-align: left;
-}
-
-.cost-label-right {
-  text-align: right;
-}
-
-.cost-label-item {
-  line-height: 1.2;
-}
-
-.latte-label {
-  color: #B23A2A;
-}
-
-.pastry-label {
-  color: #2F4A2A;
-}
-
-.cost-timeline {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  font-size: 14px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--deep);
-}
-
-.cost-year {
-  text-align: center;
-}
-
-.cost-year:first-child {
-  text-align: left;
-}
-
-.cost-year:last-child {
-  text-align: right;
+@media (max-width: 767px) {
+  .cost { padding: 56px 20px; }
+  .cost__inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .cost__chart { height: 260px; }
 }
 </style>

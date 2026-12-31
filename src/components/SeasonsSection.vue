@@ -1,359 +1,194 @@
-<template>
-  <ColorBlock id="seasons" background="cream">
-    <div class="seasons-header">
-      <h2 class="seasons-headline">Miami has three seasons: tourist, heat and storm.</h2>
-      <p class="seasons-description">When the heat arrives, iced drinks climb and the pastry case slows down. The menu should follow the calendar, not the algorithm. Tap a month to see it.</p>
-    </div>
-
-    <div class="seasons-photo-wrapper">
-      <StoryPhoto photo-key="seasons" class="seasons-photo" />
-    </div>
-
-    <div class="seasons-panel">
-      <!-- Season bars -->
-      <div class="season-bars-container">
-        <div v-for="season in getSeasonBars()" :key="season.name" class="season-bar-row">
-          <span class="season-name">{{ season.name }}</span>
-          <div class="bars-track">
-            <div
-              v-for="segment in season.segments"
-              :key="`${season.name}-${segment.start}`"
-              class="season-bar"
-              :style="{
-                gridColumn: `${segment.start + 1} / span ${segment.span}`,
-                backgroundColor: season.color
-              }"
-            ></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Color heatmap rows -->
-      <div class="seasons-row heatmap-row">
-        <div class="month-column" v-for="idx in 12" :key="`iced-${idx - 1}`">
-          <div class="color-square" :style="{ backgroundColor: getIcedColor(idx - 1), borderColor: 'var(--deep)' }" :title="`${seasonsData.icedDrinksShare[idx - 1]}% iced`"></div>
-        </div>
-      </div>
-
-      <div class="seasons-row heatmap-row">
-        <div class="month-column" v-for="idx in 12" :key="`pastry-${idx - 1}`">
-          <div class="color-square" :style="{ backgroundColor: getPastryColor(idx - 1), borderColor: 'var(--deep)' }" :title="`${seasonsData.pastrySales[idx - 1]}% pastry`"></div>
-        </div>
-      </div>
-
-      <!-- Month buttons -->
-      <div class="seasons-row month-buttons">
-        <button
-          v-for="idx in 12"
-          :key="`month-${idx - 1}`"
-          class="month-button"
-          :class="{ active: selectedMonth === idx - 1 }"
-          @click="selectedMonth = idx - 1"
-          @keydown.arrow-left="selectedMonth = (selectedMonth - 1 + 12) % 12"
-          @keydown.arrow-right="selectedMonth = (selectedMonth + 1) % 12"
-          :aria-pressed="selectedMonth === idx - 1"
-        >
-          {{ isMobile ? seasonsData.months[idx - 1].charAt(0) : seasonsData.months[idx - 1] }}
-        </button>
-      </div>
-
-      <!-- Readout -->
-      <div class="seasons-readout">
-        <div class="readout-month">
-          {{ seasonsData.monthsFull[selectedMonth] }}
-        </div>
-        <div class="readout-stat">
-          <div class="readout-value">{{ seasonsData.icedDrinksShare[selectedMonth] }}%</div>
-          <div class="readout-description">of drinks are iced <span class="readout-hint">(top row, darker is more)</span></div>
-        </div>
-        <div class="readout-stat">
-          <div class="readout-value">{{ pastrySalesReadout }}%</div>
-          <div class="readout-description">pastry sales vs an average month <span class="readout-hint">(bottom row)</span></div>
-        </div>
-      </div>
-    </div>
-  </ColorBlock>
-</template>
-
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
-import ColorBlock from './ColorBlock.vue'
-import StoryPhoto from './StoryPhoto.vue'
-import { seasonsData } from '../data/seasons'
+import { computed, ref } from 'vue'
 
-const selectedMonth = ref(6) // July
-const isMobile = ref(false)
+defineProps<{ photo: string }>()
 
-const seasonColors: Record<string, string> = {
-  Tourist: '#3FA5A5',
-  Heat: '#7A4300',
-  Storm: '#2C5F72'
-}
+// Invented data. Each number is sales compared with an average month, in percent.
+const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const iced = [-16, -18, -10, -2, 6, 15, 17, 18, 13, 3, -8, -18]
+const pastry = [8, 9, 10, 6, 0, -12, -14, -15, -13, -2, 8, 15]
+const standouts = ['Redland Strawberry', 'Redland Strawberry', 'Key Cloud', 'Key Cloud', 'Mango Season', 'Mango Season', 'Mango Season', 'Bayfront Tonic', 'Guayaba', 'Guayaba', 'Morning Tide', 'Morning Tide']
 
-onMounted(() => {
-  isMobile.value = window.innerWidth < 768
-  window.addEventListener('resize', () => {
-    isMobile.value = window.innerWidth < 768
+// The chart runs from +20% (top) to -20% (bottom).
+const top = (value: number) => `${50 - value * 2.5}%`
+const signed = (value: number) => (value === 0 ? 'Average' : `${value > 0 ? '+' : '−'}${Math.abs(value)}%`)
+
+// A smooth line that passes through every month and never overshoots it.
+function curve(values: number[]) {
+  const y = values.map((v) => 200 - v * 10)
+  const step = y.slice(1).map((v, i) => v - y[i])
+  const slope = y.map((_, i) => {
+    const a = step[i - 1] ?? step[i]
+    const b = step[i] ?? step[i - 1]
+    return a * b <= 0 ? 0 : (2 * a * b) / (a + b)
   })
+  return y.map((v, i) => (i === 0
+    ? `M50,${v}`
+    : `C${i * 100 - 17},${(y[i - 1] + slope[i - 1] / 3).toFixed(1)} ${i * 100 + 17},${(v - slope[i] / 3).toFixed(1)} ${i * 100 + 50},${v}`)).join('')
+}
+
+// Tourist season is November to April. Heat season is May to October.
+const seasonOf = (i: number) => (i >= 4 && i <= 9 ? 'Heat season' : 'Tourist season')
+function tipFor(i: number) {
+  if (i === 3) return 'Get iced drinks ready. The heat is coming.'
+  if (i === 9) return 'Start baking more. The visitors are coming.'
+  return i >= 4 && i <= 9 ? 'Lead with iced drinks and bake smaller batches.' : 'Fill the pastry case. Visitors buy boxes to share.'
+}
+
+const selected = ref(6)
+const pickMonth = (i: number) => { selected.value = i }
+
+const months = names.map((name, i) => ({
+  i,
+  short: name.slice(0, 3),
+  letter: name[0],
+  label: `${name}: iced drinks ${signed(iced[i])}, pastry ${signed(pastry[i])} compared with an average month`,
+}))
+const columns = computed(() => months.map((m) => ({ ...m, on: m.i === selected.value })))
+const now = computed(() => {
+  const i = selected.value
+  return {
+    month: names[i], season: seasonOf(i), tip: tipFor(i), standout: standouts[i],
+    iced: signed(iced[i]), pastry: signed(pastry[i]),
+    x: `${((i + 0.5) / 12) * 100}%`, icedTop: top(iced[i]), pastryTop: top(pastry[i]),
+  }
 })
-
-const pastrySalesReadout = computed((): string => {
-  const sales = seasonsData.pastrySales[selectedMonth.value]
-  const diff = sales - 100
-  return diff > 0 ? `+${diff}` : `${diff}`
-})
-
-const getSeasonBars = () => {
-  return seasonsData.seasons.map(season => {
-    const segments: Array<{ start: number; span: number }> = []
-    const months = Array.from(season.months)
-
-    // Sort months to find continuous segments
-    const sorted = [...months].sort((a, b) => a - b)
-    let start = sorted[0]
-    let span = 1
-
-    for (let i = 1; i < sorted.length; i++) {
-      if (sorted[i] === sorted[i - 1] + 1) {
-        span++
-      } else {
-        segments.push({ start, span })
-        start = sorted[i]
-        span = 1
-      }
-    }
-    segments.push({ start, span })
-
-    return {
-      name: season.name,
-      color: seasonColors[season.name],
-      segments
-    }
-  })
-}
-
-const getIcedColor = (monthIdx: number): string => {
-  const share = seasonsData.icedDrinksShare[monthIdx]
-  const ratio = share / 100
-  // Gradient from pale to forest
-  const pale = { r: 228, g: 237, b: 211 } // E4EDD3
-  const forest = { r: 47, g: 74, b: 42 } // 2F4A2A
-
-  const r = Math.round(pale.r + (forest.r - pale.r) * ratio)
-  const g = Math.round(pale.g + (forest.g - pale.g) * ratio)
-  const b = Math.round(pale.b + (forest.b - pale.b) * ratio)
-
-  return `rgb(${r}, ${g}, ${b})`
-}
-
-const getPastryColor = (monthIdx: number): string => {
-  const sales = seasonsData.pastrySales[monthIdx]
-  // Map 80-120 range to 0-1 (100 is center)
-  const ratio = Math.max(0, Math.min(1, (sales - 80) / 40))
-
-  // Gradient from #FDF0E8 to brick #B23A2A
-  const light = { r: 253, g: 240, b: 232 } // FDF0E8
-  const brick = { r: 178, g: 58, b: 42 } // B23A2A
-
-  const r = Math.round(light.r + (brick.r - light.r) * ratio)
-  const g = Math.round(light.g + (brick.g - light.g) * ratio)
-  const b = Math.round(light.b + (brick.b - light.b) * ratio)
-
-  return `rgb(${r}, ${g}, ${b})`
-}
+const icedLine = curve(iced)
+const pastryLine = curve(pastry)
 </script>
 
+<template>
+  <section id="seasons" class="seasons">
+    <div class="seasons__inner">
+      <div class="seasons__intro">
+        <div>
+          <h2 class="seasons__headline">Miami has two seasons: tourist and heat.</h2>
+          <p class="seasons__text">When the heat arrives, iced drinks climb and the pastry case slows down. The menu should follow the calendar, not the algorithm.</p>
+        </div>
+        <img class="seasons__photo" :src="photo" alt="Three matcha drinks in a row: one hot, one iced with mango, one iced with strawberry" />
+      </div>
+
+      <div class="seasons__panel">
+        <div class="seasons__main">
+          <p class="seasons__title"><b>Sales compared with an average month.</b> Hover or tap a month.</p>
+          <div class="seasons__plot">
+            <div class="seasons__bands" aria-hidden="true">
+              <span class="band band--tourist">Tourist season</span>
+              <span class="band band--heat">Heat season</span>
+              <span class="band band--tourist band--end">Tourist season</span>
+            </div>
+            <div class="seasons__months">
+              <template v-for="m in columns" :key="m.i">
+                <button type="button" class="month" :aria-pressed="m.on" :aria-label="m.label" @click="pickMonth(m.i)" @mouseenter="pickMonth(m.i)" @focus="pickMonth(m.i)">
+                  <span class="month__name month__name--long">{{ m.short }}</span>
+                  <span class="month__name month__name--short">{{ m.letter }}</span>
+                </button>
+              </template>
+            </div>
+            <div class="seasons__area">
+              <svg class="seasons__lines" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+                <path class="is-average" d="M0,200H1200" />
+                <path class="is-pastry" :d="pastryLine" />
+                <path class="is-iced" :d="icedLine" />
+              </svg>
+              <span class="seasons__dot seasons__dot--pastry" :style="{ left: now.x, top: now.pastryTop }"></span>
+              <span class="seasons__dot seasons__dot--iced" :style="{ left: now.x, top: now.icedTop }"></span>
+              <span class="seasons__tick seasons__tick--top">+20%</span>
+              <span class="seasons__tick seasons__tick--mid">Average</span>
+              <span class="seasons__tick seasons__tick--low">−20%</span>
+              <span class="seasons__end seasons__end--pastry">Pastry</span>
+              <span class="seasons__end seasons__end--iced">Iced drinks</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="seasons__readout" aria-live="polite">
+          <p class="seasons__month">{{ now.month }}</p>
+          <p class="seasons__season">{{ now.season }}</p>
+          <dl class="seasons__numbers">
+            <div class="is-iced"><dt>Iced drinks</dt><dd>{{ now.iced }}</dd></div>
+            <div class="is-pastry"><dt>Pastry</dt><dd>{{ now.pastry }}</dd></div>
+          </dl>
+          <p class="seasons__note"><b>Standout:</b> {{ now.standout }}</p>
+          <p class="seasons__note"><b>What to do:</b> {{ now.tip }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
 <style scoped>
-.seasons-header {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  align-items: flex-end;
-  margin-bottom: 2rem;
+.seasons { width: 100%; box-sizing: border-box; padding: 80px; background: #faf6ec; color: #4a5a45; font-family: 'DM Sans', sans-serif; }
+.seasons__inner { max-width: 1280px; margin: 0 auto; }
+.seasons__intro { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-bottom: 40px; }
+.seasons__headline { margin: 0; text-wrap: balance; font-family: Fraunces, Georgia, serif; font-size: 52px; line-height: 56px; font-weight: 700; letter-spacing: -0.015em; color: #2f4a2a; }
+.seasons__text { text-wrap: pretty; margin: 20px 0 0; max-width: 520px; font-size: 18px; line-height: 29px; }
+.seasons__photo { display: block; width: 100%; height: 320px; object-fit: cover; object-position: 50% 62%; }
+
+.seasons__panel { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 48px; align-items: center; padding: 36px 40px; border-radius: 8px; background: #fff; }
+.seasons__title { margin: 0 0 20px; font-size: 16px; line-height: 22px; }
+.seasons__title b { font-weight: 600; color: #2f4a2a; }
+
+/* The tinted seasons fill the whole graph, with no gaps */
+.seasons__plot { position: relative; height: 400px; margin: 0 92px 0 64px; }
+.seasons__bands { position: absolute; z-index: 1; pointer-events: none; inset: 0 0 40px; display: grid; grid-template-columns: 4fr 6fr 2fr; }
+.band { padding: 12px 0 0 14px; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; color: #2f4a2a; }
+.band--tourist { background: rgba(245, 181, 168, 0.28); }
+.band--heat { background: rgba(248, 199, 101, 0.32); }
+
+.seasons__area { position: absolute; z-index: 2; inset: 56px 0 56px; pointer-events: none; }
+.seasons__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.seasons__lines path { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.seasons__lines .is-average { stroke: #75806b; stroke-width: 1; }
+.seasons__lines .is-pastry { stroke: #b23a2a; }
+.seasons__lines .is-iced { stroke: #517545; }
+.seasons__tick { position: absolute; right: 100%; margin-right: 12px; font-size: 14px; line-height: 18px; white-space: nowrap; transform: translateY(-50%); }
+.seasons__tick--top { top: 0; }
+.seasons__tick--mid { top: 50%; }
+.seasons__tick--low { top: 100%; }
+.seasons__end { position: absolute; left: 100%; margin-left: 10px; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; transform: translateY(-50%); }
+.seasons__end--pastry { top: 12.5%; color: #b23a2a; }
+.seasons__end--iced { top: 95%; color: #517545; }
+.seasons__dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2.5px solid #fff; box-sizing: border-box; }
+.seasons__dot--iced { background: #517545; }
+.seasons__dot--pastry { background: #b23a2a; }
+
+.seasons__months { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.month { display: flex; align-items: flex-end; justify-content: center; min-width: 0; margin: 0; padding: 0 0 8px; border: 0; border-radius: 0; background: none; color: #4a5a45; font: 500 15px/20px 'DM Sans', sans-serif; cursor: pointer; }
+.month[aria-pressed='true'] { background: linear-gradient(rgba(47, 74, 42, 0.1), rgba(47, 74, 42, 0.1)) top / 100% calc(100% - 40px) no-repeat; color: #22371f; font-weight: 700; }
+.month__name--short { display: none; }
+
+.seasons__month { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: 0; font-variation-settings: 'opsz' 40; color: #2f4a2a; }
+.seasons__season { margin: 4px 0 24px; font-size: 16px; line-height: 22px; }
+.seasons__numbers { display: grid; gap: 14px; margin: 0 0 24px; }
+.seasons__numbers div { min-width: 0; }
+.seasons__numbers dt { font-size: 16px; line-height: 22px; }
+.seasons__numbers dd { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: 0; font-variation-settings: 'opsz' 40; }
+.seasons__numbers .is-iced dd { color: #517545; }
+.seasons__numbers .is-pastry dd { color: #b23a2a; }
+.seasons__note { margin: 0 0 8px; font-size: 16px; line-height: 23px; }
+.seasons__note b { font-weight: 600; color: #2f4a2a; }
+
+@media (max-width: 1099px) {
+  .seasons { padding: 64px 40px; }
+  .seasons__intro { gap: 40px; }
+  .seasons__headline { font-size: 40px; line-height: 44px; }
+  .seasons__panel { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px; }
+  .seasons__numbers { grid-template-columns: 160px 160px; }
 }
-
-@media (max-width: 768px) {
-  .seasons-header {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-}
-
-.seasons-headline {
-  font-family: var(--font-family-serif);
-  font-weight: var(--font-weight-bold);
-  font-size: clamp(36px, 4.6vw, 64px);
-  line-height: 1.06;
-  letter-spacing: -0.015em;
-  color: var(--deep);
-  margin: 0;
-  max-width: 17ch;
-  text-wrap: balance;
-}
-
-.seasons-description {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--body);
-  margin: 0;
-  max-width: 52ch;
-}
-
-.seasons-photo-wrapper {
-  width: 100%;
-  height: clamp(260px, 32vw, 460px);
-  margin-bottom: 0;
-  overflow: hidden;
-}
-
-.seasons-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.seasons-panel {
-  background-color: var(--mango);
-  padding: clamp(20px, 3.4vw, 48px);
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.season-bars-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.season-bar-row {
-  display: grid;
-  grid-template-columns: 60px 1fr;
-  align-items: center;
-  gap: 1rem;
-}
-
-.season-name {
-  font-size: 14px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--deep);
-}
-
-.bars-track {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 0.5rem;
-}
-
-.season-bar {
-  height: 10px;
-  border-radius: 2px;
-}
-
-.seasons-row {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 0.5rem;
-}
-
-.month-column {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  align-items: center;
-}
-
-.color-square {
-  width: 100%;
-  aspect-ratio: 1;
-  border: 1.5px solid;
-  border-radius: 2px;
-  min-width: 24px;
-}
-
-.month-button {
-  padding: 0.5rem;
-  background-color: transparent;
-  border: none;
-  font-size: 14px;
-  font-weight: var(--font-weight-medium);
-  color: var(--deep);
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  position: relative;
-}
-
-.month-button.active {
-  font-weight: var(--font-weight-bold);
-  border-bottom-color: var(--deep);
-  border-bottom-width: 4px;
-}
-
-.month-button:hover {
-  opacity: 0.8;
-}
-
-.seasons-readout {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  gap: 3rem;
-  align-items: flex-start;
-  margin-top: 2rem;
-}
-
-.readout-month {
-  font-family: var(--font-family-serif);
-  font-weight: var(--font-weight-bold);
-  font-size: clamp(48px, 8vw, 96px);
-  line-height: 0.9;
-  color: var(--deep);
-  margin: 0;
-}
-
-.readout-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: flex-start;
-}
-
-.readout-value {
-  font-family: var(--font-family-serif);
-  font-weight: var(--font-weight-bold);
-  font-size: clamp(32px, 5vw, 64px);
-  line-height: 0.9;
-  color: var(--deep);
-  margin: 0;
-}
-
-.readout-description {
-  font-size: 16px;
-  color: var(--body);
-  line-height: 1.6;
-}
-
-.readout-hint {
-  font-size: 14px;
-  color: var(--line);
-}
-
-@media (max-width: 768px) {
-  .seasons-row {
-    gap: 0.25rem;
-  }
-
-  .color-square {
-    min-width: 20px;
-  }
-
-  .month-button {
-    font-size: 12px;
-    padding: 0.25rem;
-  }
-
-  .readout-month {
-    font-size: 32px;
-  }
+@media (max-width: 767px) {
+  .seasons { padding: 56px 20px; }
+  .seasons__intro { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 20px; }
+  .seasons__headline { font-size: 34px; line-height: 38px; }
+  .seasons__photo { height: 220px; }
+  .seasons__panel { gap: 24px; padding: 24px 16px; }
+  .seasons__plot { height: 340px; margin: 0; }
+  .band { padding-left: 8px; font-size: 14px; }
+  .band--end { font-size: 0; }
+  .seasons__tick, .seasons__end { display: none; }
+  .seasons__readout { order: -1; min-height: 244px; }
+  .seasons__numbers { grid-template-columns: 1fr 1fr; }
+  .month__name--long { display: none; }
+  .month__name--short { display: block; }
 }
 </style>

@@ -38,13 +38,13 @@ defineProps<{ photo: string }>()
 
 /* Frame */
 .phone {
-  width: 350px;
-  height: 716px;
+  width: 274px;
+  height: 560px;
   flex: none;
-  padding: 10px;
+  padding: 8px;
   background: #0e170c;
   border: 2px solid #75806b;
-  border-radius: 54px;
+  border-radius: 44px;
   font-family: 'DM Sans', sans-serif;
 }
 
@@ -54,7 +54,7 @@ defineProps<{ photo: string }>()
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 42px;
+  border-radius: 34px;
   background: #0e170c;
   color: #fff;
 }
@@ -72,9 +72,9 @@ defineProps<{ photo: string }>()
   position: absolute;
   top: 12px;
   left: 50%;
-  width: 84px;
-  height: 24px;
-  margin-left: -42px;
+  width: 72px;
+  height: 20px;
+  margin-left: -36px;
   border-radius: 12px;
   background: #0e170c;
 }
@@ -82,8 +82,8 @@ defineProps<{ photo: string }>()
 /* Heart, comment, share */
 .phone__actions {
   position: absolute;
-  right: 12px;
-  bottom: 128px;
+  right: 10px;
+  bottom: 120px;
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -115,7 +115,7 @@ defineProps<{ photo: string }>()
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 52px 18px 26px;
+  padding: 44px 16px 22px;
   background: linear-gradient(0deg, #0e170c 0, #0e170c 52%, rgba(14, 23, 12, 0.8) 72%, rgba(14, 23, 12, 0) 100%);
 }
 .phone__handle { display: block; font-size: 16px; line-height: 22px; font-weight: 700; }
@@ -133,14 +133,9 @@ defineProps<{ photo: string }>()
 .phone__progress { display: block; height: 3px; margin-top: 14px; border-radius: 3px; background: #75806b; }
 .phone__progress span { display: block; width: 38%; height: 3px; border-radius: 3px; background: #fff; }
 
-/* Tablet */
-@media (max-width: 1099px) {
-  .phone { width: 280px; height: 572px; border-radius: 46px; }
-  .phone__screen { border-radius: 34px; }
-}
 /* Phone */
 @media (max-width: 767px) {
   .phone { width: 264px; height: 540px; border-radius: 42px; }
-  .phone__screen { border-radius: 30px; }
+  .phone__screen { border-radius: 32px; }
 }
 </style>

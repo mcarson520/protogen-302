@@ -1,547 +1,178 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import ColorBlock from './ColorBlock.vue'
+import { computed, ref } from 'vue'
 
-interface Location {
-  name: string
-  row: number
-  col: number
-  share: number
-  hasShop: boolean
-  isTarget: boolean // South Miami or Coconut Grove
-  regularsScore: number
-  buzzScore: number
-  rentScore: number
-  compScore: number
+// Invented data: where loyalty members live. Shares add up to 100%.
+// x and y are each neighborhood's real position on the map, in percent from the left and the top.
+const places = [
+  { name: 'Aventura', share: 5, x: 81.7, y: 4.8, kind: 'none', side: 'left' },
+  { name: 'North Beach', share: 5, x: 86.6, y: 35.5, kind: 'none', side: 'top' },
+  { name: 'Little River', share: 18, x: 64.6, y: 38.7, kind: 'shop', side: 'left' },
+  { name: 'Doral', share: 4, x: 10.5, y: 47.4, kind: 'none', side: 'right' },
+  { name: 'Wynwood', share: 10, x: 61.9, y: 53.4, kind: 'shop', side: 'left' },
+  { name: 'Miami Beach', share: 6, x: 82.4, y: 56.8, kind: 'shop', side: 'bottom' },
+  { name: 'Coral Gables', share: 16, x: 39.2, y: 71.2, kind: 'shop', side: 'left' },
+  { name: 'Brickell', share: 13, x: 63.6, y: 66.2, kind: 'shop', side: 'left' },
+  { name: 'South Miami', share: 8, x: 31.0, y: 82.8, kind: 'regulars', side: 'left' },
+  { name: 'Coconut Grove', share: 11, x: 48.4, y: 76.2, kind: 'regulars', side: 'right' },
+  { name: 'Kendall', share: 4, x: 9.9, y: 94.4, kind: 'none', side: 'right' },
+].map((p) => ({
+  ...p,
+  left: `${p.x}%`,
+  top: `${p.y}%`,
+  percent: `${p.share}%`,
+  // The circle's AREA matches the share. Width is a percent of the map, so it scales with it.
+  size: `${(Math.sqrt(p.share / 18) * 11.5).toFixed(1)}%`,
+}))
+
+// Invented scores out of 10: regulars, social buzz, low rent, low competition.
+// Only places without a shop can win.
+const scores: Record<string, number[]> = {
+  'Coconut Grove': [10, 5, 4, 7],
+  Kendall: [4, 3, 9, 8],
+  Doral: [3, 10, 6, 5],
+  'North Beach': [4, 4, 6, 5],
+  Aventura: [5, 6, 3, 3],
 }
+const labels = ['Regulars', 'Social buzz', 'Low rent', 'Low competition']
+const start = [40, 20, 20, 20]
+const weights = ref([...start])
+const setWeight = (i: number, event: Event) => { weights.value[i] = Number((event.target as HTMLInputElement).value) }
+const reset = () => { weights.value = [...start] }
 
-const locations: Location[] = [
-  { name: 'Aventura', row: 1, col: 4, share: 5, hasShop: false, isTarget: false, regularsScore: 5, buzzScore: 6, rentScore: 3, compScore: 3 },
-  { name: 'Little River', row: 2, col: 3, share: 18, hasShop: true, isTarget: false, regularsScore: 18, buzzScore: 15, rentScore: 7, compScore: 6 },
-  { name: 'North Beach', row: 2, col: 4, share: 5, hasShop: false, isTarget: false, regularsScore: 4, buzzScore: 4, rentScore: 6, compScore: 5 },
-  { name: 'Doral', row: 3, col: 1, share: 4, hasShop: false, isTarget: false, regularsScore: 3, buzzScore: 10, rentScore: 6, compScore: 5 },
-  { name: 'Wynwood', row: 3, col: 3, share: 10, hasShop: true, isTarget: false, regularsScore: 10, buzzScore: 9, rentScore: 8, compScore: 7 },
-  { name: 'Miami Beach', row: 3, col: 4, share: 6, hasShop: true, isTarget: false, regularsScore: 6, buzzScore: 8, rentScore: 7, compScore: 6 },
-  { name: 'Coral Gables', row: 4, col: 2, share: 16, hasShop: true, isTarget: false, regularsScore: 16, buzzScore: 12, rentScore: 5, compScore: 8 },
-  { name: 'Brickell', row: 4, col: 3, share: 13, hasShop: true, isTarget: false, regularsScore: 13, buzzScore: 11, rentScore: 6, compScore: 7 },
-  { name: 'Kendall', row: 5, col: 1, share: 4, hasShop: false, isTarget: false, regularsScore: 4, buzzScore: 3, rentScore: 9, compScore: 8 },
-  { name: 'South Miami', row: 5, col: 2, share: 8, hasShop: false, isTarget: true, regularsScore: 8, buzzScore: 5, rentScore: 7, compScore: 6 },
-  { name: 'Coconut Grove', row: 5, col: 3, share: 11, hasShop: false, isTarget: true, regularsScore: 10, buzzScore: 5, rentScore: 4, compScore: 7 },
-]
-
-// Sliders
-const regulars = ref(40)
-const buzz = ref(20)
-const rent = ref(20)
-const competition = ref(20)
-
-// Calculate scores
-const scores = computed(() => {
-  return locations.map(loc => {
-    const totalWeight = regulars.value + buzz.value + rent.value + competition.value
-    if (totalWeight === 0) {
-      return { ...loc, score: 0 }
-    }
-    const score = (
-      (loc.regularsScore * regulars.value +
-       loc.buzzScore * buzz.value +
-       loc.rentScore * rent.value +
-       loc.compScore * competition.value) / totalWeight
-    ) / 10
-    return { ...loc, score }
-  })
+const sliders = computed(() => labels.map((name, i) => ({ i, name, value: weights.value[i] })))
+const ranking = computed(() => {
+  const total = weights.value.reduce((sum, w) => sum + w, 0)
+  if (!total) return []
+  return Object.entries(scores)
+    .map(([name, s]) => ({ name, score: s.reduce((sum, v, i) => sum + v * weights.value[i], 0) / total }))
+    .sort((a, b) => b.score - a.score)
+    .map((r, i) => ({ name: r.name, label: `${i + 1}. ${r.name}`, first: i === 0, text: r.score.toFixed(1), width: `${r.score * 10}%` }))
 })
-
-// Sorted by score
-const ranked = computed(() => {
-  return [...scores.value].sort((a, b) => b.score - a.score)
+const note = computed(() => {
+  const first = ranking.value[0]?.name
+  if (!first) return 'Move a slider to rank the neighborhoods.'
+  if (first === 'Coconut Grove') return 'Coconut Grove leads because the regulars are already there.'
+  if (first === 'Doral') return 'Doral wins on buzz, but buzz-led shops have the lowest repeat rate.'
+  return `${first} comes out on top with these weights.`
 })
-
-// Message logic
-const message = computed(() => {
-  if (regulars.value + buzz.value + rent.value + competition.value === 0) {
-    return 'Move a slider to rank the neighborhoods.'
-  }
-  const first = ranked.value[0]
-  if (first.name === 'Coconut Grove') {
-    return 'Coconut Grove leads because the regulars are already there.'
-  }
-  if (first.name === 'Doral') {
-    return 'Doral wins on buzz, but buzz-led shops have the lowest repeat rate.'
-  }
-  return `${first.name} comes out on top with these weights.`
-})
-
-// Get radius for bubble (share area -> radius)
-const getRadius = (share: number) => {
-  const maxShare = 18
-  const maxRadius = 78
-  return (Math.sqrt(share) / Math.sqrt(maxShare)) * (maxRadius / 2)
-}
-
-// Reset sliders
-const reset = () => {
-  regulars.value = 40
-  buzz.value = 20
-  rent.value = 20
-  competition.value = 20
-}
 </script>
 
 <template>
-  <ColorBlock id="where" background="cream">
-    <div class="where-container">
-      <!-- Left: Bubble Map -->
-      <div class="where-left">
-        <div class="where-big-number">1 in 5</div>
-        <p class="where-description">loyalty members live in Coconut Grove or South Miami. There is no shop within 15 minutes.</p>
-
-        <!-- Bubble Map Grid -->
-        <div class="bubble-grid">
-          <div v-for="loc in locations" :key="loc.name" class="bubble-cell" :style="{ gridColumn: loc.col, gridRow: loc.row }">
-            <div class="bubble-wrapper">
-              <div
-                class="bubble"
-                :class="{ 'has-shop': loc.hasShop, 'is-target': loc.isTarget, 'no-shop': !loc.hasShop && !loc.isTarget }"
-                :style="{ width: `${getRadius(loc.share) * 2}px`, height: `${getRadius(loc.share) * 2}px` }"
-              >
-                <div v-if="loc.hasShop || loc.isTarget" class="bubble-inner">
-                  <div class="bubble-name" :class="{ bold: loc.isTarget }">{{ loc.name }}</div>
-                  <div class="bubble-share">{{ loc.share }}%</div>
-                </div>
-              </div>
-              <div v-if="!loc.hasShop && !loc.isTarget" class="bubble-label">
-                <div class="label-name">{{ loc.name }}</div>
-                <div class="label-share">{{ loc.share }}%</div>
-              </div>
-            </div>
+  <section id="where" class="where">
+    <div class="where__inner">
+      <div class="where__left">
+        <div class="where__intro">
+          <p class="where__stat">1 in 5</p>
+          <p class="where__text">loyalty members live in Coconut Grove or South Miami. Neither has a shop yet.</p>
+          <div class="where__key">
+            <p><b>Where loyalty members live</b><br />Bigger circle, more members</p>
+            <span><i class="is-shop"></i>Has a shop</span>
+            <span><i class="is-regulars"></i>Regulars, no shop</span>
+            <span><i></i>No shop</span>
           </div>
         </div>
-
-        <!-- Legend -->
-        <div class="bubble-legend">
-          <div class="legend-item">
-            <span class="legend-dot forest"></span>
-            <span>Has a shop</span>
-          </div>
-          <div class="legend-item">
-            <span class="legend-dot brick"></span>
-            <span>Target area (no shop yet)</span>
-          </div>
-          <div class="legend-item">
-            <span class="legend-dot ring"></span>
-            <span>Other location</span>
-          </div>
+        <div class="map">
+          <!-- Simplified Miami coastline -->
+          <svg class="map__land" viewBox="0 0 462 540" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M390,-216Q390,-111 388,-59Q387,-7 385,31Q383,69 384,84Q386,98 384,108Q383,119 377,127Q370,134 362,144Q354,153 348,157Q341,161 337,170Q333,179 330,191Q327,202 322,213Q318,223 316,231Q315,239 316,244Q317,249 313,256Q310,263 309,269Q307,276 307,291Q307,307 308,320Q309,333 307,344Q305,354 302,362Q299,370 290,375Q281,380 275,387Q268,393 262,398Q255,404 249,408Q242,411 239,416Q237,421 230,423Q224,425 220,430Q216,435 217,447Q217,459 214,469Q211,479 204,485Q198,490 194,499Q190,508 186,524Q182,540 177,554Q171,568 164,573Q156,578 147,579Q137,581 134,590Q130,600 126,606Q122,613 121,627Q120,641 125,657Q130,673 127,725L124,777L-10,777L-10,-216ZM397,-163Q397,-216 407,-216Q417,-216 417,-163Q416,-111 415,-72Q413,-33 411,20Q408,72 408,116Q408,161 409,195Q410,229 408,252Q407,276 402,291Q397,307 394,329Q391,351 385,358Q379,365 375,357Q370,349 368,341Q366,333 365,315Q365,296 364,286Q364,276 367,263Q370,249 368,231Q366,213 367,205Q367,197 371,187Q374,176 373,166Q371,155 374,145Q378,134 386,127Q394,119 396,108Q397,98 394,84Q391,69 392,31Q394,-7 396,-59Q397,-111 397,-163ZM343,374Q346,367 354,364Q362,362 368,370Q374,377 372,384Q370,391 362,397Q354,404 346,404Q339,404 335,397Q331,391 335,385Q339,380 343,374ZM349,416Q349,410 356,411Q364,411 366,418Q367,425 363,436Q360,448 356,459Q353,469 355,485Q357,500 354,510Q350,520 344,511Q339,503 329,492Q319,482 321,473Q323,464 328,459Q333,453 328,448Q322,443 330,439Q339,435 344,428Q349,422 349,416Z" />
+          </svg>
+          <span class="map__water" aria-hidden="true">Biscayne<br />Bay</span>
+          <template v-for="p in places" :key="p.name">
+            <span class="map__circle" :data-kind="p.kind" :style="{ left: p.left, top: p.top, width: p.size }"></span>
+            <span class="map__label" :data-kind="p.kind" :data-side="p.side" :style="{ left: p.left, top: p.top }">{{ p.name }}<br />{{ p.percent }}</span>
+          </template>
         </div>
       </div>
 
-      <!-- Right: Interactive Ranking -->
-      <div class="where-right">
-        <div class="ranking-panel">
-          <div class="ranking-title">Weigh it yourself</div>
-          <p class="ranking-subtitle">Decide what matters most and the ranking updates.</p>
-
-          <!-- Sliders -->
-          <div class="sliders">
-            <div class="slider-group">
-              <div class="slider-label">
-                <span>Regulars</span>
-                <span class="slider-value">{{ regulars }}</span>
-              </div>
-              <input v-model.number="regulars" type="range" min="0" max="100" class="slider" />
-            </div>
-            <div class="slider-group">
-              <div class="slider-label">
-                <span>Social buzz</span>
-                <span class="slider-value">{{ buzz }}</span>
-              </div>
-              <input v-model.number="buzz" type="range" min="0" max="100" class="slider" />
-            </div>
-            <div class="slider-group">
-              <div class="slider-label">
-                <span>Low rent</span>
-                <span class="slider-value">{{ rent }}</span>
-              </div>
-              <input v-model.number="rent" type="range" min="0" max="100" class="slider" />
-            </div>
-            <div class="slider-group">
-              <div class="slider-label">
-                <span>Low competition</span>
-                <span class="slider-value">{{ competition }}</span>
-              </div>
-              <input v-model.number="competition" type="range" min="0" max="100" class="slider" />
-            </div>
-          </div>
-
-          <!-- Bars or message -->
-          <div v-if="regulars + buzz + rent + competition > 0" class="ranking-bars">
-            <div v-for="(item, idx) in ranked" :key="item.name" class="bar-row" :class="{ 'is-first': idx === 0 }">
-              <span class="bar-rank">{{ idx + 1 }}</span>
-              <div class="bar-fill" :style="{ width: `${(item.score / ranked[0].score) * 100}%` }"></div>
-              <span class="bar-name">{{ item.name }}</span>
-              <span class="bar-score">{{ item.score.toFixed(1) }}</span>
-            </div>
-          </div>
-          <div v-else class="ranking-message">{{ message }}</div>
-
-          <!-- Message -->
-          <div v-if="regulars + buzz + rent + competition > 0" class="ranking-conclusion">
-            {{ message }}
-          </div>
-
-          <!-- Reset Button -->
-          <button v-if="regulars + buzz + rent + competition > 0" @click="reset" class="reset-button">Reset</button>
+      <div class="weigh">
+        <div class="weigh__top">
+          <h3 class="weigh__headline">Weigh it yourself</h3>
+          <button type="button" class="weigh__reset" @click="reset">Reset</button>
         </div>
+        <p class="weigh__text">Decide what matters most and the ranking updates.</p>
+        <div class="weigh__sliders">
+          <template v-for="s in sliders" :key="s.i">
+            <label class="slider">
+              <span>{{ s.name }}</span>
+              <input type="range" min="0" max="100" :value="s.value" @input="setWeight(s.i, $event)" />
+              <span class="slider__value">{{ s.value }}</span>
+            </label>
+          </template>
+        </div>
+        <div class="weigh__ranking" aria-live="polite">
+          <template v-for="r in ranking" :key="r.name">
+            <div class="rank" :data-first="r.first">
+              <span>{{ r.label }}</span>
+              <span class="rank__track"><span class="rank__bar" :style="{ width: r.width }"></span></span>
+              <span class="rank__score">{{ r.text }}</span>
+            </div>
+          </template>
+        </div>
+        <p class="weigh__note">{{ note }}</p>
       </div>
     </div>
-  </ColorBlock>
+  </section>
 </template>
 
 <style scoped>
-.where-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: start;
-}
+.where { width: 100%; box-sizing: border-box; padding: 64px 80px; background: #faf6ec; color: #2f4a2a; font-family: 'DM Sans', sans-serif; }
+.where__inner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: center; max-width: 1280px; margin: 0 auto; }
+.where__left { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 28px; align-items: center; }
+.where__stat { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 80px; line-height: 80px; font-weight: 700; letter-spacing: 0; font-variation-settings: 'opsz' 40; white-space: nowrap; color: #b23a2a; }
+.where__text { text-wrap: pretty; margin: 16px 0 0; font-size: 18px; line-height: 27px; }
+.where__key { display: grid; gap: 10px; margin-top: 32px; font-size: 15px; line-height: 21px; }
+.where__key p { margin: 0 0 4px; }
+.where__key span { display: flex; align-items: center; gap: 10px; }
+.where__key i { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid #6b6a58; border-radius: 50%; background: #fff; }
+.where__key .is-shop { border: 0; background: #2f4a2a; }
+.where__key .is-regulars { border: 0; background: #b23a2a; }
 
-@media (max-width: 1024px) {
-  .where-container {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
+.map { position: relative; aspect-ratio: 462 / 540; overflow: hidden; background: #cfe1e0; }
+.map__land { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fffdf8; }
+.map__water { position: absolute; left: 63%; top: 82%; font-size: 14px; line-height: 18px; font-style: italic; color: #3d5f66; }
+.map__circle { position: absolute; box-sizing: border-box; aspect-ratio: 1; border: 2px solid #6b6a58; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
+.map__circle[data-kind='shop'] { border: 0; background: #2f4a2a; }
+.map__circle[data-kind='regulars'] { border: 0; background: #b23a2a; }
+.map__label { position: absolute; font-size: 14px; line-height: 17px; font-weight: 500; white-space: nowrap; color: #22371f; }
+.map__label[data-kind='regulars'] { font-weight: 700; }
+.map__label[data-side='left'] { text-align: right; transform: translate(calc(-100% - 26px), -50%); }
+.map__label[data-side='right'] { transform: translate(28px, -50%); }
+.map__label[data-side='top'] { text-align: center; transform: translate(-50%, calc(-100% - 16px)); }
+.map__label[data-side='bottom'] { text-align: center; transform: translate(-50%, 18px); }
+.map__label[data-side='left'][data-kind='regulars'] { transform: translate(calc(-100% - 20px), -50%); }
+.map__label[data-side='left'][data-kind='none'] { transform: translate(calc(-100% - 20px), -50%); }
+.map__label[data-side='right'][data-kind='none'] { transform: translate(20px, -50%); }
 
-.where-left {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
+.weigh { box-sizing: border-box; padding: 32px 36px; background: #e4edd3; }
+.weigh__top { display: flex; align-items: center; justify-content: space-between; }
+.weigh__headline { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 32px; line-height: 38px; font-weight: 700; color: #2f4a2a; }
+.weigh__reset { min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: #2f4a2a; font: 600 16px/22px 'DM Sans', sans-serif; text-decoration: underline; cursor: pointer; }
+.weigh__text { margin: 2px 0 14px; font-size: 16px; line-height: 23px; color: #4a5a45; }
+.slider { display: grid; grid-template-columns: 130px minmax(0, 1fr) 32px; gap: 16px; align-items: center; min-height: 44px; font-size: 16px; line-height: 22px; }
+.slider input { width: 100%; height: 32px; margin: 0; accent-color: #2f4a2a; cursor: pointer; }
+.slider__value, .rank__score { text-align: right; font-variant-numeric: tabular-nums; }
+.weigh__ranking { display: grid; gap: 10px; min-height: 160px; margin-top: 18px; }
+.rank { display: grid; grid-template-columns: 146px minmax(0, 1fr) 32px; gap: 0; align-items: center; font-size: 16px; line-height: 24px; }
+.rank__bar { display: block; height: 18px; background: #517545; }
+.rank[data-first='true'] { font-weight: 700; }
+.rank[data-first='true'] .rank__bar { background: #b23a2a; }
+.weigh__note { margin: 16px 0 0; font-size: 16px; line-height: 23px; color: #4a5a45; }
 
-.where-big-number {
-  font-family: var(--font-family-serif);
-  font-weight: var(--font-weight-bold);
-  font-size: clamp(84px, 9.5vw, 144px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: var(--brick);
-  margin: 0;
+@media (max-width: 1199px) {
+  .where { padding: 64px 40px; }
+  .where__inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .where__left { grid-template-columns: 240px minmax(0, 520px); gap: 48px; }
 }
-
-.where-description {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--body);
-  margin: 0;
-  max-width: 52ch;
-}
-
-.bubble-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(5, 1fr);
-  gap: 1.5rem;
-  min-height: 400px;
-}
-
-.bubble-cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.bubble-wrapper {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.bubble {
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.bubble.has-shop {
-  background-color: var(--forest);
-}
-
-.bubble.is-target {
-  background-color: var(--brick);
-}
-
-.bubble.no-shop {
-  background-color: transparent;
-  border: 2px solid #6B6A58;
-}
-
-.bubble-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--white);
-  text-align: center;
-  padding: 0.5rem;
-}
-
-.bubble-name {
-  font-size: 12px;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.2;
-}
-
-.bubble-name.bold {
-  font-weight: var(--font-weight-bold);
-}
-
-.bubble-share {
-  font-size: 11px;
-  opacity: 0.9;
-}
-
-.bubble-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  text-align: center;
-}
-
-.label-name {
-  font-size: 12px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--body);
-}
-
-.label-share {
-  font-size: 11px;
-  color: var(--line);
-}
-
-.bubble-legend {
-  display: flex;
-  gap: 1.5rem;
-  font-size: 13px;
-  color: var(--body);
-  margin-top: 1rem;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.legend-dot {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.legend-dot.forest {
-  background-color: var(--forest);
-}
-
-.legend-dot.brick {
-  background-color: var(--brick);
-}
-
-.legend-dot.ring {
-  background-color: transparent;
-  border: 2px solid #6B6A58;
-}
-
-.where-right {
-  display: flex;
-  flex-direction: column;
-}
-
-.ranking-panel {
-  background-color: var(--pale);
-  padding: 2rem;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.ranking-title {
-  font-family: var(--font-family-serif);
-  font-weight: var(--font-weight-bold);
-  font-size: 24px;
-  line-height: 1.1;
-  color: var(--deep);
-  margin: 0;
-}
-
-.ranking-subtitle {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--body);
-  margin: 0;
-}
-
-.sliders {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.slider-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.slider-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: var(--font-weight-semibold);
-  color: var(--body);
-}
-
-.slider-value {
-  color: var(--forest);
-  font-weight: var(--font-weight-bold);
-}
-
-.slider {
-  width: 100%;
-  height: 6px;
-  -webkit-appearance: none;
-  appearance: none;
-  background: linear-gradient(to right, var(--matcha) 0%, var(--forest) 100%);
-  border-radius: 3px;
-  outline: none;
-  min-height: 44px;
-  cursor: pointer;
-}
-
-.slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  background-color: var(--forest);
-  border-radius: 50%;
-  cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  background-color: var(--forest);
-  border-radius: 50%;
-  cursor: pointer;
-  border: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.ranking-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.bar-row {
-  display: grid;
-  grid-template-columns: 20px 1fr auto auto;
-  gap: 0.75rem;
-  align-items: center;
-  min-height: 32px;
-  padding: 0.5rem 0;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.5);
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-}
-
-.bar-row.is-first {
-  background-color: var(--brick);
-  color: var(--white);
-}
-
-.bar-rank {
-  font-weight: var(--font-weight-bold);
-  font-size: 12px;
-  text-align: center;
-}
-
-.bar-row.is-first .bar-rank {
-  color: var(--white);
-}
-
-.bar-fill {
-  display: none;
-}
-
-.bar-name {
-  font-weight: var(--font-weight-semibold);
-  font-size: 14px;
-  color: var(--body);
-}
-
-.bar-row.is-first .bar-name {
-  color: var(--white);
-  font-weight: var(--font-weight-bold);
-}
-
-.bar-score {
-  font-size: 13px;
-  color: var(--line);
-}
-
-.bar-row.is-first .bar-score {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.ranking-message {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--body);
-  text-align: center;
-  padding: 2rem 0;
-  font-weight: var(--font-weight-semibold);
-}
-
-.ranking-conclusion {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--body);
-  padding: 1rem;
-  background-color: rgba(255, 255, 255, 0.5);
-  border-radius: 4px;
-}
-
-.reset-button {
-  align-self: flex-start;
-  padding: 0.75rem 1.5rem;
-  background-color: var(--forest);
-  color: var(--white);
-  border: none;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-  min-height: 44px;
-  transition: background-color 0.2s;
-}
-
-.reset-button:hover {
-  background-color: var(--deep);
-}
-
-.reset-button:focus-visible {
-  outline: 3px solid var(--deep);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 7px white;
+@media (max-width: 767px) {
+  .where { padding: 56px 20px; }
+  .where__left { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .where__key { margin-top: 24px; }
+  .map__label { font-size: 13px; line-height: 16px; }
+  .map__label[data-side='left'] { transform: translate(calc(-100% - 24px), -50%); }
+  .map__label[data-side='right'] { transform: translate(23px, -50%); }
+  .weigh { padding: 24px 20px; }
+  .weigh__headline { font-size: 26px; line-height: 32px; }
+  .slider { grid-template-columns: 124px minmax(0, 1fr) 30px; gap: 8px; }
+  .rank { grid-template-columns: 148px minmax(0, 1fr) 30px; }
 }
 </style>
