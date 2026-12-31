@@ -72,3 +72,26 @@ All colors are defined as CSS custom properties in `src/styles/tokens.css`:
 - Typography uses clamp() for fluid sizing
 - All interactive elements must have visible focus states
 - Minimum text size in charts is 13px
+
+## Ways of Working: Design Implementation
+
+### How to brief me on a design task
+1. **Show, don't describe** — Share screenshots, links, or Figma files. Visual reference beats prose.
+2. **Define "done"** — Is this a pixel-perfect match to a mockup, or following the design system? Should I test in-browser?
+3. **Rank competing goals** — If accessibility, aesthetics, and performance could conflict, what matters most?
+4. **Specify interactions** — Hover/focus/active states, animations, loading states, edge cases. Static mockups miss these.
+5. **Call out uncertainties** — If you're unsure about a detail, say so. That saves rework later.
+
+### What I commit to doing
+- **Ask clarifying questions upfront** — I'll describe what I'm about to do so you can catch assumptions before I code.
+- **Test in-browser** — For visual/interactive work, I'll run the app and verify it looks and works right, not just assume.
+- **Link to the design system** — I'll reference tokens and patterns from this document explicitly in my implementation.
+- **Describe the issue, not the fix** — When you spot a problem, describe what's visually wrong ("too much space here", "this text is blurry") and I'll know what to investigate.
+
+### Verification checklist (before I say a design task is done)
+- [ ] Does it match the design system tokens (colors, typography, spacing)?
+- [ ] Does it work on mobile, tablet, and desktop?
+- [ ] Do all interactive states have proper focus outlines?
+- [ ] Have I tested it in-browser in the actual app (not just in code)?
+- [ ] Does it pass the WCAG AA color contrast rules?
+- [ ] Is the minimum text size correct (13px for charts, 18px for body)?
