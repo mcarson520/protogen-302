@@ -92,7 +92,8 @@
   font-weight: var(--font-weight-bold);
   font-size: clamp(56px, 6.4vw, 92px);
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
+  font-variation-settings: 'opsz' 40;
   margin: 0;
 }
 

@@ -76,7 +76,8 @@ import OrderIcon from './OrderIcon.vue'
   font-weight: var(--font-weight-bold);
   font-size: clamp(84px, 11.5vw, 172px);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
+  font-variation-settings: 'opsz' 40;
   color: var(--deep);
   display: block;
 }

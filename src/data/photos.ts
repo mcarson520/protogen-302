@@ -9,25 +9,25 @@ export const photos: Record<string, PhotoData> = {
   hero: {
     key: 'hero',
     file: 'match hero v2.jpeg',
-    objectPosition: '70% 50%',
+    objectPosition: '62% 60%',
     alt: 'Iced matcha latte beside a matcha croissant on a sunny counter',
   },
   brisa: {
     key: 'brisa',
     file: 'matcha_glass.jpeg',
-    objectPosition: '50% 60%',
+    objectPosition: '53% 50%',
     alt: 'The Brisa, a tall iced matcha latte',
   },
   pairing: {
     key: 'pairing',
     file: 'matcha-pastry.jpeg',
-    objectPosition: '55% 50%',
+    objectPosition: '92% 50%',
     alt: 'A hand reaching for a pastry next to an iced matcha, seen from above',
   },
   'bakery-case': {
     key: 'bakery-case',
     file: 'pastries.jpeg',
-    objectPosition: '50% 60%',
+    objectPosition: '50% 78%',
     alt: 'A bakery case filled with matcha pastries',
   },
   seasons: {
@@ -57,7 +57,7 @@ export const photos: Record<string, PhotoData> = {
   'new-shop': {
     key: 'new-shop',
     file: 'cafe exterior.jpeg',
-    objectPosition: '50% 50%',
+    objectPosition: '50% 30%',
     alt: 'A small cafe with a green awning on a leafy street',
   },
   retail: {
@@ -69,7 +69,7 @@ export const photos: Record<string, PhotoData> = {
   hojicha: {
     key: 'hojicha',
     file: 'coffee.jpeg',
-    objectPosition: '50% 55%',
+    objectPosition: '100% 50%',
     alt: 'A roasted hojicha latte in a ceramic cup beside a bowl of tea leaves',
   },
 }

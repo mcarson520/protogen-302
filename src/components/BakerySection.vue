@@ -48,7 +48,8 @@ import StoryPhoto from './StoryPhoto.vue'
   font-weight: var(--font-weight-bold);
   font-size: clamp(84px, 9vw, 128px);
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
+  font-variation-settings: 'opsz' 40;
   color: var(--deep);
   margin: 0 0 0.5rem 0;
 }

@@ -282,7 +282,8 @@ const cards: PlanCard[] = [
   font-weight: var(--font-weight-bold);
   font-size: clamp(48px, 6vw, 84px);
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
+  font-variation-settings: 'opsz' 40;
   color: var(--guava);
   margin: 0;
 }
